@@ -2,21 +2,69 @@
 
 Ask your AI assistant about materials, and get answers you can check.
 
-This server connects assistants such as Claude, VS Code Copilot and Cursor to the
-[Materials Project](https://materialsproject.org), a free database of more than 150,000 computed materials.
-Every answer gives units, a material ID you can look up, and notes on how far to trust it.
-
 ![Phase diagram of Li-Fe-O, band structure of silicon and its simulated XRD pattern](https://raw.githubusercontent.com/benedictdebrah/materials-project-mcp/main/docs/examples.png)
 
-## Try asking
+- [About the project](#about-the-project)
+- [Why we built it](#why-we-built-it)
+- [Features](#features)
+- [How to use it](#how-to-use-it)
+- [Previous version and now](#previous-version-and-now)
+- [How far to trust the answers](#how-far-to-trust-the-answers)
+- [Documentation](#documentation)
 
-- *I need a lead-free replacement for CsPbBr3 with a band gap between 1 and 2 eV. What are my options?*
-- *Here is my CIF file. Which material is it, and is it stable?*
-- *Compare LiFePO4, LiCoO2 and LiMn2O4 as battery cathodes.*
-- *How do people make LiFePO4, and which XRD peaks would show that it worked?*
-- *At which pH and potential does iron rust?*
+## About the project
 
-## Install
+The [Materials Project](https://materialsproject.org) is a free database of more than 150,000 computed materials:
+their crystal structures, stability, and electronic, mechanical and other properties.
+
+This project connects that database to AI assistants such as Claude, VS Code Copilot and Cursor. You ask a question in
+plain language. The assistant looks up the real data and answers with tables, plots and a material ID for each result,
+so you can check it yourself.
+
+It works through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP), an open standard that lets
+assistants use outside tools. It is a server that runs on your own computer, not a separate app or chatbot.
+
+It is for:
+
+- **Experimentalists** who want to know what a sample is, whether it is stable and what to compare it with
+- **Computational researchers** who want quick look-ups without writing a script each time
+- **Students** learning how structure and properties are connected
+
+## Why we built it
+
+- **The data is free, but hard to reach.** Asking the Materials Project detailed questions normally means writing Python
+  and reading nested data files. Many researchers who could use the data do not program.
+- **Assistants make up numbers.** Asked about a material from memory, an AI can give a wrong value that looks right.
+  With this server it looks the value up and shows where it came from.
+- **A number alone is not enough.** A computed band gap or energy has known limits. Answers here say what they are, so a
+  prediction is not mistaken for a measurement.
+
+## Features
+
+33 tools, which your assistant picks for you:
+
+| Topic | What you can do |
+|---|---|
+| Choose a material | Screen by several properties, find replacements, compare side by side |
+| Know your sample | Match a CIF file, simulate XRD and X-ray absorption, describe the structure |
+| Stability | Energy above hull, phase diagrams, Pourbaix diagrams, phonons |
+| Properties | Electronic, elastic, magnetic, dielectric, piezoelectric |
+| Applications | Battery electrodes, thin-film substrates, surfaces and crystal shapes |
+| Make and share it | Published recipes, citations, export to a Jupyter notebook |
+
+Built into every answer:
+
+- **Units** on values, and the material IDs behind them
+- **Notes on limits,** and warnings when values come from different methods
+- **Checks for bad data:** invalid IDs are refused, and failed calculations are left out of rankings or flagged when
+  they can be detected
+
+It also has guides and ready-made prompts that you can attach to a conversation, described in the
+[tutorials](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tutorials.md#get-better-answers).
+
+## How to use it
+
+### Install
 
 You need a free [Materials Project API key](https://materialsproject.org/api) and
 [uv](https://docs.astral.sh/uv/getting-started/installation/). Keep the key private.
@@ -50,29 +98,38 @@ Then restart Claude Desktop.
 **Claude Code, VS Code Copilot, other assistants, Docker, or running from a clone:** see the
 [install guide](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/install.md).
 
-## Documentation
+### Ask a question
 
-- [Install guide](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/install.md), with fixes for common problems
-- [Tutorials](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tutorials.md): four research questions worked through with real answers
-- [How far to trust the values](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/accuracy.md)
-- [Tool reference](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tools.md)
-- [How the code works](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/developers.md)
+Ask in your own words. You do not need to know the tools or any material IDs:
 
-## What it can do
+- *I need a lead-free replacement for CsPbBr3 with a band gap between 1 and 2 eV. What are my options?*
+- *Here is my CIF file. Which material is it, and is it stable?*
+- *Compare LiFePO4, LiCoO2 and LiMn2O4 as battery cathodes.*
+- *How do people make LiFePO4, and which XRD peaks would show that it worked?*
+- *At which pH and potential does iron rust?*
 
-33 tools, which your assistant picks for you:
+For better answers, name the polymorph or space group if you know it, and ask for the material ID with every value. The
+[tutorials](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tutorials.md) work through four questions with real answers.
 
-| Topic | Examples |
-|---|---|
-| Choose a material | Screen by several properties, find replacements, compare side by side |
-| Know your sample | Match a CIF file, simulate XRD and X-ray absorption, describe the structure |
-| Stability | Energy above hull, phase diagrams, Pourbaix diagrams, phonons |
-| Properties | Electronic, elastic, magnetic, dielectric, piezoelectric |
-| Applications | Battery electrodes, thin-film substrates, surfaces and crystal shapes |
-| Make and share it | Published recipes, citations, export to a Jupyter notebook |
+## Previous version and now
 
-It also offers resources and ready-made prompts, described in the
-[tutorials](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tutorials.md#get-better-answers).
+The project began in May 2025. The first version (0.1) proved the idea: an assistant could query the Materials Project
+in plain language. By December 2026, changes at the Materials Project had stopped 16 of its 23 tools from working. The
+current version (0.3) is a rebuild.
+
+| | Previous version (0.1) | Now (0.3) |
+|---|---|---|
+| Tools | 23, for looking up one kind of data at a time | 33, adding tools to screen, compare, replace, identify and make materials |
+| Working with current Materials Project data | 7 of 23 | All 33 |
+| Answers | Often raw data, up to tens of thousands of characters | Short tables and plots with units and notes |
+| Wrong material ID | Could return the data of an unrelated material | Refused, with advice on how to find the right one |
+| Searching | Hid stable materials unless told otherwise | Shows all matches, most stable first |
+| Installing | Docker, or a copy of the code | One command to test, one block of settings to paste |
+| Testing | None | Automatic tests on every change |
+| Guides | README only | Install guide, tutorials, accuracy guide and tool reference |
+
+Settings from the previous version that start `server/server.py` still work. The old Docker image does not have these
+changes. See the [changelog](https://github.com/benedictdebrah/materials-project-mcp/blob/main/CHANGELOG.md) for details.
 
 ## How far to trust the answers
 
@@ -83,6 +140,14 @@ An assistant can still misread a correct answer. Check the material ID on
 [materialsproject.org](https://materialsproject.org) before you rely on a value.
 
 Stuck, or an answer looks wrong? [Open an issue](https://github.com/benedictdebrah/materials-project-mcp/issues).
+
+## Documentation
+
+- [Install guide](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/install.md), with fixes for common problems
+- [Tutorials](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tutorials.md): four research questions worked through with real answers
+- [How far to trust the values](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/accuracy.md)
+- [Tool reference](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tools.md)
+- [How the code works](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/developers.md)
 
 ## Contributing and citing
 
