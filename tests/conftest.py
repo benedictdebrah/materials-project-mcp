@@ -5,6 +5,7 @@ To record again after changing what a tool requests (needs MP_API_KEY):
 """
 
 import os
+import tempfile
 
 # The client only checks the key's length; recorded requests never use it.
 os.environ.setdefault("MP_API_KEY", "0" * 32)
