@@ -1,22 +1,23 @@
 import os
 import logging
 from typing import Optional, List, Union
-from mcp.server.fastmcp import FastMCP
+from mcp.server.fastmcp import FastMCP, Image
 from pydantic import Field, AnyUrl
+import matplotlib
+matplotlib.use("Agg")  # no display is available when running as a server
 import matplotlib.pyplot as plt
 from pymatgen.electronic_structure.plotter import BSPlotter
 from pymatgen.electronic_structure.bandstructure import BandStructureSymmLine
 from pymatgen.symmetry.analyzer import SpacegroupAnalyzer
 from pymatgen.analysis.diffraction.xrd import XRDCalculator
-from pymatgen.phonon.bandstructure import PhononBandStructureSymmLine
+from pymatgen.phonon.dos import PhononDos
 from pymatgen.phonon.plotter import PhononBSPlotter
-from pymatgen.analysis.wulff import WulffShape
-from emmet.core.electronic_structure import BSPathType
+from emmet.core.band_theory import BSPathType
 from typing import Literal
 from dotenv import load_dotenv 
 from mp_api.client import MPRester
+from mp_api.client.core import MPRestError
 import io 
-import base64
 import sys  
 
 
@@ -49,23 +50,67 @@ def _get_mp_rester() -> MPRester:
     return MPRester(API_KEY)
 
 
+def _plot_to_image(plot, dpi: int = 150) -> Image:
+    """Convert a matplotlib Figure or Axes to an MCP image and close the figure."""
+    fig = plot if isinstance(plot, plt.Figure) else plot.get_figure()
+    buffer = io.BytesIO()
+    fig.savefig(buffer, format="png", dpi=dpi, bbox_inches="tight")
+    plt.close(fig)
+    return Image(data=buffer.getvalue(), format="png")
+
+
+def _get_phonon_data(getter, material_id: str):
+    """
+    Fetch phonon data, preferring the newer "pheasy" dataset over "dfpt".
+
+    Returns:
+        (data, method), or (None, None) if the material has no phonon data.
+    """
+    for method in ("pheasy", "dfpt"):
+        try:
+            data = getter(material_id, phonon_method=method)
+        except MPRestError as e:
+            if not str(e).startswith("No "):  # e.g. "No dfpt phonon data for ..."
+                raise
+            continue
+        if data:
+            return data, method
+    return None, None
+
+
 @mcp.tool()
 async def search_materials(
     elements: Optional[List[str]] = Field(
         default=None,
-        description="List of element symbols to filter by (e.g. ['Si', 'O']). If None, searches across all elements.",
+        description="Elements the material must contain (e.g. ['Si', 'O']). Other elements may also be present; use chemsys for an exact set.",
     ),
-    band_gap_min: float = Field(
-        default=0.0, 
-        description="Lower bound for band gap filtering in eV. Materials with band gaps below this value will be excluded.",
+    exclude_elements: Optional[List[str]] = Field(
+        default=None,
+        description="Elements the material must not contain (e.g. ['Pb']).",
     ),
-    band_gap_max: float = Field(
-        default=10.0, 
-        description="Upper bound for band gap filtering in eV. Materials with band gaps above this value will be excluded.",
+    formula: Optional[str] = Field(
+        default=None,
+        description="Chemical formula (e.g. 'LiFePO4'), anonymous formula (e.g. 'ABO3') or wildcard (e.g. 'Si*').",
     ),
-    is_stable: bool = Field(
-        default=False,
-        description="If True, only returns materials that are thermodynamically stable (energy above hull = 0). If False, returns all materials.",
+    chemsys: Optional[str] = Field(
+        default=None,
+        description="Exact chemical system (e.g. 'Li-Fe-O' returns only materials made of exactly Li, Fe and O).",
+    ),
+    band_gap_min: Optional[float] = Field(
+        default=None,
+        description="Minimum band gap in eV. If None, there is no lower limit.",
+    ),
+    band_gap_max: Optional[float] = Field(
+        default=None,
+        description="Maximum band gap in eV. If None, there is no upper limit.",
+    ),
+    energy_above_hull_max: Optional[float] = Field(
+        default=None,
+        description="Maximum energy above hull in eV/atom (e.g. 0.05 to include near-stable materials).",
+    ),
+    is_stable: Optional[bool] = Field(
+        default=None,
+        description="True: only materials on the convex hull. False: only materials NOT on the hull. None (default): both.",
     ),
     max_results: int = Field(
         default=50, 
@@ -77,16 +122,9 @@ async def search_materials(
     """
     Search for materials in the Materials Project database using various filters.
     
-    This function allows searching for materials based on their elemental composition,
-    band gap range, and thermodynamic stability. Results are returned in a formatted
-    markdown string containing material IDs, formulas, band gaps, and energy above hull values.
-    
-    Args:
-        elements: Optional list of element symbols to filter by (e.g. ['Si', 'O'])
-        band_gap_min: Minimum band gap in eV (default: 0.0)
-        band_gap_max: Maximum band gap in eV (default: 10.0)
-        is_stable: Whether to only return stable materials (default: False)
-        max_results: Maximum number of results to return (default: 50, max: 200)
+    At least one filter is required. Results are sorted by energy above hull, so the
+    most stable materials come first, and the total number of matches is reported even
+    when only some are shown.
         
     Returns:
         str: A formatted markdown string containing the search results
@@ -96,31 +134,63 @@ async def search_materials(
         Returns materials containing Si and O with band gaps between 1 and 5 eV
     """
     logger.info("Starting search_materials query...")
+    if chemsys and "*" not in chemsys:
+        chemsys = "-".join(sorted(el.strip() for el in chemsys.split("-")))
+
+    # Arguments for the client, and the same filters as raw API parameters for counting.
+    search_args = {}
+    count_args = {}
+    if elements:
+        search_args["elements"] = elements
+        count_args["elements"] = ",".join(elements)
+    if exclude_elements:
+        search_args["exclude_elements"] = exclude_elements
+        count_args["exclude_elements"] = ",".join(exclude_elements)
+    if formula:
+        search_args["formula"] = count_args["formula"] = formula
+    if chemsys:
+        search_args["chemsys"] = count_args["chemsys"] = chemsys
+    if band_gap_min is not None or band_gap_max is not None:
+        search_args["band_gap"] = (band_gap_min, band_gap_max)
+        if band_gap_min is not None:
+            count_args["band_gap_min"] = band_gap_min
+        if band_gap_max is not None:
+            count_args["band_gap_max"] = band_gap_max
+    if energy_above_hull_max is not None:
+        search_args["energy_above_hull"] = (None, energy_above_hull_max)
+        count_args["energy_above_hull_max"] = energy_above_hull_max
+    if is_stable is not None:
+        search_args["is_stable"] = count_args["is_stable"] = is_stable
+
+    if not search_args:
+        return "Please give at least one filter, such as elements, formula, chemsys or a band gap range."
+
     with _get_mp_rester() as mpr:
         docs = mpr.materials.summary.search(
-            elements=elements,
-            band_gap=(band_gap_min, band_gap_max),
-            is_stable=is_stable,
+            **search_args,
             fields=["material_id", "formula_pretty", "band_gap", "energy_above_hull"],
+            num_chunks=1,
+            chunk_size=max_results,
+            _sort_fields="energy_above_hull",
         )
+        if not docs:
+            return "No materials found matching your criteria."
+        total = mpr.materials.summary.count(count_args)
 
-    # Truncate results to max_results
-    docs = list(docs)[:max_results]
-
-    if not docs:
-        return "No materials found matching your criteria."
-
+    filters_md = "".join(f"- **{name}**: {value}\n" for name, value in count_args.items())
     results_md = (
         f"## Materials Search Results\n\n"
-        f"- **Elements**: {elements or 'Any'}\n"
-        f"- **Band gap range**: {band_gap_min} eV to {band_gap_max} eV\n"
-        f"- **Stable only**: {is_stable}\n\n"
-        f"**Showing up to {max_results} matches**\n\n"
+        f"{filters_md}\n"
+        f"**Showing {len(docs)} of {total} matches, most stable first**\n\n"
     )
+
+    def fmt(value, unit):
+        return "N/A" if value is None else f"{value:.3f} {unit}"
+
     for i, mat in enumerate(docs, 1):
         results_md += (
             f"**{i}.** ID: `{mat.material_id}` | Formula: **{mat.formula_pretty}** | "
-            f"Band gap: {mat.band_gap:.3f} eV | E above hull: {mat.energy_above_hull:.3f} eV\n"
+            f"Band gap: {fmt(mat.band_gap, 'eV')} | E above hull: {fmt(mat.energy_above_hull, 'eV/atom')}\n"
         )
     return results_md
 
@@ -190,7 +260,7 @@ async def get_electronic_bandstructure(
     
     This function fetches the band structure data from the Materials Project and creates
     a plot showing the electronic band structure along high-symmetry k-points. The plot
-    is returned as a base64-encoded PNG image embedded in a markdown string.
+    is returned as a PNG image.
     
     Args:
         material_id: The Materials Project ID of the material (e.g. 'mp-149')
@@ -219,50 +289,8 @@ async def get_electronic_bandstructure(
     # Generate the plot 
     plotter = BSPlotter(bs)
     ax = plotter.get_plot()
-    fig = ax.get_figure()  
-    
-
-
-    plt.title(f"Band Structure for {material_id} using {path_type} path")   
-    plt.ylabel("Energy (eV)")
-    plt.tight_layout()
-    #plot the image 
-    # Save the figure to a buffer
-    buffer = io.BytesIO()
-    fig.savefig(buffer, format='png', dpi=150, bbox_inches='tight')
-    buffer.seek(0)
-    #plt.close(fig)  # Close the figure to free memory
-    # return image object 
-    return fig
-
-    
-
-
-    ## save to buffer 
-    #buffer = io.BytesIO()
-    #fig.savefig(buffer, format='png', dpi=70, bbox_inches='tight')
-    #plt.close(fig)  # Close the figure to free memory
-
-    ## figure dimensions 
-    #fig_width = fig.get_figwidth() * fig.dpi
-    #fig_height = fig.get_figheight() * fig.dpi
-
-
-    #band_image_data = buffer.getvalue()
-    #image_base64 = base64.b64encode(band_image_data).decode('ascii')
-
-    #return {
-    #    "success": True,   
-    #    "material_id": material_id,
-    #    "image_base64": image_base64[:40000],
-    #    "metadata": {
-    #           # "material_id": material_id,
-    #            "path_type": path_type,
-    #            "description": f"Band structure plot for material {material_id} using {path_type} path",
-    #            "width": int(fig_width),
-    #            "height": int(fig_height)
-    #        }
-    #}
+    ax.set_title(f"Band Structure for {material_id} using {path_type} path")
+    return _plot_to_image(ax)
 
 
 @mcp.tool()
@@ -305,7 +333,7 @@ async def get_phonon_bandstructure(
         ..., 
         description="Materials Project ID (e.g. 'mp-149'). Must be a valid MP ID."
     ),
-) -> str:
+):
     """
     Retrieve the phonon band structure for a given material.
     
@@ -322,44 +350,14 @@ async def get_phonon_bandstructure(
 
     logger.info(f"Fetching phonon band structure for {material_id}...")
     with _get_mp_rester() as mpr:
-        bs = mpr.get_phonon_bandstructure_by_material_id(material_id)
+        bs, method = _get_phonon_data(mpr.get_phonon_bandstructure_by_material_id, material_id)
 
-    if not isinstance(bs, PhononBandStructureSymmLine):
-        return "Cannot plot phonon band structure. Only line-mode paths are plottable."    
+    if not bs:
+        return f"No phonon band structure found for {material_id}."
 
-    plotter = PhononBSPlotter(bs)
-    fig = plotter.get_plot()
-    
-    plt.title(f"Phonon Band Structure for {material_id}")
-    plt.ylabel("Frequency (THz)")
-    plt.tight_layout()
-    # Save the figure to a buffer
-    buffer = io.BytesIO()
-    fig.savefig(buffer, format='png', dpi=300, bbox_inches='tight')
-    plt.close(fig)
-
-    # Convert the buffer to base64
-    phonon_image_data = buffer.getvalue()
-    image_base64 = base64.b64encode(phonon_image_data).decode('ascii')
-    
-    # figure dimensions
-    fig_width = fig.get_figwidth() * fig.dpi
-    fig_height = fig.get_figheight() * fig.dpi
-
-    
-    return {
-        "success": True,
-        "material_id": material_id,
-        "image_base64": image_base64,
-        "metadata": {
-            "path_type": "phonon",
-            "description": f"Phonon band structure plot for material {material_id}",
-            "width": int(fig_width),
-            "height": int(fig_height)
-        }
-    }
- 
-
+    ax = PhononBSPlotter(bs.to_pmg).get_plot()
+    ax.set_title(f"Phonon Band Structure for {material_id} ({method})")
+    return _plot_to_image(ax)
 
 
 @mcp.tool()
@@ -378,12 +376,14 @@ async def get_phonon_dos_by_id(
     """
     logger.info(f"Fetching phonon density of states for {material_id}...")
     with _get_mp_rester() as mpr:
-        dos = mpr.get_phonon_dos_by_material_id(material_id)
+        dos, method = _get_phonon_data(mpr.get_phonon_dos_by_material_id, material_id)
 
     if not dos:
         return f"No density of states found for {material_id}."
 
-    return f"Phonon density of states for {material_id}: {dos}"
+    # A CompletePhononDos prints only its structure, so print the plain DOS instead.
+    table = PhononDos(dos.to_pmg.frequencies, dos.to_pmg.densities)
+    return f"Phonon density of states for {material_id} ({method}), frequency in THz:\n{table}"
     
 
 @mcp.tool()
@@ -522,10 +522,11 @@ async def get_atom_reference_data(
     if not atom_data:
         return f"No atom data retrieved for functionals {funcs}"
 
-    atom_references = "| Element | Reference Energy (eV/atom) |\n"
+    atom_references = "| Functional | Element | Reference Energy (eV/atom) |\n|---|---|---|\n"
 
-    for element, energy in atom_data.items():
-        atom_references += f"| **{element}** | {energy} | \n"
+    for func, energies in atom_data.items():
+        for element, energy in energies.items():
+            atom_references += f"| {func} | **{element}** | {energy} |\n"
 
     return atom_references
 
@@ -973,9 +974,24 @@ async def get_insertion_electrodes(
     """
     logger.info(f"Getting Insertion Electrodes data for material: {material_id}")
     with _get_mp_rester() as mpr:
-        electrodes_docs = mpr.materials.insertion_electrodes.search(material_id)
+        materials = mpr.materials.summary.search(
+            material_ids=[material_id], fields=["material_id", "elements"]
+        )
+        if not materials:
+            return f"No material found with ID {material_id}."
+        # Electrodes cannot be queried by material ID, so search by composition and
+        # keep those in which this material is one of the phases.
+        material = materials[0]
+        n_elements = len(material.elements)
+        candidates = mpr.materials.insertion_electrodes.search(
+            elements=[str(el) for el in material.elements],
+            num_elements=(max(1, n_elements - 1), n_elements + 1),
+        )
+        electrodes_docs = [
+            doc for doc in candidates
+            if material.material_id in (doc.material_ids or [])
+        ]
 
-    
     if not electrodes_docs:
         logger.info(f"No Insertion Electrodes data for material: {material_id}")
         return f"No Insertion Electrodes data for material: {material_id}"
@@ -984,7 +1000,6 @@ async def get_insertion_electrodes(
     for idx, data in enumerate(electrodes_docs):
         electrodes_md += f"## Electrode {idx + 1}\n\n"
         electrodes_md += f"- **Battery Type:** {getattr(data, 'battery_type', 'N/A')}\n"
-        electrodes_md += f"- **Battery ID:** {getattr(data, 'battery_id', 'N/A')}\n"
         electrodes_md += f"- **Battery Formula:** {getattr(data, 'battery_formula', 'N/A')}\n"
         electrodes_md += f"- **Working Ion:** {getattr(data, 'working_ion', 'N/A')}\n"
         electrodes_md += f"- **Number of Steps:** {getattr(data, 'num_steps', 'N/A')}\n"
@@ -1115,54 +1130,22 @@ async def construct_wulff_shape(
     """
     logging.info(f"Getting Wulff shape for material: {material_id}")
     with _get_mp_rester() as mpr: 
-        surface_data = mpr.surface_properties.search(material_id)
+        wulff_shape = mpr.get_wulff_shape(material_id)
 
+    if wulff_shape is None:
+        return f"No surface data available to build a Wulff shape for {material_id}."
 
-    if not surface_data: 
-        return f"No surface data collected for wulff shape"
-    
-    try: 
-        surface_energies = []
-        miller_indices = []
-
-        for surface in surface_data[0].surfaces: 
-            miller_indices.append(surface.miller_index)
-            surface_energies.append(surface.surface_energy)
-        
-        structure = mpr.get_structure_by_material_id(material_id=[material_id])
-        
-        wulff_shape = WulffShape(
-            lattice=structure.lattice, 
-            miller_list=miller_indices, 
-            e_surf_list=surface_energies
-        )
-
-        # plot the shape 
-        import io 
-        import base64
-        fig = wulff_shape.get_plot()
-        #fig.suptitle(f"Wulff Shape\nVolume: {wulff_shape.volume:.3f} Ų", fontsize=14)
-        buffer = io.BytesIO()
-        fig.savefig(buffer, format='png', dpi=300, bbox_inches='tight')
-        buffer.seek(0)
-        image_base64 = base64.b64encode(buffer.read()).decode()
-        # get the image
-        #plt.close(fig) 
-        return {
-            "success": True,
-            "material_id": material_id,
-            "volume": round(wulff_shape.volume, 3),
-            "surface_count": len(surface_energies),
-            "miller_indices": miller_indices,
-            "surface_energies": surface_energies,
-            "image_base64": image_base64,
-            "message": f"Wulff shape constructed for {material_id}"
-        }
-
-    except Exception as e: 
-        logging.error(f"Error occurred constructing wulff shape: {e}")
-        return f"No wulff shape construted for material: {material_id}"
-
+    facets = "\n".join(
+        f"- {tuple(miller)}: {energy:.3f} J/m², {wulff_shape.area_fraction_dict[tuple(miller)]:.1%} of the area"
+        for miller, energy in sorted(wulff_shape.miller_energy_dict.items(), key=lambda kv: kv[1])
+    )
+    summary = (
+        f"Wulff shape for {material_id}\n\n"
+        f"- Weighted surface energy: {wulff_shape.weighted_surface_energy:.3f} J/m²\n"
+        f"- Shape factor: {wulff_shape.shape_factor:.3f}\n\n"
+        f"Surface energies:\n{facets}"
+    )
+    return [summary, _plot_to_image(wulff_shape.get_plot())]
 
 
 @mcp.resource(uri="materials_docs://{filename}")
@@ -1208,31 +1191,30 @@ async def get_doi(
     )
 ) -> str: 
     """
-    Get DOI  and bibTex reference for a given material ID.
+    Get the DOI of a Materials Project entry, and BibTeX for the literature it is based on.
     
     Args:
         material_id (str): The Materials Project ID of the material (e.g. 'mp-149')
     Returns:
-        str: A formatted markdown string containing the DOI and bibTex reference
+        str: A formatted markdown string containing the DOI and source references
     """
-    logger.info("Fetching DOI for material ID {material_id}...")
+    logger.info(f"Fetching DOI for material ID {material_id}...")
     with _get_mp_rester() as mpr:
-        doi_data = mpr.doi.get_data_by_id(material_id)
+        doi_docs = mpr.doi.search(material_ids=[material_id])
+        references = mpr.get_material_id_references(material_id)
 
-    if not doi_data:
+    doi = doi_docs[0].doi if doi_docs else None
+    if not doi and not references:
         return f"No DOI found for material ID {material_id}."
     
-    dos_markdown = f"## DOI Information for {material_id}\n\n"
-    dos_markdown += f"- **DOI:** {doi_data.doi} \n\n"
-    dos_markdown += f"- **BibTeX:**\n```\n{doi_data.bibtex}\n```\n"
+    doi_markdown = f"## DOI Information for {material_id}\n\n"
+    doi_markdown += f"- **Materials Project DOI:** {f'https://doi.org/{doi}' if doi else 'N/A'}\n\n"
+    if references:
+        shown = references[:10]
+        doi_markdown += f"### Source references (showing {len(shown)} of {len(references)})\n\n"
+        doi_markdown += "```bibtex\n" + "\n".join(ref.strip() for ref in shown) + "\n```\n"
     
-    return dos_markdown
-
-
-
-
-
-
+    return doi_markdown
 
 
 if __name__ == "__main__":

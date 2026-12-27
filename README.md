@@ -80,29 +80,21 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
    cd materials-project-mcp
    ```
 
-3. **Create and activate virtual environment:**
+3. **Install dependencies:**
    ```bash
-   uv venv
-   source .venv/bin/activate  # Linux/macOS
-   # or
-   .venv\Scripts\activate     # Windows
+   uv sync
    ```
 
-4. **Install dependencies:**
-   ```bash
-   uv pip install -r requirements.txt
-   ```
-
-5. **Set your API key:**
+4. **Set your API key:**
    ```bash
    export MP_API_KEY="your-api-key"  # Linux/macOS
    # or
    set MP_API_KEY=your-api-key       # Windows
    ```
 
-6. **Test the installation:**
+5. **Test the installation:**
    ```bash
-   python server.py
+   uv run python server/server.py
    ```
 
 ## Step 2 : Setup with Claude Desktop
@@ -178,9 +170,10 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
            "command": "/usr/local/bin/uv",
            "args": [
              "run",
-             "--with",
-             "mcp[cli],aiohttp,pydantic,mp_api,pymatgen,emmet-core",
-             "/path/to/your/server.py"
+             "--directory",
+             "/path/to/materials-project-mcp",
+             "python",
+             "server/server.py"
            ],
            "env": {
              "MP_API_KEY": "your-api-key"
@@ -194,7 +187,7 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
 
 4. **Replace placeholders:**
    - `your-api-key` with your Materials Project API key
-   - `/path/to/your/server.py` with the actual path to server.py
+   - `/path/to/materials-project-mcp` with the folder you cloned
 
 5. **Ensure Docker Desktop is running** (for Docker configurations)
 
@@ -212,9 +205,19 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
 
 1. **Test MCP server locally:**
    ```bash
-   mcp dev server.py
+   uv run mcp dev server/server.py
    ```
    Look for the line "🔗 Open inspector with token pre-filled:" and use that URL
+
+2. **Run the offline tests** (no API key needed):
+   ```bash
+   uv run pytest
+   ```
+
+3. **Call every tool against the live Materials Project** (needs `MP_API_KEY`):
+   ```bash
+   uv run python scripts/live_check.py
+   ```
 
 ### Development Workflow
 
@@ -226,7 +229,7 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
 2. **Make your changes and test:**
    ```bash
    # Local testing with MCP Inspector
-   mcp dev server.py
+   uv run mcp dev server/server.py
    # Use the inspector URL to test your changes interactively
    
    # Docker testing
@@ -249,7 +252,7 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
 
 ## Available Tools & Features
 
-- **search_materials** - Search by elements, band gap range, stability
+- **search_materials** - Search by elements, formula, chemical system, band gap, stability; most stable first
 - **get_structure_by_id** - Get crystal structures and lattice parameters
 - **get_electronic_bandstructure** - Plot electronic band structures
 - **get_electronic_dos_by_id** - Get electronic density of states
@@ -269,6 +272,8 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
 - **get_surface_properties** - Surface energies, work functions, and Wulff shapes
 - **get_grain_boundaries** - Computed grain boundaries for a material
 - **get_insertion_electrodes** - Insertion electrode and battery data
+- **construct_wulff_shape** - Plot the Wulff shape with surface energies
+- **get_doi** - DOI and BibTeX source references for a material
 - **get_oxidation_states** - Element oxidation states, formula, and structure info
 
 ## Troubleshooting
@@ -307,7 +312,7 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
 
 ### Getting Help
 
-- **MCP Inspector**: Use `mcp dev server.py` for interactive testing and debugging.
+- **MCP Inspector**: Use `uv run mcp dev server/server.py` for interactive testing and debugging.
 - **GitHub Issues**: [Create an Issue](https://github.com/yourusername/materials-project-mcp/issues) for bug reports, feature requests, or questions.
 - **Materials Project API Docs**: [docs.materialsproject.org](https://docs.materialsproject.org/)
 - **MCP Documentation**: [modelcontextprotocol.io](https://modelcontextprotocol.io/)
