@@ -5,6 +5,7 @@ To record again after changing what a tool requests (needs MP_API_KEY):
 """
 
 import os
+import tempfile
 
 # The client only checks the key's length; recorded requests never use it.
 os.environ.setdefault("MP_API_KEY", "0" * 32)
@@ -37,12 +38,14 @@ def vcr_config():
 
 
 @pytest.fixture(autouse=True)
-def fresh_client_caches():
+def fresh_client_caches(tmp_path, monkeypatch):
     """Clear the client's own caches, so each test records and replays the same requests in any order."""
     from mp_api.client import MPRester
     from mp_api.client.contribs import client as contribs
     from mp_api.client.core.client import BaseRester
 
+    # The client also keeps an API description in the temporary folder.
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     for owner in (MPRester, BaseRester, contribs):
         for cached in list(vars(owner).values()):
             cached = getattr(cached, "__func__", cached)
