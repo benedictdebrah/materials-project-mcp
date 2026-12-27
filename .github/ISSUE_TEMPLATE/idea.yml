@@ -1,0 +1,15 @@
+name: Suggest a tool or improvement
+description: Tell us what your research needs
+labels: [enhancement]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Which research question would you like to ask?
+      placeholder: "I have an XRD pattern of my sample and want to know..."
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you answer it today?

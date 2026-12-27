@@ -1,0 +1,55 @@
+name: Release
+
+# Push a tag such as v0.3.0 to publish that version. CONTRIBUTING.md lists the one-time setup.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: The tag must match the version in pyproject.toml
+        run: test "$GITHUB_REF_NAME" = "v$(uv version --short)"
+      - run: uv sync --locked
+      - run: uv run pytest --block-network
+
+  pypi:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write # lets PyPI verify this workflow, so no password is stored
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build
+      - run: uv publish
+
+  docker:
+    needs: check
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: benedict2002/materials-project-mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          username: benedict2002
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ github.ref_name }}

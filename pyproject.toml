@@ -1,8 +1,18 @@
 [project]
 name = "materials-project-mcp"
-version = "0.2.0"
-description = "MCP server for querying and plotting Materials Project data"
+version = "0.3.0"
+description = "MCP server that lets AI assistants search, compare and plot Materials Project data"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Benedict Debrah" }, { name = "Peniel Fiawornu" }]
+keywords = ["materials science", "Materials Project", "MCP", "DFT", "crystallography"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
 requires-python = ">=3.12"
 dependencies = [
     "emmet-core>=0.88.5",
@@ -14,6 +24,11 @@ dependencies = [
     "pymatgen>=2026.10.24",
     "python-dotenv>=1.1",
 ]
+
+[project.urls]
+Homepage = "https://github.com/benedictdebrah/materials-project-mcp"
+Issues = "https://github.com/benedictdebrah/materials-project-mcp/issues"
+Changelog = "https://github.com/benedictdebrah/materials-project-mcp/blob/main/CHANGELOG.md"
 
 [project.scripts]
 materials-project-mcp = "materials_project_mcp.server:main"

@@ -91,7 +91,7 @@ async def database() -> str:
 
     def read():
         with connect() as mpr:
-            return mpr.get_database_version()
+            return mpr.db_version
 
     version = await _call(read)
     return (

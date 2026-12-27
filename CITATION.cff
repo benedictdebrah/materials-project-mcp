@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: Please cite this software, and the Materials Project, whose data it uses.
+title: Materials Project MCP
+type: software
+version: 0.3.0
+license: MIT
+repository-code: https://github.com/benedictdebrah/materials-project-mcp
+authors:
+  - family-names: Debrah
+    given-names: Benedict
+  - family-names: Fiawornu
+    given-names: Peniel
+references:
+  - type: article
+    title: "Commentary: The Materials Project: A materials genome approach to accelerating materials innovation"
+    authors:
+      - family-names: Jain
+        given-names: Anubhav
+      - name: others
+    journal: APL Materials
+    volume: 1
+    issue: 1
+    start: 011002
+    year: 2013
+    doi: 10.1063/1.4812323

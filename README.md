@@ -1,257 +1,125 @@
 # Materials Project MCP
 
-A Model Context Protocol (MCP) server for querying the Materials Project database using the mp_api client.
+Ask your AI assistant about materials, and get answers you can check.
 
-## Requirements
+This server connects assistants such as Claude, VS Code Copilot and Cursor to the
+[Materials Project](https://materialsproject.org), a free database of more than 150,000 computed materials.
+Every answer gives units, a material ID you can look up, and notes on how far to trust it.
 
-- **Materials Project API Key** - [Get one here](https://materialsproject.org/) (free account required)
-- **Docker Desktop** (must be running)
-- **Python 3.12+** with [uv](https://github.com/astral-sh/uv)
+![Phase diagram of Li-Fe-O, band structure of silicon and its simulated XRD pattern](https://raw.githubusercontent.com/benedictdebrah/materials-project-mcp/main/docs/examples.png)
 
+## Try asking
 
+- *I need a lead-free replacement for CsPbBr3 with a band gap between 1 and 2 eV. What are my options?*
+- *Here is my CIF file. Which material is it, and is it stable?*
+- *Compare LiFePO4, LiCoO2 and LiMn2O4 as battery cathodes.*
+- *How do people make LiFePO4, and which XRD peaks would show that it worked?*
+- *At which pH and potential does iron rust?*
 
-### Getting Your Materials Project API Key
+## Install
 
-1. Visit [Materials Project](https://materialsproject.org/)
-2. Create a free account or log in
-3. Go to your dashboard
-4. Navigate to API settings
-5. Generate or copy your API key
-6. Keep this key secure - you'll need it for setup
+You need a free [Materials Project API key](https://materialsproject.org/api) and
+[uv](https://docs.astral.sh/uv/getting-started/installation/). Keep the key private.
 
-## Installation Options
+**1. Check that it works.** The first run downloads about 150 packages, so it can take a few minutes.
 
-### Step 1: Docker (Recommended)
+```bash
+MP_API_KEY=your-key uvx --from git+https://github.com/benedictdebrah/materials-project-mcp materials-project-mcp doctor
+```
 
-#### Using Docker Run
-1. **Install Docker Desktop:**
-   - Download from [docker.com](https://www.docker.com/products/docker-desktop/)
-   - Install and **make sure Docker Desktop is running**
+On Windows PowerShell, run `$env:MP_API_KEY="your-key"` first, then the command from `uvx` on.
 
-2. **Pull the Docker image:**
-   ```bash
-   docker pull benedict2002/materials-project-mcp
-   ```
+**2. Add it to your assistant.**
 
-3. **Test the installation:**
-   ```bash
-   docker run --rm -i -e MP_API_KEY="your-api-key" benedict2002/materials-project-mcp
-   ```
+<details open>
+<summary><b>Claude Desktop</b></summary>
 
-#### Using Docker Compose (Easiest)
-1. **Install Docker Desktop and make sure it's running**
+Open Settings, Developer, Edit Config, and add:
 
-2. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   cd materials-project-mcp
-   ```
+```json
+{
+  "mcpServers": {
+    "materials-project": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/benedictdebrah/materials-project-mcp", "materials-project-mcp"],
+      "env": { "MP_API_KEY": "your-key" }
+    }
+  }
+}
+```
 
-3. **Create a `.env` file:**
-   ```bash
-   echo "MP_API_KEY=your-materials-project-api-key" > .env
-   ```
+Then restart Claude Desktop.
+</details>
 
-4. **Test the setup:**
-   ```bash
-   docker-compose up
-   ```
+<details>
+<summary><b>Claude Code</b></summary>
 
-5. **For background running:**
-   ```bash
-   docker-compose up -d
-   ```
+```bash
+claude mcp add materials-project -e MP_API_KEY=your-key -- uvx --from git+https://github.com/benedictdebrah/materials-project-mcp materials-project-mcp
+```
+</details>
 
-6. **Stop the service:**
-   ```bash
-   docker-compose down
-   ```
+<details>
+<summary><b>VS Code Copilot</b></summary>
 
-### Step 1 : Local Python Installation
+Create `.vscode/mcp.json`. VS Code asks for the key and stores it safely:
 
-1. **Install uv (if not already installed):**
-   ```bash
-   curl -Ls https://astral.sh/uv/install.sh | sh
-   ```
+```json
+{
+  "inputs": [
+    { "type": "promptString", "id": "mp-key", "description": "Materials Project API key", "password": true }
+  ],
+  "servers": {
+    "materials-project": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/benedictdebrah/materials-project-mcp", "materials-project-mcp"],
+      "env": { "MP_API_KEY": "${input:mp-key}" }
+    }
+  }
+}
+```
+</details>
 
-2. **Clone the repository:**
-   ```bash
-   git clone <repository-url>
-   cd materials-project-mcp
-   ```
+<details>
+<summary><b>Docker instead of uv</b></summary>
 
-3. **Install dependencies:**
-   ```bash
-   uv sync
-   ```
+Docker must be running. Use this in any of the settings above:
 
-4. **Set your API key:**
-   ```bash
-   export MP_API_KEY="your-api-key"  # Linux/macOS
-   # or
-   set MP_API_KEY=your-api-key       # Windows
-   ```
+```json
+{
+  "command": "docker",
+  "args": ["run", "--rm", "-i", "-e", "MP_API_KEY", "benedict2002/materials-project-mcp"],
+  "env": { "MP_API_KEY": "your-key" }
+}
+```
+</details>
 
-5. **Test the installation:**
-   ```bash
-   uv run materials-project-mcp
-   ```
+<details>
+<summary><b>From a clone of this repository</b></summary>
 
-## Step 2 : Setup with Claude Desktop
+Run `uv sync`, then use:
 
-1. **Locate your Claude configuration file:**
-   - **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-   - **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+```json
+{
+  "command": "uv",
+  "args": ["run", "--directory", "/path/to/materials-project-mcp", "materials-project-mcp"],
+  "env": { "MP_API_KEY": "your-key" }
+}
+```
 
-2. **Choose your configuration method:**
+Settings that start `server/server.py` still work.
+</details>
 
-   **Using Docker Run**
-   ```json
-   {
-     "mcpServers": {
-       "Materials Project MCP": {
-         "command": "docker",
-         "args": [
-           "run", "--rm", "-i",
-           "-e", "MP_API_KEY=your-materials-project-api-key",
-           "benedict2002/materials-project-mcp"
-         ]
-       }
-     }
-   }
-   ```
+## How far to trust the answers
 
-3. **Replace `your-materials-project-api-key` with your actual API key**
+The values are computed with density functional theory at 0 K. They are good for choosing what to study, but they
+are not measurements. For example, band gaps are usually too small, often by 30-50%. The
+`materials://guide/accuracy` resource covers each property, with sources.
 
-4. **Ensure Docker Desktop is running**
+An assistant can still misread a correct answer. Check the material ID on
+[materialsproject.org](https://materialsproject.org) before you rely on a value.
 
-5. **Restart Claude Desktop**
-
-6. **Verify installation:**
-   - Open a new chat in Claude
-   - Ask something like "Search for silicon materials in the Materials Project database" or test any of the availabe tools.
-   - You should see Materials Project data in the response
-
-## Setup with VS Code Copilot
-
-1. **Open VS Code Settings:**
-   - Press `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (macOS)
-   - Type "Preferences: Open User Settings (JSON)"
-   - Select it to open settings.json
-
-2. **Add MCP configuration:**
-   ```json
-   {
-     "mcp": {
-       "inputs": [],
-       "servers": {
-         "Materials Project MCP": {
-           "command": "docker",
-           "args": [
-             "run", "--rm", "-i",
-             "-e", "MP_API_KEY=your-api-key",
-             "benedict2002/materials-project-mcp"
-           ]
-         }
-       }
-     },
-     "chat.mcp.discovery.enabled": true,
-     "workbench.secondarySideBar.showLabels": false
-   }
-   ```
-
-3. **Alternative: Local Python setup for VS Code:**
-   ```json
-   {
-     "mcp": {
-       "inputs": [],
-       "servers": {
-         "Materials Project MCP": {
-           "command": "/usr/local/bin/uv",
-           "args": [
-             "run",
-             "--directory",
-             "/path/to/materials-project-mcp",
-             "materials-project-mcp"
-           ],
-           "env": {
-             "MP_API_KEY": "your-api-key"
-           }
-         }
-       }
-     },
-     "chat.mcp.discovery.enabled": true
-   }
-   ```
-
-4. **Replace placeholders:**
-   - `your-api-key` with your Materials Project API key
-   - `/path/to/materials-project-mcp` with the folder you cloned
-
-5. **Ensure Docker Desktop is running** (for Docker configurations)
-
-6. **Restart VS Code**
-
-7. **Test in VS Code:**
-   - Open VS Code chat/copilot
-   - Ask about materials from the Materials Project
-   - The Docker container will start automatically when VS Code makes requests
-
-
-## Testing & Development (developers)
-
-### Testing Your Installation
-
-1. **Test MCP server locally:**
-   ```bash
-   uv run mcp dev server/server.py
-   ```
-   Look for the line "🔗 Open inspector with token pre-filled:" and use that URL
-
-2. **Run the offline tests** (no API key needed):
-   ```bash
-   uv run pytest
-   ```
-
-3. **Call every tool against the live Materials Project** (needs `MP_API_KEY`):
-   ```bash
-   uv run python scripts/live_check.py
-   ```
-
-### Development Workflow
-
-1. **Create a feature branch:**
-   ```bash
-   git checkout -b feature-name
-   ```
-
-2. **Make your changes and test:**
-   ```bash
-   # Local testing with MCP Inspector
-   uv run mcp dev server/server.py
-   # Use the inspector URL to test your changes interactively
-   
-   # Docker testing
-   docker build -t materials-project-mcp-local .
-   docker run --rm -i -e MP_API_KEY="your-api-key" materials-project-mcp-local
-   
-   # Docker Compose testing
-   docker-compose up --build
-   ```
-
-3. **Commit and push:**
-   ```bash
-   git add .
-   git commit -m "Add feature description"
-   git push origin feature-name
-   ```
-
-4. **Open a pull request**
-
-
-## Available Tools & Features
-
-Every answer gives units, the material ID and notes on its limits. Plots are returned as images.
+## Tools
 
 **Start from a question**
 - **identify_structure** - Match your own CIF or POSCAR to known materials
@@ -314,47 +182,20 @@ Ready-made starting points: `analyse_material`, `find_material_for`, `replace_ma
 
 ## Troubleshooting
 
-### Common Issues
+Run the `doctor` command from step 1 first. It says whether the key, the connection or something else is wrong.
 
-1. **"Invalid API key" error:**
-   - Verify your API key is correct
-   - Check that you've set the environment variable properly
-   - Ensure your Materials Project account is active
+- **No tools in your assistant:** check the settings file for a missing comma or bracket, then restart the assistant.
+- **`uvx` is not found:** give its full path as the command. `which uvx` prints it (`where uvx` on Windows).
+- **The first start times out:** run `doctor` once in a terminal, which downloads everything.
 
-2. **"Docker not found" or "Cannot connect to Docker daemon":**
-   - **Make sure Docker Desktop is installed and running**
-   - You should see the Docker Desktop icon in your system tray/menu bar
-   - Try `docker --version` to verify Docker is accessible
-   - On Windows/Mac: Open Docker Desktop application
-   - On Linux: Start Docker service with `sudo systemctl start docker`
+Still stuck, or an answer looks wrong? [Open an issue](https://github.com/benedictdebrah/materials-project-mcp/issues).
 
-3. **Container startup issues:**
-   - Docker containers start automatically when Claude/VS Code makes requests
-   - No need to manually start containers - they're ephemeral (start → run → stop)
-   - Each query creates a fresh container instance
+## Contributing and citing
 
-4. **Docker Compose issues:**
-   - Make sure Docker Compose is installed: `docker-compose --version`
-   - Check your `.env` file exists and has the correct API key
-   - Verify the docker-compose.yml file is in the correct location
-   - Ensure Docker Desktop is running
+See [CONTRIBUTING.md](https://github.com/benedictdebrah/materials-project-mcp/blob/main/CONTRIBUTING.md). To cite this
+software use [CITATION.cff](https://github.com/benedictdebrah/materials-project-mcp/blob/main/CITATION.cff), and please
+[cite the Materials Project](https://materialsproject.org/about/cite) too.
 
-5. **MCP server not recognized in Claude:**
-   - Check your configuration file path
-   - Verify JSON syntax is correct
-   - Restart Claude Desktop after configuration changes
-   - Ensure Docker Desktop is running
-
-
-### Getting Help
-
-- **MCP Inspector**: Use `uv run mcp dev server/server.py` for interactive testing and debugging.
-- **GitHub Issues**: [Create an Issue](https://github.com/yourusername/materials-project-mcp/issues) for bug reports, feature requests, or questions.
-- **Materials Project API Docs**: [docs.materialsproject.org](https://docs.materialsproject.org/)
-- **MCP Documentation**: [modelcontextprotocol.io](https://modelcontextprotocol.io/)
-- **Docker Help**: [docs.docker.com](https://docs.docker.com/)
-
----
 ### Authors
 
 - Benedict Debrah

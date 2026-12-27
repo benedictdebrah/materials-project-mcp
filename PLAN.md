@@ -130,11 +130,13 @@ ten answers against the MP website. Release **0.2.0**.
 ## M3: Easy install
 
 - [ ] **3.1 Publish to PyPI** from CI on a version tag. Check that the name is free first.
-- [ ] **3.2 Add a `doctor` command** that checks the key, the network, and one query.
+- [x] **3.2 Add a `doctor` command** that checks the key, the network, and one query.
 - [ ] **3.3 Rebuild the Docker image** in CI on each release.
-- [ ] **3.4 Rewrite the README:** what it does with one screenshot, a one-minute install,
+- [x] **3.4 Rewrite the README:** what it does with one screenshot, a one-minute install,
       five example questions, then reference. Fix the wrong paths.
-- [ ] **3.5 Add** `CONTRIBUTING.md`, `CITATION.cff`, `CHANGELOG.md`, and issue templates.
+- [x] **3.5 Add** `CONTRIBUTING.md`, `CITATION.cff`, `CHANGELOG.md`, and issue templates.
+      3.1 and 3.3 are written (`release.yml`) but need the one-time setup in `CONTRIBUTING.md` **[person]**.
+      After the first release, shorten the README command to `uvx materials-project-mcp`.
 - [ ] **3.6 Archive on Zenodo** for a DOI, and list it in MCP directories.
 - [ ] **3.7 [person] Watch two newcomers install it** without helping them.
 

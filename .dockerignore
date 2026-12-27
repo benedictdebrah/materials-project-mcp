@@ -1,6 +1,10 @@
-.git
-.venv
-.env
-__pycache__
-.pytest_cache
-server/.ipynb
+# Only what the image needs. Above all, never copy .env: it holds an API key.
+*
+!src
+!server
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+**/__pycache__
+**/.env

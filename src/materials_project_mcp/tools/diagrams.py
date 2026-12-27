@@ -71,6 +71,8 @@ def get_phase_diagram(
 
         with plotting():
             axes = PDPlotter(diagram, backend="matplotlib", show_unstable=0).get_plot()
+            for label in axes.texts:
+                label.set_fontsize(15)  # the default makes neighbouring labels overlap
             axes.set_title(f"{name} phase diagram (0 K)", pad=24, fontsize=16)
             parts.append(to_image(axes, dpi=80))
     limit = 30

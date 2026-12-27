@@ -18,3 +18,24 @@ jobs:
       - run: uv run ruff check .
       # Recorded responses only: any real network request fails the test.
       - run: uv run pytest --block-network
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build
+      - name: Install the built package on its own and start it
+        run: |
+          uv venv clean
+          uv pip install --python clean dist/*.whl
+          clean/bin/python scripts/smoke_test.py clean/bin/materials-project-mcp
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: docker build -t materials-project-mcp .
+      - run: uv sync --locked
+      - run: uv run python scripts/smoke_test.py docker run --rm -i materials-project-mcp
