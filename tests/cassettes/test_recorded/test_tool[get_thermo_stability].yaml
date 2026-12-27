@@ -6,7 +6,7 @@ interactions:
     uri: https://api.materialsproject.org/heartbeat
   response:
     body:
-      string: '{"status":"OK","time":"2026-12-27T07:00:16.048920","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+      string: '{"status":"OK","time":"2026-12-27T07:09:03.051213","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
     headers:
       Content-Encoding:
       - gzip
@@ -19,13 +19,13 @@ interactions:
     body: null
     headers: {}
     method: GET
-    uri: https://api.materialsproject.org/materials/thermo/?material_ids=mp-149&thermo_types=GGA_GGA%2BU_R2SCAN&_all_fields=True&_limit=1000
+    uri: https://api.materialsproject.org/materials/thermo/?material_ids=mp-1575286&thermo_types=GGA_GGA%2BU_R2SCAN&_limit=1000&_fields=material_id%2Cformula_pretty%2Cenergy_above_hull%2Cformation_energy_per_atom%2Cis_stable%2Cthermo_type%2Cdecomposes_to
   response:
     body:
-      string: '{"data":[{"builder_meta":{"emmet_version":"0.87.3rc1","pymatgen_version":"2026.9.23","run_id":"1ea0d330-4aa4-4884-9bdb-5ed3e19dc533","batch_id":null,"database_version":"2026.09.28","build_date":"2026-09-25T18:20:03.759000","license":"BY-C"},"nsites":2,"elements":["Si"],"nelements":1,"composition":{"Si":2.0},"composition_reduced":{"Si":1.0},"formula_pretty":"Si","formula_anonymous":"A","chemsys":"Si","volume":40.32952684741405,"density":2.3128002565764314,"density_atomic":20.164763423707026,"symmetry":{"crystal_system":"Cubic","symbol":"Fd-3m","hall":"F
-        4d 2 3 -1d","number":227,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaaaaft","deprecated":false,"deprecation_reasons":null,"last_updated":"2026-09-25T18:20:03.766000","origins":[{"name":"energy","task_id":"aaaeguxu","last_updated":"2026-09-25T18:20:03.759000"}],"warnings":[],"property_name":"thermo","thermo_type":"GGA_GGA+U_R2SCAN","uncorrected_energy_per_atom":-8.773764595,"energy_per_atom":-8.773764595,"energy_uncertainy_per_atom":null,"formation_energy_per_atom":0.0,"energy_above_hull":0.0,"is_stable":true,"equilibrium_reaction_energy_per_atom":0.0,"decomposes_to":null,"decomposition_enthalpy":0.0,"decomposition_enthalpy_decomposes_to":[{"material_id":"mp-aaaaaaft","formula":"Si2","amount":1.0}],"energy_type":"r2SCAN","entry_types":["r2SCAN"],"entries":{"r2SCAN":{"@module":"pymatgen.core.entries","@class":"ComputedStructureEntry","energy":-17.54752919,"composition":{"Si":2.0},"entry_id":{"identifier":"mp-aaaaaaft","suffix":"r2SCAN","separator":"-"},"correction":0.0,"energy_adjustments":[],"parameters":{"potcar_spec":[{"titel":"PAW_PBE
-        Si 05Jan2001","hash":"c27340a9c98542122fbad458bbb5d441","summary_stats":null,"@module":"emmet.core.vasp.calculation","@class":"PotcarSpec","@version":null}],"run_type":"r2SCAN"},"data":{"oxide_type":"None","aspherical":true,"last_updated":"2026-05-29
-        05:04:17.323833+00:00","task_id":"aaaeguxu","material_id":"mp-aaaaaaft","oxidation_states":{"Si":0.0},"license":"BY-C","run_type":"R2SCAN"},"structure":{"@module":"pymatgen.core.structure","@class":"Structure","charge":0.0,"lattice":{"matrix":[[3.333573,0.0,1.924639],[1.111191,3.142924,1.924639],[0.0,0.0,3.849278]],"pbc":[true,true,true],"a":3.8492784033699095,"b":3.8492794116013456,"c":3.849278,"alpha":60.00001213094421,"beta":60.00000346645984,"gamma":60.0000109754579,"volume":40.32952684741405},"properties":{},"sites":[{"species":[{"element":"Si","occu":1.0}],"abc":[0.875,0.875,0.875],"properties":{},"label":"Si","xyz":[3.8891685,2.7500584999999997,6.7362365]},{"species":[{"element":"Si","occu":1.0}],"abc":[0.125,0.125,0.125],"properties":{},"label":"Si","xyz":[0.5555955,0.3928655,0.9623195]}]}}}}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:00:16.223277+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","thermo_type","last_updated"]}}'
+      string: '{"data":[{"formula_pretty":"Li2FeP2O7","material_id":"mp-aaadlqhy","thermo_type":"GGA_GGA+U_R2SCAN","formation_energy_per_atom":-2.4993112304960317,"energy_above_hull":0.07556640305555273,"is_stable":false,"decomposes_to":[{"material_id":"mp-aaaabqcg","formula":"Li8
+        P4 O14","amount":0.3611111111111107},{"material_id":"mp-aaaabcdl","formula":"Li4
+        Fe4 P4 O16","amount":0.19444444444444464},{"material_id":"mp-aaaabnyt","formula":"Li2
+        Fe4 P6 O20","amount":0.44444444444444464}]}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:09:03.283617+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","thermo_type","last_updated"]}}'
     headers:
       Content-Type:
       - application/json

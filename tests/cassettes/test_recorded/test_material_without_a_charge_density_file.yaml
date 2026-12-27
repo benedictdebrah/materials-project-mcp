@@ -1,0 +1,87 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/heartbeat
+  response:
+    body:
+      string: '{"status":"OK","time":"2026-12-27T07:09:07.359214","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/core/?material_ids=mp-19017&deprecated=False&_limit=1000&_fields=calc_types
+  response:
+    body:
+      string: '{"data":[{"calc_types":{"aaacvfod":"GGA+U Structure Optimization","aaacuqcp":"GGA+U
+        Static","aaacuxlm":"GGA+U Static","aaacuxcs":"GGA+U Static","aaafrsmu":"GGA+U
+        Deformation","aaaftppl":"GGA+U Deformation","aaaftpns":"GGA+U Deformation","aaaftpni":"GGA+U
+        Deformation","aaaftppr":"GGA+U Deformation","aaaftpvz":"GGA+U Structure Optimization","aaaftplo":"GGA+U
+        Deformation","aaaftpoz":"GGA+U Deformation","aaaftpok":"GGA+U Deformation","aaaftpmj":"GGA+U
+        Deformation","aaafwrgm":"GGA+U Deformation","aaafwrda":"GGA+U Deformation","aaafwrmz":"GGA+U
+        Deformation","aaafwrcy":"GGA+U Deformation","aaafwrin":"GGA+U Deformation","aaafwrdn":"GGA+U
+        Deformation","aaafwrcb":"GGA+U Deformation","aaafwrms":"GGA+U Deformation","aaafwrcx":"GGA+U
+        Deformation","aaafwrec":"GGA+U Deformation","aaafwrmj":"GGA+U Deformation","aaafwrlk":"GGA+U
+        Deformation","aaafwrgy":"GGA+U Deformation","aaafwrgj":"GGA+U Deformation","aaafwrkw":"GGA+U
+        Deformation","aaadrcqq":"GGA+U NSCF Uniform","aaabtihz":"GGA+U Static","aaacvfja":"GGA+U
+        Structure Optimization","aaabhgus":"GGA Structure Optimization","aaadjvnm":"SCAN
+        Structure Optimization","aaabtkfk":"GGA+U NSCF Line","aaacuolu":"GGA+U Static","aaacvlze":"GGA+U
+        Structure Optimization","aaaddzgz":"GGA+U Static","aaacpvyz":"GGA+U Structure
+        Optimization","aaacpvxy":"GGA+U Structure Optimization","aaacpwiz":"GGA+U
+        Structure Optimization","aaacpwfh":"GGA+U Structure Optimization","aaacpwkq":"GGA+U
+        Structure Optimization","aaacpwbb":"GGA+U Structure Optimization","aaacpvwd":"GGA+U
+        Structure Optimization","aaacpwry":"GGA+U Structure Optimization","aaacpwcj":"GGA+U
+        Structure Optimization","aaacpwpy":"GGA+U Structure Optimization","aaacpyts":"GGA+U
+        Structure Optimization","aaacpxlo":"GGA+U Structure Optimization","aaacpyra":"GGA+U
+        Structure Optimization","aaacpxnr":"GGA+U Structure Optimization","aaacpxpo":"GGA+U
+        Structure Optimization","aaacpxgw":"GGA+U Structure Optimization","aaacpxps":"GGA+U
+        Structure Optimization","aaacpxic":"GGA+U Structure Optimization","aaabesyj":"GGA+U
+        Structure Optimization","aaacumgv":"GGA+U Structure Optimization","aaacsdxj":"GGA+U
+        Static","aaacsdjq":"GGA+U Static","aaacsdsy":"GGA+U Static","aaacsdmv":"GGA+U
+        Static","aaaabcdl":"GGA+U Structure Optimization","aaaabmlp":"GGA Structure
+        Optimization","aaabifrg":"GGA+U Structure Optimization","aaabtjkf":"GGA+U
+        NSCF Line","aaadwvyp":"GGA+U Static"}}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:09:07.536420+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","formula_pretty","last_updated"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/tasks/?task_ids=1276355%2C1281318%2C1281090%2C796535%2C1275242%2C1440737%2C1232955%2C1232598%2C1232840%2C1232681%2C1772435%2Caaacuqcp%2Caaacuxlm%2Caaacuxcs%2Caaabtihz%2Caaacuolu%2Caaaddzgz%2Caaacsdxj%2Caaacsdjq%2Caaacsdsy%2Caaacsdmv%2Caaadwvyp&_limit=1000&_fields=last_updated%2Ctask_id
+  response:
+    body:
+      string: '{"data":[{"last_updated":"2020-05-02T17:21:28.005000","task_id":"aaaddzgz","meta":{"count":{"total":11}},"meta_pagination_token":"CJqgcRoOWgxovxW88Iy+ORoKw5ciDloMaL8VvPCMvjkaCsOX"},{"last_updated":"2014-04-13T04:25:31","task_id":"aaabtihz","meta":{"count":{"total":11}},"meta_pagination_token":"CIGgXhoOWgxovxmnsPhQaD4LN9QiDloMaL8Zp7D4UGg+CzfU"},{"last_updated":"2019-03-20T23:10:18.850000","task_id":"aaacsdsy","meta":{"count":{"total":11}},"meta_pagination_token":"CKzZfBoOWgxovxtLE9oKO54LTlAiDloMaL8bSxPaCjueC05Q"},{"last_updated":"2019-03-20T23:15:44.286000","task_id":"aaacsdxj","meta":{"count":{"total":11}},"meta_pagination_token":"CN3YfBoOWgxovxtLE9oKO54LT1UiDloMaL8bSxPaCjueC09V"},{"last_updated":"2019-03-20T22:58:52.662000","task_id":"aaacsdjq","meta":{"count":{"total":11}},"meta_pagination_token":"CLPXfBoOWgxovxtLE9oKO54LT5IiDloMaL8bSxPaCjueC0+S"},{"last_updated":"2019-03-20T23:02:48.636000","task_id":"aaacsdmv","meta":{"count":{"total":11}},"meta_pagination_token":"CPrWfBoOWgxovxtLE9oKO54LUAQiDloMaL8bSxPaCjueC1AE"},{"last_updated":"2020-04-24T21:27:56.923000","task_id":"aaacuqcp","meta":{"count":{"total":11}},"meta_pagination_token":"CJaQfRoOWgxovxxZYq8S4rILf10iDloMaL8cWWKvEuKyC39d"},{"last_updated":"2020-04-25T06:29:40.535000","task_id":"aaacuxcs","meta":{"count":{"total":11}},"meta_pagination_token":"COSdhQEaDloMaL8cYhit/MqmC33/Ig5aDGi/HGIYrfzKpgt9/w=="},{"last_updated":"2020-04-25T13:51:23.964000","task_id":"aaacuxlm","meta":{"count":{"total":11}},"meta_pagination_token":"CIvshQEaDloMaL8cYhit/MqmC3/KIg5aDGi/HGIYrfzKpgt/yg=="},{"last_updated":"2020-08-03T05:22:39.801000","task_id":"aaadwvyp","meta":{"count":{"total":11}},"meta_pagination_token":"CNPDggEaDloMaL8cZqgZ3ql1C4MTIg5aDGi/HGaoGd6pdQuDEw=="},{"last_updated":"2020-04-24T21:10:28.696000","task_id":"aaacuolu","meta":{"count":{"total":11}},"meta_pagination_token":"CJqjfRoOWgxovxx7XsZnyX0LgJAiDloMaL8ce17GZ8l9C4CQ"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:09:07.750093+00:00","total_doc":11,"facet":{},"pagination_token":"CJqjfRoOWgxovxx7XsZnyX0LgJAiDloMaL8ce17GZ8l9C4CQ","max_limit":1000,"default_fields":["task_id","formula_pretty","last_updated"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: HEAD
+    uri: https://materialsproject-parsed.s3.amazonaws.com/chgcars/mp-1772435.json.gz
+  response:
+    body:
+      string: ''
+    headers:
+      Content-Type:
+      - application/xml
+    status:
+      code: 404
+      message: Not Found
+version: 1

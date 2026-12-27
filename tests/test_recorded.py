@@ -4,8 +4,8 @@ import asyncio
 
 import pytest
 
+from materials_project_mcp.server import mcp
 from scripts.live_check import CHECKS, check
-from server.server import mcp
 
 pytestmark = pytest.mark.vcr
 
@@ -23,7 +23,7 @@ def test_tool(tool):
 def test_new_material_id_format():
     """mp-aaaaaaft is the new spelling of mp-149; both must work."""
     result = asyncio.run(mcp.call_tool("get_structure_by_id", {"material_id": "mp-aaaaaaft"}))
-    assert "**Formula**: Si" in str(result)
+    assert "Structure of Si (mp-aaaaaaft)" in str(result)
 
 
 def test_unknown_material():
@@ -33,4 +33,15 @@ def test_unknown_material():
 
 def test_metal_has_no_band_gap():
     result = asyncio.run(mcp.call_tool("search_materials", {"formula": "Fe", "is_stable": True}))
-    assert "Band gap: 0.000 eV" in str(result)
+    assert "| mp-13 | Fe | Im-3m | 0.000 |" in str(result)
+
+
+def test_material_without_a_charge_density_file():
+    result = asyncio.run(mcp.call_tool("get_charge_density_by_id", {"material_ids": "mp-19017"}))
+    assert "No charge density found" in str(result)
+
+
+def test_imaginary_phonons_are_reported():
+    """Cubic BaTiO3 is unstable at 0 K: the textbook ferroelectric distortion."""
+    result = str(asyncio.run(mcp.call_tool("get_phonon_bandstructure", {"material_id": "mp-2998"})))
+    assert "| Imaginary modes | yes |" in result

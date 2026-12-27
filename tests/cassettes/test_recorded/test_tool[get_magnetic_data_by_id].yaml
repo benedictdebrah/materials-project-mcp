@@ -6,7 +6,7 @@ interactions:
     uri: https://api.materialsproject.org/heartbeat
   response:
     body:
-      string: '{"status":"OK","time":"2026-12-27T07:00:06.673084","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+      string: '{"status":"OK","time":"2026-12-27T07:08:53.765925","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
     headers:
       Content-Encoding:
       - gzip
@@ -19,11 +19,10 @@ interactions:
     body: null
     headers: {}
     method: GET
-    uri: https://api.materialsproject.org/materials/magnetism/?material_ids=mp-20664&_all_fields=True&_limit=1000
+    uri: https://api.materialsproject.org/materials/magnetism/?material_ids=mp-13&_limit=1000&_fields=material_id%2Cformula_pretty%2Cordering%2Cis_magnetic%2Ctotal_magnetization%2Ctotal_magnetization_normalized_formula_units%2Ctotal_magnetization_normalized_vol%2Ctypes_of_magnetic_species%2Cnum_magnetic_sites%2Cmagmoms%2Cnsites
   response:
     body:
-      string: '{"data":[{"builder_meta":{"emmet_version":"0.87.0rc6","pymatgen_version":"2026.5.18","run_id":"991e960c-2909-4a8b-9156-7fb189f3a4bd","batch_id":null,"database_version":"2026.09.28","build_date":"2026-05-31T03:19:01.701000","license":null},"nsites":6,"elements":["Mn","Sb"],"nelements":2,"composition":{"Mn":4.0,"Sb":2.0},"composition_reduced":{"Mn":2.0,"Sb":1.0},"formula_pretty":"Mn2Sb","formula_anonymous":"AB2","chemsys":"Mn-Sb","volume":110.7227383251247,"density":6.947819084593364,"density_atomic":18.453789720854115,"symmetry":{"crystal_system":"Tetragonal","symbol":"P4/nmm","hall":"P
-        4ab 2ab -1ab","number":129,"point_group":"4/mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabeou","deprecated":false,"deprecation_reasons":null,"last_updated":"2026-05-31T03:19:01.701000","origins":[{"name":"magnetism","task_id":"aaaelvzx","last_updated":"2021-03-13T13:07:06.243000"}],"warnings":[],"property_name":"magnetism","ordering":"Unknown","is_magnetic":false,"exchange_symmetry":129,"num_magnetic_sites":0,"num_unique_magnetic_sites":0,"types_of_magnetic_species":[],"magmoms":[0.0,0.0,0.0,0.0,0.0,0.0],"total_magnetization":15.1575436,"total_magnetization_normalized_vol":0.13689639390503153,"total_magnetization_normalized_formula_units":7.5787718}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:00:06.870474+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","last_updated"]}}'
+      string: '{"data":[{"nsites":2,"formula_pretty":"Fe","material_id":"mp-aaaaaaan","ordering":"FM","is_magnetic":true,"num_magnetic_sites":1,"types_of_magnetic_species":["Fe"],"magmoms":[2.8],"total_magnetization":5.289892,"total_magnetization_normalized_vol":0.22540710865047486,"total_magnetization_normalized_formula_units":2.644946}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:08:54.021350+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","last_updated"]}}'
     headers:
       Content-Type:
       - application/json

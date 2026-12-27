@@ -6,7 +6,7 @@ interactions:
     uri: https://api.materialsproject.org/heartbeat
   response:
     body:
-      string: '{"status":"OK","time":"2026-12-27T07:00:15.169176","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+      string: '{"status":"OK","time":"2026-12-27T07:09:02.268021","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
     headers:
       Content-Encoding:
       - gzip
@@ -228,7 +228,7 @@ interactions:
         1 0"},{"sub_form":"BN","sub_id":"mp-984","film_orient":"1 0 0","energy":0.0007807171137609682,"area":149.53492734892478,"film_id":"mp-149","orient":"0
         0 1"},{"sub_form":"BaTiO3","sub_id":"mp-5986","film_orient":"1 0 0","energy":0.0008137985698678641,"area":149.53492734892478,"film_id":"mp-149","orient":"0
         0 1"},{"sub_form":"BaTiO3","sub_id":"mp-5986","film_orient":"1 0 0","energy":0.0007993266338647204,"area":269.1628692280646,"film_id":"mp-149","orient":"1
-        0 0"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:00:15.349530+00:00","total_doc":205,"facet":null,"max_limit":1000,"default_fields":["film_id","sub_id"]}}'
+        0 0"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:09:02.458133+00:00","total_doc":205,"facet":null,"max_limit":1000,"default_fields":["film_id","sub_id"]}}'
     headers:
       Content-Type:
       - application/json

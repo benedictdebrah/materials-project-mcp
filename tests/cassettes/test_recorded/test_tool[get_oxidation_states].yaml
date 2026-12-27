@@ -6,7 +6,7 @@ interactions:
     uri: https://api.materialsproject.org/heartbeat
   response:
     body:
-      string: '{"status":"OK","time":"2026-12-27T07:00:07.103165","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+      string: '{"status":"OK","time":"2026-12-27T07:08:54.216944","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
     headers:
       Content-Encoding:
       - gzip
@@ -19,12 +19,11 @@ interactions:
     body: null
     headers: {}
     method: GET
-    uri: https://api.materialsproject.org/materials/oxidation_states/?material_ids=mp-5020&_all_fields=True&_limit=1000
+    uri: https://api.materialsproject.org/materials/oxidation_states/?material_ids=mp-5020&_limit=1000&_fields=material_id%2Cformula_pretty%2Cpossible_species%2Caverage_oxidation_states%2Cmethod
   response:
     body:
-      string: '{"data":[{"builder_meta":{"emmet_version":"0.87.0rc6","pymatgen_version":"2026.5.18","run_id":"1f091390-e796-4035-aa84-0d181d90d1e4","batch_id":"production-r2scan","database_version":"2026.09.28","build_date":"2026-05-29T05:00:16.007000","license":"BY-C"},"nsites":5,"elements":["Ba","O","Ti"],"nelements":3,"composition":{"Ba":1.0,"Ti":1.0,"O":3.0},"composition_reduced":{"Ba":1.0,"Ti":1.0,"O":3.0},"formula_pretty":"BaTiO3","formula_anonymous":"ABC3","chemsys":"Ba-O-Ti","volume":65.6356490658401,"density":5.899610412612441,"density_atomic":13.12712981316802,"symmetry":{"crystal_system":"Trigonal","symbol":"R3m","hall":"R
-        3 -2\"","number":160,"point_group":"3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaaahlc","deprecated":false,"deprecation_reasons":null,"last_updated":"2026-05-29T19:21:37.305000","origins":null,"warnings":[],"structure":{"@module":"pymatgen.core.structure","@class":"Structure","charge":0.0,"lattice":{"matrix":[[4.03379314,0.00118029,0.01033585],[0.01031211,4.03377947,0.01033584],[0.0011839,0.0011803,4.0338058]],"pbc":[true,true,true],"a":4.033806554507884,"b":4.033805892924775,"c":4.033806146413204,"alpha":89.83638279997638,"beta":89.83636957742058,"gamma":89.83638729523724,"volume":65.6356490658401},"properties":{},"sites":[{"species":[{"element":"Ba","oxidation_state":2.0,"spin":null,"occu":1.0}],"abc":[0.99985396,0.99985396,0.99985396],"properties":{},"label":"Ba","xyz":[4.044698375972534,4.035550622105638,4.05388537410736]},{"species":[{"element":"Ti","oxidation_state":4.0,"spin":null,"occu":1.0}],"abc":[0.48666229,0.48666229,0.48666229],"properties":{},"label":"Ti","xyz":[1.9686896814511536,1.9642371643603374,1.973161300036852]},{"species":[{"element":"O","oxidation_state":-2.0,"spin":null,"occu":1.0}],"abc":[0.02028337,0.51104969,0.51104969],"properties":{},"label":"O","xyz":[0.08769395110881871,2.0620888798797488,2.066966977307906]},{"species":[{"element":"O","oxidation_state":-2.0,"spin":null,"occu":1.0}],"abc":[0.51104969,0.51104969,0.02028337],"properties":{},"label":"O","xyz":[2.0667627478216155,2.062088874972085,0.09238343631582209]},{"species":[{"element":"O","oxidation_state":-2.0,"spin":null,"occu":1.0}],"abc":[0.51104969,0.02028337,0.51104969],"properties":{},"label":"O","xyz":[2.0622829297917282,0.083025020276131,2.066966982215569]}]},"property_name":"oxidation","possible_species":["O2-","Ti4+","Ba2+"],"possible_valences":[2.0,4.0,-2.0,-2.0,-2.0],"average_oxidation_states":{"Ba":2.0,"Ti":4.0,"O":-2.0},"method":"Bond
-        Valence Analysis"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:00:07.993462+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","last_updated"]}}'
+      string: '{"data":[{"formula_pretty":"BaTiO3","material_id":"mp-aaaaahlc","possible_species":["O2-","Ti4+","Ba2+"],"average_oxidation_states":{"Ba":2.0,"Ti":4.0,"O":-2.0},"method":"Bond
+        Valence Analysis"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:08:55.137807+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","last_updated"]}}'
     headers:
       Content-Type:
       - application/json

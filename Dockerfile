@@ -8,7 +8,7 @@ COPY . /app
 
 # Install the application dependencies
 WORKDIR /app
-RUN uv sync --frozen --no-cache
+RUN uv sync --frozen --no-cache --no-dev
 
-# Run server.py directly
-CMD ["/app/.venv/bin/python", "/app/server/server.py"]
+# Start the server
+CMD ["/app/.venv/bin/materials-project-mcp"]

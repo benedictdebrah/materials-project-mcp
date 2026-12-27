@@ -38,11 +38,14 @@ def vcr_config():
 
 @pytest.fixture(autouse=True)
 def fresh_client_caches():
-    """Clear the client's own caches, so each test records and replays the same requests in any order."""
+    """Clear our cache and the client's, so each test records and replays the same requests in any order."""
     from mp_api.client import MPRester
     from mp_api.client.contribs import client as contribs
     from mp_api.client.core.client import BaseRester
 
+    from materials_project_mcp.app import cache
+
+    cache.clear()
     for owner in (MPRester, BaseRester, contribs):
         for cached in list(vars(owner).values()):
             cached = getattr(cached, "__func__", cached)

@@ -89,13 +89,15 @@ proves it.
 
 **Structure**
 
-- [ ] **2.1 Split `server/server.py`** with no behaviour change:
+- [x] **2.1 Split `server/server.py`** with no behaviour change:
 
       src/materials_project_mcp/
-        server.py      registers tools and starts the server
-        client.py      MP connection, errors, caching
+        server.py      starts the server
+        app.py         the server object, the `tool` decorator and the answer cache
+        client.py      MP connection, ID checks, error messages
         tools/         one module per topic
         analysis/      science code, with no MCP imports
+        formatting.py  tables, units and notes
         plotting.py    figure -> image
 
       Keeping `analysis/` free of MCP code lets it be reused later as a library.
@@ -107,16 +109,20 @@ proves it.
       is needed (`chunk_size`, `num_chunks`) and report how many matched in total.
 - [x] **2.3 Images.** One helper turns a figure *or* axes into an MCP `Image` and closes it.
       Use it for band structure, phonon, and Wulff plots.
-- [ ] **2.4 Structure.** Return CIF, space group, atomic positions, and both the primitive
+- [x] **2.4 Structure.** Return CIF, space group, atomic positions, and both the primitive
       and the conventional cell, clearly labelled.
-- [ ] **2.5 DOS, charge density, XAS, grain boundaries.** Return a short summary and a plot
+- [x] **2.5 DOS, charge density, XAS, grain boundaries.** Return a short summary and a plot
       where useful, never raw arrays or whole structures.
-- [ ] **2.6 Diffraction.** Return a table of 2θ, intensity, and hkl, plus a plot. Allow other
+- [x] **2.6 Diffraction.** Return a table of 2θ, intensity, and hkl, plus a plot. Allow other
       X-ray sources. State that it is simulated, and X-ray only.
-- [ ] **2.7 Raw dumps.** Elastic, magnetic, dielectric, and oxidation-state tools return
+- [x] **2.7 Raw dumps.** Elastic, magnetic, dielectric, and oxidation-state tools return
       chosen fields with units.
-- [ ] **2.8 Server behaviour.** No `print` to stdout; run blocking calls in a thread; clear
+- [x] **2.8 Server behaviour.** No `print` to stdout; run blocking calls in a thread; clear
       messages for a missing key, a bad ID, and no data. Remove bare `except:`.
+
+- [x] **2.9 Refuse invalid IDs.** The MP client decodes any text as an ID, so "foo" returned
+      the data of a real but unrelated material.
+- [ ] **2.10 [person] Check ten answers** against the MP website.
 
 **Done when:** no expected failures remain, the live suite passes, and a person has checked
 ten answers against the MP website. Release **0.2.0**.
@@ -242,6 +248,4 @@ Release **0.6.0**.
 
 ## Start here
 
-1. **0.5** publish the fixed Docker image
-2. **1.2–1.5** tests and CI (a first set of offline tests is in `tests/`)
-3. **2.4–2.8** the remaining output and server fixes
+The first unticked item above. Items marked **[person]** are waiting for the team.

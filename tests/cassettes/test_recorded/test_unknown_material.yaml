@@ -6,7 +6,7 @@ interactions:
     uri: https://api.materialsproject.org/heartbeat
   response:
     body:
-      string: '{"status":"OK","time":"2026-12-27T07:00:18.854699","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+      string: '{"status":"OK","time":"2026-12-27T07:09:06.051574","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
     headers:
       Content-Encoding:
       - gzip
@@ -22,7 +22,7 @@ interactions:
     uri: https://api.materialsproject.org/materials/summary/?material_ids=mp-dgehtyl&_limit=1000&_fields=material_id%2Celements
   response:
     body:
-      string: '{"data":[],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:00:19.486505+00:00","total_doc":0,"facet":null,"max_limit":1000,"default_fields":["material_id"]}}'
+      string: '{"data":[],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:09:06.687203+00:00","total_doc":0,"facet":null,"max_limit":1000,"default_fields":["material_id"]}}'
     headers:
       Content-Type:
       - application/json

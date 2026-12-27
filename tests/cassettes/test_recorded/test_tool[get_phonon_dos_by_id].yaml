@@ -6,7 +6,7 @@ interactions:
     uri: https://api.materialsproject.org/heartbeat
   response:
     body:
-      string: '{"status":"OK","time":"2026-12-27T07:00:11.467032","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+      string: '{"status":"OK","time":"2026-12-27T07:08:58.403379","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
     headers:
       Content-Encoding:
       - gzip
@@ -22,7 +22,7 @@ interactions:
     uri: https://api.materialsproject.org/materials/summary/?material_ids=mp-149&_limit=1000&_fields=phonon_IDs
   response:
     body:
-      string: '{"data":[{"phonon_IDs":{"dfpt":["aaaaaaft"],"pheasy":["aaaeguxu"]}}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:00:12.100685+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id"]}}'
+      string: '{"data":[{"phonon_IDs":{"dfpt":["aaaaaaft"],"pheasy":["aaaeguxu"]}}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:08:59.030114+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id"]}}'
     headers:
       Content-Type:
       - application/json

@@ -94,7 +94,7 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
 
 5. **Test the installation:**
    ```bash
-   uv run python server/server.py
+   uv run materials-project-mcp
    ```
 
 ## Step 2 : Setup with Claude Desktop
@@ -172,8 +172,7 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
              "run",
              "--directory",
              "/path/to/materials-project-mcp",
-             "python",
-             "server/server.py"
+             "materials-project-mcp"
            ],
            "env": {
              "MP_API_KEY": "your-api-key"
@@ -252,29 +251,42 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
 
 ## Available Tools & Features
 
-- **search_materials** - Search by elements, formula, chemical system, band gap, stability; most stable first
-- **get_structure_by_id** - Get crystal structures and lattice parameters
-- **get_electronic_bandstructure** - Plot electronic band structures
-- **get_electronic_dos_by_id** - Get electronic density of states
-- **get_phonon_bandstructure** - Plot phonon band structures
-- **get_phonon_dos_by_id** - Get phonon density of states
-- **get_ion_reference_data_for_chemsys** - Download aqueous ion reference data for Pourbaix diagrams
-- **get_cohesive_energy** - Calculate cohesive energies
-- **get_atom_reference_data** - Retrieve reference energies of isolated neutral atoms
-- **get_magnetic_data_by_id** - Magnetic properties and ordering
-- **get_charge_density_by_id** - Charge density data
-- **get_dielectric_data_by_id** - Dielectric constants and properties
-- **get_diffraction_patterns** - X-ray and neutron diffraction
-- **get_xRay_absorption_spectra** - XAFS, XANES, EXAFS spectra
-- **get_elastic_constants** - Mechanical properties
-- **get_suggested_substrates** - Find substrates for thin films
-- **get_thermo_stability** - Thermodynamic stability analysis
-- **get_surface_properties** - Surface energies, work functions, and Wulff shapes
-- **get_grain_boundaries** - Computed grain boundaries for a material
-- **get_insertion_electrodes** - Insertion electrode and battery data
-- **construct_wulff_shape** - Plot the Wulff shape with surface energies
-- **get_doi** - DOI and BibTeX source references for a material
-- **get_oxidation_states** - Element oxidation states, formula, and structure info
+Every answer gives units, the material ID and notes on its limits. Plots are returned as images.
+
+**Find and describe**
+- **search_materials** - Search by elements, formula, chemical system, band gap and stability; most stable first
+- **get_structure_by_id** - Space group, lattice, atomic positions and a CIF file
+- **get_thermo_stability** - Energy above hull, formation energy and decomposition products
+- **get_doi** - How to cite an entry, with BibTeX for the source papers
+
+**Electrons and phonons**
+- **get_electronic_bandstructure** - Band structure plot, band gap and gap type
+- **get_electronic_dos_by_id** - Density of states plot
+- **get_charge_density_by_id** - Valence charge density summary and profile
+- **get_phonon_bandstructure** - Phonon plot and dynamic stability
+- **get_phonon_dos_by_id** - Phonon density of states, heat capacity and zero-point energy
+
+**Properties**
+- **get_elastic_constants** - Bulk, shear and Young's modulus, and the elastic tensor
+- **get_magnetic_data_by_id** - Magnetic ordering and moments
+- **get_dielectric_data_by_id** - Dielectric constant and refractive index
+- **get_oxidation_states** - Likely oxidation state of each element
+- **get_cohesive_energy** - Cohesive energy per atom or formula unit
+
+**Compare with experiments**
+- **get_diffraction_patterns** - Simulated powder XRD for six X-ray sources, with hkl labels
+- **get_xRay_absorption_spectra** - XANES, EXAFS and XAFS plots
+
+**Surfaces, films and batteries**
+- **get_surface_properties** - Surface energies and work functions
+- **construct_wulff_shape** - Equilibrium crystal shape
+- **get_grain_boundaries** - Grain boundary energies
+- **get_suggested_substrates** - Substrates for thin films
+- **get_insertion_electrodes** - Voltage, capacity and volume change
+
+**Reference data**
+- **get_atom_reference_data** - Energies of isolated atoms
+- **get_ion_reference_data_for_chemsys** - Ions in water, for Pourbaix diagrams
 
 ## Troubleshooting
 
