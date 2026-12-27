@@ -1,0 +1,154 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/heartbeat
+  response:
+    body:
+      string: '{"status":"OK","time":"2026-12-27T06:59:54.161506","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/doi/?material_ids=mp-149&_all_fields=True&_limit=1000
+  response:
+    body:
+      string: '{"data":[{"material_id":"mp-aaaaaaft","doi":"10.17188/1190959"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T06:59:54.365836+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","doi"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/provenance/?deprecated=False&material_ids=mp-149&_all_fields=True&_limit=1000
+  response:
+    body:
+      string: '{"data":[{"builder_meta":{"emmet_version":"0.84.3rc4","pymatgen_version":"2024.11.13","run_id":"59db3533-439c-4ab4-b4b8-ed0df1d0905c","batch_id":null,"database_version":"2026.09.28","build_date":"2024-11-22T01:47:12.353000","license":null},"nsites":2,"elements":["Si"],"nelements":1,"composition":{"Si":2.0},"composition_reduced":{"Si":1.0},"formula_pretty":"Si","formula_anonymous":"A","chemsys":"Si","volume":40.32952684741405,"density":2.312800253345134,"density_atomic":20.164763423707026,"symmetry":{"crystal_system":"Cubic","symbol":"Fd-3m","hall":null,"number":227,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.5.0"},"material_id":"mp-aaaaaaft","deprecated":false,"deprecation_reasons":null,"last_updated":"2024-11-22T01:47:12.353000","origins":[],"warnings":[],"property_name":"provenance","created_at":"2017-07-18T08:21:22.199000","references":["@article{Nunez-Gonzalez2011,\n    author
+        = \"Nunez-Gonzalez, R. and Posada-Amarillas, A. and Galvan, D.H. and Reyes-Serrato,
+        A.\",\n    title = \"Concentration-dependent study of electronic and optica
+        properties of c-Si and c-Si:H\",\n    journal = \"Physica Status Solidi B
+        - Basic Solid State Physics\",\n    year = \"2011\",\n    volume = \"248\",\n    pages
+        = \"1712-1717\",\n    ASTM_id = \"PSSBBD\"\n}\n","@article{Batchelder1964,\n    author
+        = \"Batchelder, D.N. and Simmons, R.O.\",\n    title = \"Lattice constants
+        and thermal expansivities of silicon and of calcium fluoride between 6 and
+        322 K\",\n    journal = \"Journal of Chemical Physics\",\n    year = \"1964\",\n    volume
+        = \"41\",\n    pages = \"2324-2329\",\n    ASTM_id = \"JCPSA6\"\n}\n","@article{Parrish1960,\n    author
+        = \"Parrish, W.\",\n    title = \"Results of the I.U.Cr precision lattice-parameter
+        project\",\n    journal = \"Acta Crystallographica (1,1948-23,1967)\",\n    year
+        = \"1960\",\n    volume = \"13\",\n    pages = \"838-850\",\n    ASTM_id =
+        \"ACCRA9\"\n}\n","@article{Debye1916,\n    author = \"Debye, P. and Scherrer,
+        P.\",\n    title = \"Interferenzen an regellos orientierten Teilchen im Roentgenlicht\",\n    journal
+        = \"Physikalische Zeitschrift\",\n    year = \"1916\",\n    volume = \"17\",\n    pages
+        = \"277-283\",\n    ASTM_id = \"PHZTAO\"\n}\n","@article{KurtLejaegher2014,\n    author
+        = \"Lejaeghere, Kurt and Speybroeck, Veronique Van and Oost, Guido Van and
+        Cottenier, Stefaan\",\n    title = \"Error estimates for solid-state density-functional
+        theory predictions: an overview by means of the ground-state elemental crystals\",\n    journal
+        = \"Critical Reviews in Solid State and Materials Sciences\",\n    year =
+        \"2014\",\n    volume = \"39\",\n    pages = \"1-24\",\n    ASTM_id = \"CCRSDA\"\n}\n","@article{Kuestner1923,\n    author
+        = \"Kuestner, H. and Remy, H.\",\n    title = \"Struktur des Siliziums\",\n    journal
+        = \"Physikalische Zeitschrift\",\n    year = \"1923\",\n    volume = \"24\",\n    pages
+        = \"25-29\",\n    ASTM_id = \"PHZTAO\"\n}\n","@article{Bond1960,\n    author
+        = \"Bond, W.L. and Kaiser, W.\",\n    title = \"Interstitial versus substitutional
+        oxygen in silicon\",\n    journal = \"Journal of Physics and Chemistry of
+        Solids\",\n    year = \"1960\",\n    volume = \"16\",\n    pages = \"44-45\",\n    ASTM_id
+        = \"JPCSAW\"\n}\n","@article{Toebbens2001,\n    author = \"Toebbens, D.M.
+        and Stuesser, N. and Knorr, K. and Mayer, H.M. and Lampert, G.\",\n    title
+        = \"E9: The new high-resolution neutron powder diffractometer at the Berlin
+        neutron scattering center\",\n    journal = \"Materials Science Forum\",\n    year
+        = \"2001\",\n    volume = \"378\",\n    pages = \"288-293\",\n    ASTM_id
+        = \"MSFOEP\"\n}\n","@article{Straumanis1952,\n    author = \"Straumanis, M.E.
+        and Aka, E.Z.\",\n    title = \"Lattice parameters, coefficients of thermal
+        expansion and atomic weights of purest silicon and germanium\",\n    journal
+        = \"Journal of Applied Physics\",\n    year = \"1952\",\n    volume = \"23\",\n    pages
+        = \"330-334\",\n    ASTM_id = \"JAPIAU\"\n}\n","@article{Straumanis1961,\n    author
+        = \"Straumanis, M.E. and Borgeaud, P. and James, W.J.\",\n    title = \"Perfection
+        of the lattice of dislocation-free silicon, studies by the lattice-constant
+        and density method\",\n    journal = \"Journal of Applied Physics\",\n    year
+        = \"1961\",\n    volume = \"32\",\n    pages = \"1382-1384\",\n    ASTM_id
+        = \"JAPIAU\"\n}\n","@article{Qiu2011,\n    author = \"Qiu, S.-L. and Marcus,
+        P.M.\",\n    title = \"Structure and stability under pressure of cubic and
+        hexagonal diamond crystals of C, BN and Si from first principles\",\n    journal
+        = \"Journal of Physics: Condensed Matter\",\n    year = \"2011\",\n    volume
+        = \"23\",\n    pages = \"215501-1-215501-8\",\n    ASTM_id = \"JCOMEL\"\n}\n","@article{Yim1974,\n    author
+        = \"Yim, W.M. and Paff, R.J.\",\n    title = \"The thermal expansion of of
+        Al N, sapphire, and silicon\",\n    journal = \"Journal of Applied Physics\",\n    year
+        = \"1974\",\n    volume = \"45\",\n    pages = \"1456-1457\",\n    ASTM_id
+        = \"JAPIAU\"\n}\n","@article{ShawNa1964,\n    author = \"Nan, Shaw and Yi-huan,
+        Liu\",\n    title = \"X-ray measurement of the thermal expansion of germanium,
+        silicon, indium antimonide and gallium arsenenide\",\n    journal = \"Wu Li
+        Hsueh Pao (= Acta Physica Sinica)\",\n    year = \"1964\",\n    volume = \"20\",\n    pages
+        = \"699-704\",\n    ASTM_id = \"WLHPAR\"\n}\n","@article{Kohno1994,\n    author
+        = \"Kohno, A. and Aomine, N. and Soejima, Y. and Okazaki, A.\",\n    title
+        = \"Anomalous behaviour of silicon single-crystals observed by X-ray diffraction\",\n    journal
+        = \"Japanese Journal of Applied Physics, Part 1\",\n    year = \"1994\",\n    volume
+        = \"33\",\n    pages = \"5073-5077\",\n    ASTM_id = \"JAPNDE\"\n}\n","@article{Yeh1992,\n    author
+        = \"Yeh, C. and Lu, Z.W. and Froyen, S. and Zunger, A.\",\n    title = \"Zinc-blende-Wurtzite
+        polytypism in semiconductors\",\n    journal = \"Physical Review, Serie 3.
+        B - Condensed Matter (18,1978-)\",\n    year = \"1992\",\n    volume = \"46\",\n    pages
+        = \"10086-10097\",\n    ASTM_id = \"PRBMDO\"\n}\n","@article{Okada1984,\n    author
+        = \"Okada, Y. and Tokumaru, Y.\",\n    title = \"Precise determination of
+        lattice parameter and thermal expansion coefficient of silicon between 300
+        and 1500 K\",\n    journal = \"Journal of Applied Physics\",\n    year = \"1984\",\n    volume
+        = \"56\",\n    pages = \"314-320\",\n    ASTM_id = \"JAPIAU\"\n}\n","@article{Dutta1962,\n    author
+        = \"Dutta, B.N.\",\n    title = \"Lattice constants and thermal expansion
+        of silicon up to 900 C\",\n    journal = \"Physica Status Solidi\",\n    year
+        = \"1962\",\n    volume = \"2\",\n    pages = \"984-987\",\n    ASTM_id =
+        \"PHSSAK\"\n}\n","@article{Kitano2001,\n    author = \"Kitano, A. and Moriguchi,
+        K. and Yonemura, M. and Munetoh, S. and Shintani, A. and Fukuoka, H. and Yamanaka,
+        S. and Nishibori, E. and Takata, M. and Sakata, M.\",\n    title = \"Structural
+        properties and thermodynamic stability of Ba-doped silicon type-I clathrates
+        synthesized under high pressure\",\n    journal = \"Physical Review, Serie
+        3. B - Condensed Matter (18,1978-)\",\n    year = \"2001\",\n    volume =
+        \"64\",\n    pages = \"0452061-0452069\",\n    ASTM_id = \"PRBMDO\"\n}\n","@article{Hubbard1975,\n    author
+        = \"Hubbard, C.R. and Swanson, H.E. and Mauer, F.A.\",\n    title = \"A silicon
+        powder diffraction standard reference material\",\n    journal = \"Journal
+        of Applied Crystallography\",\n    year = \"1975\",\n    volume = \"8\",\n    pages
+        = \"45-48\",\n    ASTM_id = \"JACGAR\"\n}\n","@article{Jette1935,\n    author
+        = \"Jette, E.R. and Foote, F.\",\n    title = \"Precision determination of
+        lattice constants\",\n    journal = \"Journal of Chemical Physics\",\n    year
+        = \"1935\",\n    volume = \"3\",\n    pages = \"605-616\",\n    ASTM_id =
+        \"JCPSA6\"\n}\n","@article{Filippi1994,\n    author = \"Filippi, C. and Singh,
+        D.-J. and Umrigar, C.J.\",\n    title = \"All-electron local-density and generalized-gradient
+        calculations of the structural properties of semiconductors\",\n    journal
+        = \"Physical Review, Serie 3. B - Condensed Matter (18,1978-)\",\n    year
+        = \"1994\",\n    volume = \"50\",\n    pages = \"14947-14951\",\n    ASTM_id
+        = \"PRBMDO\"\n}\n","@article{Wu2011,\n    author = \"Wu, Fang and Jun, Dai
+        and Kan, Er Jun and Li, Zhen Yu\",\n    title = \"Density functional predictions
+        of new silicon allotropes: electronic properties and potential applications
+        to Li-battery anode materials\",\n    journal = \"Solid State Communications\",\n    year
+        = \"2011\",\n    volume = \"151\",\n    pages = \"1228-1230\",\n    ASTM_id
+        = \"SSCOA4\"\n}\n","@article{Jain2013,\nauthor = {Jain, Anubhav and Ong, Shyue
+        Ping and Hautier, Geoffroy and Chen, Wei and Richards, William Davidson and
+        Dacek, Stephen and Cholia, Shreyas and Gunter, Dan and Skinner, David and
+        Ceder, Gerbrand and Persson, Kristin a.},\ndoi = {10.1063/1.4812323},\nissn
+        = {2166532X},\njournal = {APL Materials},\nnumber = {1},\npages = {011002},\ntitle
+        = {{The Materials Project: A materials genome approach to accelerating materials
+        innovation}},\nurl = {http://link.aip.org/link/AMPADS/v1/i1/p011002/s1\\&Agg=doi},\nvolume
+        = {1},\nyear = {2013}\n}\n\n@misc{MaterialsProject,\ntitle = {{Materials Project}},\nurl
+        = {http://www.materialsproject.org}\n}"],"authors":[{"name":"Materials Project","email":"feedback@materialsproject.org"}],"remarks":["Silicon","Silicon
+        - type I-clathrate","Silicon (O-doped)","Silicon hydride (1/0.5)","Silicon
+        - cubic diamond form","High pressure experimental phase","Silicon - diamond
+        phase"],"tags":["Silicon","Silicon - type I-clathrate","Silicon (O-doped)","Silicon
+        hydride (1/0.5)","Silicon - cubic diamond form","High pressure experimental
+        phase","Silicon - diamond phase"],"theoretical":false,"database_IDs":{"icsd":["icsd-76268","icsd-181356","icsd-659044","icsd-60388","icsd-652258","icsd-652257","icsd-67788","icsd-51688","icsd-652265","icsd-29287","icsd-43610","icsd-52266","icsd-52457","icsd-43403","icsd-53783","icsd-181907","icsd-181355","icsd-652255","icsd-60389","icsd-60385","icsd-182730","icsd-29288","icsd-150530","icsd-94261","icsd-60386","icsd-60387","icsd-426975","icsd-41979","icsd-53782","icsd-191759"]},"history":[{"name":"ICSD","url":"https://icsd.fiz-karlsruhe.de/","description":{"monty_class":null,"monty_module":null,"IZA_code":null,"algo":null,"cif_data":null,"crystal_id":null,"datetime":null,"description":null,"disordered_crystal_id":null,"experimental":false,"fraction_to_remove":null,"fw_id":null,"icsd_id":null,"id":"181356","input_structure":null,"lattice":null,"materialsid":null,"name":null,"original_file":null,"oxidation_states":null,"query":null,"remark":null,"scaling_matrix":null,"sites":null,"source":null,"spacegroup":null,"specie_to_remove":null,"species_map":null,"species_to_remove":null,"string":null,"structureid":null,"task_id":null,"task_type":null,"transformation_name":null,"transformations":null,"version":null}},{"name":"Materials
+        Project Optimized Structure","url":"http://www.materialsproject.org","description":null}]}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T06:59:54.597351+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","last_updated"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,11 +1,9 @@
-from pydantic import Field
+import os
 from dataclasses import dataclass
 from pathlib import Path
-from datetime import datetime
-from typing import Dict, List
-import os
+from typing import Dict
 
-
+from pydantic import Field
 
 MARKDOWN_FOLDER = Path(os.path.dirname(__file__)).parent / "markdown_folder"
 print(MARKDOWN_FOLDER)
@@ -35,12 +33,10 @@ class MarkdownResourceManager:
         for file_path in self.folder_path.glob("*.md"):
             try: 
                 content = file_path.read_text(encoding="utf-8")
-                last_modified = datetime.fromtimestamp(file_path.stat().st_mtime)
                 markdown_file = MarkdownFile(
                     name=file_path.stem,
                     path=file_path,
                     content=content,
-                 #   last_modified=last_modified
                 )
                 self.files[file_path.stem] = markdown_file
             except Exception as e:

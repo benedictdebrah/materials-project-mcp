@@ -75,12 +75,12 @@ Result, 27 December 2026: 23 of 23 tools pass the live check.
 
 ## M1: Safety net
 
-- [ ] **1.2 Add test setup.** `pytest`, `ruff`, and a fake MP client that replays saved
+- [x] **1.2 Add test setup.** `pytest`, `ruff`, and a fake MP client that replays saved
       responses, so tests need no key or network.
-- [ ] **1.3 Record responses** (old and new ID formats) for a fixed set of materials: `mp-149` (Si), `mp-5020`
+- [x] **1.3 Record responses** (old and new ID formats) for a fixed set of materials: `mp-149` (Si), `mp-5020`
       (BaTiO3), one LiFePO4 entry, one metal, one magnetic material, and one invalid ID.
-- [ ] **1.4 Write one test per tool**, marking known bugs as expected failures.
-- [ ] **1.5 Add GitHub Actions:** lint and offline tests on each pull request, live tests weekly.
+- [x] **1.4 Write one test per tool**, marking known bugs as expected failures.
+- [x] **1.5 Add GitHub Actions:** lint and offline tests on each pull request, live tests weekly.
 
 **Done when:** CI runs on every pull request and every known bug has a failing test that
 proves it.

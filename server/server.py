@@ -1,25 +1,27 @@
-import os
 import logging
-from typing import Optional, List, Union
-from mcp.server.fastmcp import FastMCP, Image
-from pydantic import Field, AnyUrl
+import os
+from typing import List, Optional, Union
+
 import matplotlib
+from mcp.server.fastmcp import FastMCP, Image
+from pydantic import Field
+
 matplotlib.use("Agg")  # no display is available when running as a server
-import matplotlib.pyplot as plt
-from pymatgen.electronic_structure.plotter import BSPlotter
-from pymatgen.electronic_structure.bandstructure import BandStructureSymmLine
-from pymatgen.symmetry.analyzer import SpacegroupAnalyzer
-from pymatgen.analysis.diffraction.xrd import XRDCalculator
-from pymatgen.phonon.dos import PhononDos
-from pymatgen.phonon.plotter import PhononBSPlotter
-from emmet.core.band_theory import BSPathType
+import io
+import sys
 from typing import Literal
-from dotenv import load_dotenv 
+
+import matplotlib.pyplot as plt
+from dotenv import load_dotenv
+from emmet.core.band_theory import BSPathType
 from mp_api.client import MPRester
 from mp_api.client.core import MPRestError
-import io 
-import sys  
-
+from pymatgen.analysis.diffraction.xrd import XRDCalculator
+from pymatgen.electronic_structure.bandstructure import BandStructureSymmLine
+from pymatgen.electronic_structure.plotter import BSPlotter
+from pymatgen.phonon.dos import PhononDos
+from pymatgen.phonon.plotter import PhononBSPlotter
+from pymatgen.symmetry.analyzer import SpacegroupAnalyzer
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 # Setup logging
@@ -492,7 +494,7 @@ async def get_cohesive_energy(
         return f"No cohesive energies found for these Material IDs: {material_ids}"
 
 
-    energies = f"## Cohesive Energies \n"
+    energies = "## Cohesive Energies \n"
     for identifier, energy in cohesive_energies.items():
         unit = "eV/atom" if normalization == "atom" else "eV/formula unit"
         energies += f"-- **{identifier}** : {energy} {unit}\n"
@@ -555,14 +557,14 @@ async def get_magnetic_data_by_id(
     """
     logger.info(f"Getting magnetic data for material{material_ids}")
     with _get_mp_rester() as mpr:
-        magnetic_data = mpr.magnetism.search(material_ids=material_ids)
+        magnetic_data = mpr.materials.magnetism.search(material_ids=material_ids)
 
 
     if not magnetic_data:
         logger.info(f"Not data collected for {material_ids}")
         return f"No magnetic data found for material {material_ids}"
     
-    data_md  = f"|##      Magnetic Data for Material IDs    |\n\n"
+    data_md  = "|##      Magnetic Data for Material IDs    |\n\n"
     for idx, model in enumerate(magnetic_data): 
         data_md += f"idx : {idx}"
         data = model.model_dump()
@@ -646,7 +648,7 @@ async def get_dielectric_data_by_id(
         logger.info(f"No data found for material {material_id}")
         return f"No data for the material: {material_id}"
 
-    data_md  = f"|##    Dielectric Data  for Material IDs    |\n\n"
+    data_md  = "|##    Dielectric Data  for Material IDs    |\n\n"
     for idx, model in enumerate(dielectric_data): 
         data_md += f"idx : {idx}"
         data = model.model_dump()
@@ -682,19 +684,11 @@ async def get_diffraction_patterns(
     with _get_mp_rester() as mpr: 
         # first retrieve the relevant structure 
         structure = mpr.get_structure_by_material_id(material_id)
-    try: 
-        sga = SpacegroupAnalyzer(structure=structure)
-        conventional_structure  = sga.get_conventional_standard_structure()
-        calculator = XRDCalculator(wavelength="CuKa")
-        pattern = calculator.get_pattern(conventional_structure)
-        return str(pattern)
-    except: 
-        logging.error("Error occurred when function get_diffraction_patterns ")
-        return f"No diffraction pattern retrieved for material : {material_id}"
-    
+    conventional_structure = SpacegroupAnalyzer(structure).get_conventional_standard_structure()
+    pattern = XRDCalculator(wavelength="CuKa").get_pattern(conventional_structure)
+    return str(pattern)
 
 
-    
 @mcp.tool()
 async def get_xRay_absorption_spectra(
     material_ids: List[str] = Field(
@@ -721,7 +715,7 @@ async def get_xRay_absorption_spectra(
         logging.info(f"No data retrieve for material(s) : {material_ids}")
         return f"No data retrieve for material(s) : {material_ids}"
 
-    data_md = f"|##  X-ray absorption spectra for Material IDs    |\n\n"
+    data_md = "|##  X-ray absorption spectra for Material IDs    |\n\n"
     for idx, model in enumerate(xas_doc):
         data_md += f"idx : {idx}"
         data = model.model_dump()
@@ -756,7 +750,7 @@ async def get_elastic_constants(
     if not elasticity_doc:
         return f"No Elasticity data retrieved for material: {material_ids}"
 
-    data_md = f"|##     Elastic Constants   |\n\n"
+    data_md = "|##     Elastic Constants   |\n\n"
     for idx, model in enumerate(elasticity_doc):
         data_md += f"idx : {idx}"
         data = model.model_dump()
@@ -794,7 +788,7 @@ async def get_suggested_substrates(
     if not substrates_doc: 
         return f"No substrates gotten for material: {material_id}"
 
-    sub_md = f""
+    sub_md = ""
     for idx, data in enumerate(substrates_doc):
         sub_md += f"## Substrate {idx + 1}\n\n"
         # Create a detailed view for each substrate
@@ -915,7 +909,7 @@ async def get_surface_properties(
                 surface_md += f"- **Has Wulff Shape:** {'Yes' if getattr(surface, 'has_wulff', False) else 'No'}\n\n"
 
         # Add material properties from the document
-        surface_md += f"### Material Properties\n\n"
+        surface_md += "### Material Properties\n\n"
         surface_md += f"- **Material ID:** {getattr(surface_doc, 'material_id', 'N/A')}\n"
         surface_md += f"- **Formula:** {getattr(surface_doc, 'formula_pretty', 'N/A')}\n"
         surface_md += f"- **Crystal System:** {getattr(surface_doc, 'crystal_system', 'N/A')}\n"
@@ -955,6 +949,40 @@ async def get_grain_boundaries(
     return grain_md
 
 
+# Everything shown below, without the large structures that come by default.
+ELECTRODE_FIELDS = [
+    "material_ids",
+    "battery_type",
+    "battery_formula",
+    "working_ion",
+    "num_steps",
+    "max_voltage_step",
+    "last_updated",
+    "framework",
+    "framework_formula",
+    "elements",
+    "nelements",
+    "chemsys",
+    "formula_anonymous",
+    "warnings",
+    "formula_charge",
+    "formula_discharge",
+    "max_delta_volume",
+    "average_voltage",
+    "capacity_grav",
+    "capacity_vol",
+    "energy_grav",
+    "energy_vol",
+    "fracA_charge",
+    "fracA_discharge",
+    "stability_charge",
+    "stability_discharge",
+    "id_charge",
+    "id_discharge",
+    "adj_pairs",
+]
+
+
 @mcp.tool()
 async def get_insertion_electrodes(
         material_id: str = Field(
@@ -986,6 +1014,7 @@ async def get_insertion_electrodes(
         candidates = mpr.materials.insertion_electrodes.search(
             elements=[str(el) for el in material.elements],
             num_elements=(max(1, n_elements - 1), n_elements + 1),
+            fields=ELECTRODE_FIELDS,
         )
         electrodes_docs = [
             doc for doc in candidates
@@ -1026,12 +1055,11 @@ async def get_insertion_electrodes(
         electrodes_md += f"- **Stability Discharge:** {getattr(data, 'stability_discharge', 'N/A')}\n"
         electrodes_md += f"- **ID Charge:** {getattr(data, 'id_charge', 'N/A')}\n"
         electrodes_md += f"- **ID Discharge:** {getattr(data, 'id_discharge', 'N/A')}\n"
-        electrodes_md += f"- **Host Structure:** {getattr(data, 'host_structure', 'N/A')}\n"
         
         # Add adjacent pairs information
         adj_pairs = getattr(data, 'adj_pairs', [])
         if adj_pairs:
-            electrodes_md += f"\n### Adjacent Pairs:\n"
+            electrodes_md += "\n### Adjacent Pairs:\n"
             for pair in adj_pairs:
                      # Use getattr instead of .get for pydantic/model objects
                 electrodes_md += f"- **Formula Charge:** {getattr(pair, 'formula_charge', 'N/A')}\n"
@@ -1159,7 +1187,7 @@ async def get_materials_docs(
         filename (str): The name of the file to retrieve from the folder eg. apidocs or docsmaterials
         
     """
-    from utils.utility_functions import MarkdownResourceManager, MARKDOWN_FOLDER
+    from utils.utility_functions import MARKDOWN_FOLDER, MarkdownResourceManager
     logger.info(f"Retrieving documentation file: {filename}")
     resource_manager = MarkdownResourceManager(MARKDOWN_FOLDER)
     try: 
