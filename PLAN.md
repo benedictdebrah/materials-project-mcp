@@ -160,7 +160,7 @@ Release **0.3.0**.
       structure descriptions, piezoelectric data.
 - [x] **4.11 Resources and prompts:** accuracy guide, tool guide, database version, material overview.
       The accuracy guide needs an expert's review with 4.7.
-- [ ] **4.8 `export_notebook`:** repeats the analysis in Python. CI runs one to prove it works.
+- [x] **4.8 `export_notebook`:** repeats the analysis in Python. CI runs one to prove it works.
 - [ ] **4.9 Retire old tools:** keep old names for one release with a notice.
 
 Target tool list:
@@ -254,4 +254,7 @@ Release **0.6.0**.
 
 ## Start here
 
-The first unticked item above. Items marked **[person]** are waiting for the team.
+As of 27 December 2026, M0 to M3 and most of M4 are in pull requests #21 to #26, to be merged in order.
+
+Waiting for the team **[person]**: the release setup (3.1, 3.3), the expert checks (2.10, 4.7) and the XRD
+patterns for M6. Without those, the next items are 4.1, 4.2 and 4.9, which change existing tools, so ask first.

@@ -62,6 +62,10 @@ CHECKS = {
     "get_oxidation_states": ({"material_id": "mp-5020"}, ["Ti4+", "| Ti | +4.00 |"]),
     "construct_wulff_shape": ({"material_id": "mp-149"}, [IMAGE, "J/m²"]),
     "get_doi": ({"material_id": "mp-149"}, ["10.17188/1190959", "@article"]),
+    "export_notebook": (
+        {"title": "Silicon", "steps": [{"tool": "get_structure_by_id", "arguments": {"material_id": "mp-149"}}]},
+        ['"nbformat": 4', "material_id='mp-149'", "database 20"],
+    ),
     "screen_materials": (
         {"ranges": {"bulk_modulus": [300, None]}, "rank_by": "bulk_modulus", "highest_first": True},
         ["mp-49", "WC", "Left out"],

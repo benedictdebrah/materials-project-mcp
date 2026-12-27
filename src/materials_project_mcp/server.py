@@ -10,6 +10,7 @@ from materials_project_mcp.tools import (  # noqa: F401  (importing registers th
     diagrams,
     electrodes,
     electronic,
+    export,
     phonon,
     properties,
     references,

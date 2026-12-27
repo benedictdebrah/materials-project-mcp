@@ -126,6 +126,7 @@ An assistant can still misread a correct answer. Check the material ID on
 - **screen_materials** - Filter on several properties, rank the matches, export as CSV
 - **find_alternatives** - Replace an element, or find materials with a similar structure
 - **compare_materials** - Side-by-side table that warns when methods differ
+- **export_notebook** - Save an analysis as a Jupyter notebook that repeats it without an AI
 - **get_synthesis_recipes** - Published precursors, heating steps and source papers
 
 **Find and describe**

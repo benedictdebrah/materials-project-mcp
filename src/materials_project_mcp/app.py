@@ -60,6 +60,7 @@ class _Cache:
 
 
 cache = _Cache()
+functions = {}  # tool name -> the plain function, for use outside MCP
 
 
 def tool(fn):
@@ -87,6 +88,7 @@ def tool(fn):
         cache.put(key, result)
         return result
 
+    functions[fn.__name__] = fn
     # Answers are text and images, so there is no structured output to describe.
     mcp.add_tool(wrapper, structured_output=False)
     return fn

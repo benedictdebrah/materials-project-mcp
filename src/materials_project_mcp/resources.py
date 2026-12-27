@@ -64,6 +64,7 @@ TOOLS = """# Which tool answers which question
 | What can I grow it on? | get_suggested_substrates |
 | What shape will the crystals have? | construct_wulff_shape, get_surface_properties |
 | How do I cite this? | get_doi |
+| How can a colleague repeat this? | export_notebook |
 
 A typical study: identify or search, check stability, compare candidates, look at details, cite.
 """

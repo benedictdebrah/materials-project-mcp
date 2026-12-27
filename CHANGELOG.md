@@ -3,6 +3,7 @@
 ## 0.3.0 (not released yet)
 
 ### Added
+- `export_notebook`, which saves an analysis as a Jupyter notebook.
 - Nine tools: `screen_materials`, `find_alternatives`, `compare_materials`, `identify_structure`,
   `get_phase_diagram`, `get_pourbaix_diagram`, `get_synthesis_recipes`, `describe_structure` and
   `get_piezoelectric_data`.
