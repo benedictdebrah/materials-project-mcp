@@ -4,6 +4,8 @@
 
 > identify my sample → check its stability → compare its properties → suggest alternatives
 
+Step-by-step tasks are in [PLAN.md](PLAN.md).
+
 It stays an MCP server, used from Claude, VS Code Copilot, and other MCP clients.
 
 **First audience (proposed):** experimentalists who measure powder XRD patterns, many of
