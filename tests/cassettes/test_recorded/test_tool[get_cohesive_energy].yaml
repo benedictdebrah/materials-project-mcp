@@ -6,7 +6,7 @@ interactions:
     uri: https://api.materialsproject.org/heartbeat
   response:
     body:
-      string: '{"status":"OK","time":"2026-12-27T07:12:39.608256","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+      string: '{"status":"OK","time":"2026-12-27T07:14:09.680252","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
     headers:
       Content-Encoding:
       - gzip
@@ -28,7 +28,7 @@ interactions:
         Si 05Jan2001","hash":"b2b0ea6feb62e7cde209616683b8f7f5","summary_stats":null,"@module":"emmet.core.vasp.calculation","@class":"PotcarSpec","@version":null}],"run_type":"GGA"},"data":{"oxide_type":"None","aspherical":true,"last_updated":"2026-05-29
         05:04:17.324015+00:00","task_id":"aaafajdk","material_id":"mp-aaaaaaft","oxidation_states":{"Si":0.0},"license":"BY-C","run_type":"GGA"},"structure":{"@module":"pymatgen.core.structure","@class":"Structure","charge":0.0,"lattice":{"matrix":[[-2.734364,-2.734364,0.0],[-2.734364,0.0,-2.734364],[0.0,-2.734364,-2.734364]],"pbc":[true,true,true],"a":3.8669746532647453,"b":3.8669746532647453,"c":3.8669746532647453,"alpha":59.99999999999999,"beta":59.99999999999999,"gamma":59.99999999999999,"volume":40.88829284866483},"properties":{},"sites":[{"species":[{"element":"Si","occu":1.0}],"abc":[0.75,0.75,0.75],"properties":{"magmom":0.0},"label":"Si","xyz":[-4.101546,-4.101546,-4.101546]},{"species":[{"element":"Si","occu":1.0}],"abc":[0.0,0.0,0.0],"properties":{"magmom":0.0},"label":"Si","xyz":[0.0,0.0,0.0]}]}}}},{"thermo_type":"GGA_GGA+U_R2SCAN","entries":{"r2SCAN":{"@module":"pymatgen.core.entries","@class":"ComputedStructureEntry","energy":-17.54752919,"composition":{"Si":2.0},"entry_id":{"identifier":"mp-aaaaaaft","suffix":"r2SCAN","separator":"-"},"correction":0.0,"energy_adjustments":[],"parameters":{"potcar_spec":[{"titel":"PAW_PBE
         Si 05Jan2001","hash":"c27340a9c98542122fbad458bbb5d441","summary_stats":null,"@module":"emmet.core.vasp.calculation","@class":"PotcarSpec","@version":null}],"run_type":"r2SCAN"},"data":{"oxide_type":"None","aspherical":true,"last_updated":"2026-05-29
-        05:04:17.323833+00:00","task_id":"aaaeguxu","material_id":"mp-aaaaaaft","oxidation_states":{"Si":0.0},"license":"BY-C","run_type":"R2SCAN"},"structure":{"@module":"pymatgen.core.structure","@class":"Structure","charge":0.0,"lattice":{"matrix":[[3.333573,0.0,1.924639],[1.111191,3.142924,1.924639],[0.0,0.0,3.849278]],"pbc":[true,true,true],"a":3.8492784033699095,"b":3.8492794116013456,"c":3.849278,"alpha":60.00001213094421,"beta":60.00000346645984,"gamma":60.0000109754579,"volume":40.32952684741405},"properties":{},"sites":[{"species":[{"element":"Si","occu":1.0}],"abc":[0.875,0.875,0.875],"properties":{},"label":"Si","xyz":[3.8891685,2.7500584999999997,6.7362365]},{"species":[{"element":"Si","occu":1.0}],"abc":[0.125,0.125,0.125],"properties":{},"label":"Si","xyz":[0.5555955,0.3928655,0.9623195]}]}}}}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:12:39.837164+00:00","total_doc":3,"facet":null,"max_limit":1000,"default_fields":["material_id","thermo_type","last_updated"]}}'
+        05:04:17.323833+00:00","task_id":"aaaeguxu","material_id":"mp-aaaaaaft","oxidation_states":{"Si":0.0},"license":"BY-C","run_type":"R2SCAN"},"structure":{"@module":"pymatgen.core.structure","@class":"Structure","charge":0.0,"lattice":{"matrix":[[3.333573,0.0,1.924639],[1.111191,3.142924,1.924639],[0.0,0.0,3.849278]],"pbc":[true,true,true],"a":3.8492784033699095,"b":3.8492794116013456,"c":3.849278,"alpha":60.00001213094421,"beta":60.00000346645984,"gamma":60.0000109754579,"volume":40.32952684741405},"properties":{},"sites":[{"species":[{"element":"Si","occu":1.0}],"abc":[0.875,0.875,0.875],"properties":{},"label":"Si","xyz":[3.8891685,2.7500584999999997,6.7362365]},{"species":[{"element":"Si","occu":1.0}],"abc":[0.125,0.125,0.125],"properties":{},"label":"Si","xyz":[0.5555955,0.3928655,0.9623195]}]}}}}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:14:10.024015+00:00","total_doc":3,"facet":null,"max_limit":1000,"default_fields":["material_id","thermo_type","last_updated"]}}'
     headers:
       Content-Type:
       - application/json
@@ -46,6 +46,1110 @@ interactions:
 
         '
     headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://contribs-api.materialsproject.org/apispec.json
+  response:
+    body:
+      string: '{"definitions":{"AttachmentsSchema":{"properties":{"content":{"description":"base64-encoded
+        attachment content","type":"string"},"id":{},"md5":{"description":"md5 sum","pattern":"^[a-z0-9]{32}$","type":"string"},"mime":{"description":"attachment
+        mime type","enum":["application/gzip","image/jpeg","image/png","image/gif","image/tiff"],"type":"string"},"name":{"description":"file
+        name","type":"string"}},"required":["content","mime","name"],"type":"object"},"ContributionsSchema":{"properties":{"attachments":{"items":{"x-nullable":true},"maxItems":10,"type":"array"},"data":{"description":"simple
+        free-form data"},"formula":{"description":"formula (set dynamically if not
+        provided)","type":"string"},"id":{},"identifier":{"description":"material/composition
+        identifier","type":"string"},"is_public":{"description":"public/private contribution","type":"boolean"},"last_modified":{"description":"time
+        of last modification","format":"date-time","type":"string"},"needs_build":{"description":"needs
+        notebook build?","type":"boolean"},"notebook":{},"project":{},"structures":{"items":{"x-nullable":true},"maxItems":10,"type":"array"},"tables":{"items":{"x-nullable":true},"maxItems":10,"type":"array"}},"required":["identifier","project"],"type":"object"},"NotebooksSchema":{"properties":{"cells":{"description":"cells","items":{},"maxItems":30,"type":"array"},"id":{},"metadata":{"description":"notebook
+        metadata"},"nbformat":{"description":"nbformat version","type":"integer"},"nbformat_minor":{"description":"nbformat
+        minor version","type":"integer"}},"type":"object"},"ProjectsSchema":{"properties":{"authors":{"description":"comma-separated
+        list of authors","type":"string"},"columns":{"items":{"properties":{"max":{"description":"column
+        maximum","type":"number"},"min":{"description":"column minimum","type":"number"},"path":{"description":"column
+        path in dot-notation","type":"string"},"unit":{"description":"column unit","type":"string"}},"required":["path"],"type":"object"},"maxItems":160,"type":"array"},"description":{"description":"brief
+        description of the project","maxLength":2000,"minLength":5,"type":"string"},"is_approved":{"description":"project
+        approved?","type":"boolean"},"is_public":{"description":"public/private project","type":"boolean"},"license":{"description":"license
+        (see https://materialsproject.org/about/terms)","enum":["CCA4","CCPD"],"type":"string"},"long_title":{"description":"optional
+        full title for the project/dataset","maxLength":55,"minLength":5,"type":"string"},"name":{"description":"project
+        name/slug (valid format: `^[a-zA-Z0-9_]{3,31}$`)","maxLength":30,"minLength":3,"pattern":"^[a-zA-Z0-9_]{3,31}$","type":"string"},"other":{"description":"other
+        information","x-nullable":true},"owner":{"description":"owner / corresponding
+        email","type":"string"},"references":{"description":"list of references","items":{"properties":{"label":{"description":"label","maxLength":20,"minLength":3,"type":"string"},"url":{"description":"URL","format":"url","type":"string"}},"required":["label","url"],"type":"object"},"maxItems":20,"minItems":1,"type":"array"},"stats":{"properties":{"attachments":{"description":"#attachments","type":"integer"},"columns":{"description":"#columns","type":"integer"},"contributions":{"description":"#contributions","type":"integer"},"size":{"description":"size
+        in MB","type":"number"},"structures":{"description":"#structures","type":"integer"},"tables":{"description":"#tables","type":"integer"}},"type":"object"},"title":{"description":"short
+        title for the project/dataset","maxLength":30,"minLength":5,"type":"string"},"unique_identifiers":{"description":"identifiers
+        unique?","type":"boolean"}},"required":["authors","description","name","title"],"type":"object"},"StructuresSchema":{"properties":{"charge":{"description":"charge","type":"number","x-nullable":true},"cif":{"description":"CIF
+        string","type":"string"},"id":{},"lattice":{"description":"lattice"},"md5":{"description":"md5
+        sum","pattern":"^[a-z0-9]{32}$","type":"string"},"name":{"description":"name","type":"string"},"sites":{"description":"sites","items":{},"type":"array"}},"required":["name"],"type":"object"},"TablesSchema":{"properties":{"attrs":{"properties":{"labels":{"properties":{"index":{"description":"index
+        name / x-axis label","type":"string"},"value":{"description":"columns name
+        / y-axis label","type":"string"},"variable":{"description":"legend name","type":"string"}},"type":"object"},"title":{"description":"title","type":"string"}},"type":"object"},"columns":{"description":"column
+        names/headers","items":{"type":"string"},"type":"array"},"data":{"description":"table
+        rows","items":{"items":{"type":"string"},"type":"array"},"type":"array"},"id":{},"index":{"description":"index
+        column","items":{"type":"string"},"type":"array"},"md5":{"description":"md5
+        sum","pattern":"^[a-z0-9]{32}$","type":"string"},"name":{"description":"name
+        / title","type":"string"},"total_data_rows":{"description":"total number of
+        rows","type":"integer"}},"required":["name"],"type":"object"}},"info":{"contact":{"email":"contribs@materialsproject.org","name":"MPContribs","url":"https://mpcontribs.org"},"description":"Operations
+        to contribute, update and retrieve materials data on Materials Project","license":{"name":"Creative
+        Commons Attribution 4.0 International License","url":"https://creativecommons.org/licenses/by/4.0/"},"termsOfService":"https://materialsproject.org/terms","title":"MPContribs
+        API","version":"0.0.1+191dad83"},"paths":{"/attachments/":{"get":{"consumes":["application/json"],"operationId":"queryAttachments","parameters":[{"default":["id","name","mime","md5"],"description":"List
+        of fields to include in response ([''id'', ''name'', ''mime'', ''md5'', ''content'',
+        ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"description":"sort
+        attachments via [''name'', ''mime'']. Prepend +/- for asc/desc.","in":"query","name":"_sort","type":"string"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"filter md5 via
+        $in","in":"query","items":{"type":"string"},"name":"md5__in","type":"array"},{"description":"filter
+        md5 via $in","in":"query","items":{"type":"string"},"name":"md5__not__in","type":"array"},{"description":"filter
+        md5","in":"query","name":"md5","type":"string"},{"description":"filter name
+        via $in","in":"query","items":{"type":"string"},"name":"name__in","type":"array"},{"description":"filter
+        name via $in","in":"query","items":{"type":"string"},"name":"name__not__in","type":"array"},{"description":"filter
+        name","in":"query","name":"name","type":"string"},{"description":"filter name
+        via $iexact","in":"query","name":"name__iexact","type":"string"},{"description":"filter
+        name via $ne","in":"query","name":"name__ne","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__contains","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__not__contains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__icontains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__not__icontains","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__startswith","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__not__startswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__istartswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__not__istartswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__endswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__not__endswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__iendswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__not__iendswith","type":"string"},{"description":"filter
+        mime via $in","in":"query","items":{"type":"string"},"name":"mime__in","type":"array"},{"description":"filter
+        mime via $in","in":"query","items":{"type":"string"},"name":"mime__not__in","type":"array"},{"description":"filter
+        mime","in":"query","name":"mime","type":"string"},{"description":"filter mime
+        via $iexact","in":"query","name":"mime__iexact","type":"string"},{"description":"filter
+        mime via $ne","in":"query","name":"mime__ne","type":"string"},{"description":"filter
+        mime via $contains","in":"query","name":"mime__contains","type":"string"},{"description":"filter
+        mime via $contains","in":"query","name":"mime__not__contains","type":"string"},{"description":"filter
+        mime via $icontains","in":"query","name":"mime__icontains","type":"string"},{"description":"filter
+        mime via $icontains","in":"query","name":"mime__not__icontains","type":"string"},{"description":"filter
+        mime via $startswith","in":"query","name":"mime__startswith","type":"string"},{"description":"filter
+        mime via $startswith","in":"query","name":"mime__not__startswith","type":"string"},{"description":"filter
+        mime via $istartswith","in":"query","name":"mime__istartswith","type":"string"},{"description":"filter
+        mime via $istartswith","in":"query","name":"mime__not__istartswith","type":"string"},{"description":"filter
+        mime via $endswith","in":"query","name":"mime__endswith","type":"string"},{"description":"filter
+        mime via $endswith","in":"query","name":"mime__not__endswith","type":"string"},{"description":"filter
+        mime via $iendswith","in":"query","name":"mime__iendswith","type":"string"},{"description":"filter
+        mime via $iendswith","in":"query","name":"mime__not__iendswith","type":"string"},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":10,"description":"maximum
+        number of items to return","in":"query","maximum":100,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":10,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":100,"name":"per_page","type":"integer"}],"produces":["application/json"],"responses":{"200":{"description":"list
+        of attachments","schema":{"properties":{"data":{"items":{"$ref":"#/definitions/AttachmentsSchema"},"type":"array"},"has_more":{"type":"boolean"},"total_count":{"type":"integer"},"total_pages":{"type":"integer"}},"type":"object"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and retrieve attachments.","tags":["attachments"]}},"/attachments/download/{short_mime}/":{"get":{"consumes":["application/json"],"operationId":"downloadAttachments","parameters":[{"default":"zip","description":"MIME
+        Download Type: zip","in":"path","name":"short_mime","required":true,"type":"string"},{"description":"download
+        attachments in different formats: [''json'', ''csv'']","in":"query","name":"format","required":true,"type":"string"},{"default":["id","name","mime","md5"],"description":"List
+        of fields to include in response ([''id'', ''name'', ''mime'', ''md5'', ''content'',
+        ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"description":"sort
+        attachments via [''name'', ''mime'']. Prepend +/- for asc/desc.","in":"query","name":"_sort","type":"string"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"filter md5 via
+        $in","in":"query","items":{"type":"string"},"name":"md5__in","type":"array"},{"description":"filter
+        md5 via $in","in":"query","items":{"type":"string"},"name":"md5__not__in","type":"array"},{"description":"filter
+        md5","in":"query","name":"md5","type":"string"},{"description":"filter name
+        via $in","in":"query","items":{"type":"string"},"name":"name__in","type":"array"},{"description":"filter
+        name via $in","in":"query","items":{"type":"string"},"name":"name__not__in","type":"array"},{"description":"filter
+        name","in":"query","name":"name","type":"string"},{"description":"filter name
+        via $iexact","in":"query","name":"name__iexact","type":"string"},{"description":"filter
+        name via $ne","in":"query","name":"name__ne","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__contains","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__not__contains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__icontains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__not__icontains","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__startswith","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__not__startswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__istartswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__not__istartswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__endswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__not__endswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__iendswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__not__iendswith","type":"string"},{"description":"filter
+        mime via $in","in":"query","items":{"type":"string"},"name":"mime__in","type":"array"},{"description":"filter
+        mime via $in","in":"query","items":{"type":"string"},"name":"mime__not__in","type":"array"},{"description":"filter
+        mime","in":"query","name":"mime","type":"string"},{"description":"filter mime
+        via $iexact","in":"query","name":"mime__iexact","type":"string"},{"description":"filter
+        mime via $ne","in":"query","name":"mime__ne","type":"string"},{"description":"filter
+        mime via $contains","in":"query","name":"mime__contains","type":"string"},{"description":"filter
+        mime via $contains","in":"query","name":"mime__not__contains","type":"string"},{"description":"filter
+        mime via $icontains","in":"query","name":"mime__icontains","type":"string"},{"description":"filter
+        mime via $icontains","in":"query","name":"mime__not__icontains","type":"string"},{"description":"filter
+        mime via $startswith","in":"query","name":"mime__startswith","type":"string"},{"description":"filter
+        mime via $startswith","in":"query","name":"mime__not__startswith","type":"string"},{"description":"filter
+        mime via $istartswith","in":"query","name":"mime__istartswith","type":"string"},{"description":"filter
+        mime via $istartswith","in":"query","name":"mime__not__istartswith","type":"string"},{"description":"filter
+        mime via $endswith","in":"query","name":"mime__endswith","type":"string"},{"description":"filter
+        mime via $endswith","in":"query","name":"mime__not__endswith","type":"string"},{"description":"filter
+        mime via $iendswith","in":"query","name":"mime__iendswith","type":"string"},{"description":"filter
+        mime via $iendswith","in":"query","name":"mime__not__iendswith","type":"string"},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":10,"description":"maximum
+        number of items to return","in":"query","maximum":100,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":10,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":100,"name":"per_page","type":"integer"}],"produces":["application/json","application/zip"],"responses":{"200":{"description":"attachments
+        download","schema":{"type":"file"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and download attachments.","tags":["attachments"]}},"/attachments/{pk}/":{"get":{"consumes":["application/json"],"operationId":"getAttachmentById","parameters":[{"description":"attachment
+        (primary key)","in":"path","name":"pk","required":true,"type":"string"},{"default":["id","name","mime","md5"],"description":"List
+        of fields to include in response ([''id'', ''name'', ''mime'', ''md5'', ''content'',
+        ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"}],"produces":["application/json"],"responses":{"200":{"description":"single
+        attachments entry","schema":{"$ref":"#/definitions/AttachmentsSchema"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Retrieve
+        a attachment.","tags":["attachments"]}},"/contributions/":{"delete":{"consumes":["application/json"],"operationId":"deleteContributions","parameters":[{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"filter project
+        via $in","in":"query","items":{"type":"string"},"name":"project__in","type":"array"},{"description":"filter
+        project via $in","in":"query","items":{"type":"string"},"name":"project__not__in","type":"array"},{"description":"filter
+        project","in":"query","name":"project","type":"string"},{"description":"filter
+        project via $iexact","in":"query","name":"project__iexact","type":"string"},{"description":"filter
+        project via $ne","in":"query","name":"project__ne","type":"string"},{"description":"filter
+        project via $contains","in":"query","name":"project__contains","type":"string"},{"description":"filter
+        project via $contains","in":"query","name":"project__not__contains","type":"string"},{"description":"filter
+        project via $icontains","in":"query","name":"project__icontains","type":"string"},{"description":"filter
+        project via $icontains","in":"query","name":"project__not__icontains","type":"string"},{"description":"filter
+        project via $startswith","in":"query","name":"project__startswith","type":"string"},{"description":"filter
+        project via $startswith","in":"query","name":"project__not__startswith","type":"string"},{"description":"filter
+        project via $istartswith","in":"query","name":"project__istartswith","type":"string"},{"description":"filter
+        project via $istartswith","in":"query","name":"project__not__istartswith","type":"string"},{"description":"filter
+        project via $endswith","in":"query","name":"project__endswith","type":"string"},{"description":"filter
+        project via $endswith","in":"query","name":"project__not__endswith","type":"string"},{"description":"filter
+        project via $iendswith","in":"query","name":"project__iendswith","type":"string"},{"description":"filter
+        project via $iendswith","in":"query","name":"project__not__iendswith","type":"string"},{"description":"filter
+        identifier via $in","in":"query","items":{"type":"string"},"name":"identifier__in","type":"array"},{"description":"filter
+        identifier via $in","in":"query","items":{"type":"string"},"name":"identifier__not__in","type":"array"},{"description":"filter
+        identifier","in":"query","name":"identifier","type":"string"},{"description":"filter
+        identifier via $iexact","in":"query","name":"identifier__iexact","type":"string"},{"description":"filter
+        identifier via $ne","in":"query","name":"identifier__ne","type":"string"},{"description":"filter
+        identifier via $contains","in":"query","name":"identifier__contains","type":"string"},{"description":"filter
+        identifier via $contains","in":"query","name":"identifier__not__contains","type":"string"},{"description":"filter
+        identifier via $icontains","in":"query","name":"identifier__icontains","type":"string"},{"description":"filter
+        identifier via $icontains","in":"query","name":"identifier__not__icontains","type":"string"},{"description":"filter
+        identifier via $startswith","in":"query","name":"identifier__startswith","type":"string"},{"description":"filter
+        identifier via $startswith","in":"query","name":"identifier__not__startswith","type":"string"},{"description":"filter
+        identifier via $istartswith","in":"query","name":"identifier__istartswith","type":"string"},{"description":"filter
+        identifier via $istartswith","in":"query","name":"identifier__not__istartswith","type":"string"},{"description":"filter
+        identifier via $endswith","in":"query","name":"identifier__endswith","type":"string"},{"description":"filter
+        identifier via $endswith","in":"query","name":"identifier__not__endswith","type":"string"},{"description":"filter
+        identifier via $iendswith","in":"query","name":"identifier__iendswith","type":"string"},{"description":"filter
+        identifier via $iendswith","in":"query","name":"identifier__not__iendswith","type":"string"},{"description":"filter
+        formula via $in","in":"query","items":{"type":"string"},"name":"formula__in","type":"array"},{"description":"filter
+        formula via $in","in":"query","items":{"type":"string"},"name":"formula__not__in","type":"array"},{"description":"filter
+        formula","in":"query","name":"formula","type":"string"},{"description":"filter
+        formula via $iexact","in":"query","name":"formula__iexact","type":"string"},{"description":"filter
+        formula via $ne","in":"query","name":"formula__ne","type":"string"},{"description":"filter
+        formula via $contains","in":"query","name":"formula__contains","type":"string"},{"description":"filter
+        formula via $contains","in":"query","name":"formula__not__contains","type":"string"},{"description":"filter
+        formula via $icontains","in":"query","name":"formula__icontains","type":"string"},{"description":"filter
+        formula via $icontains","in":"query","name":"formula__not__icontains","type":"string"},{"description":"filter
+        formula via $startswith","in":"query","name":"formula__startswith","type":"string"},{"description":"filter
+        formula via $startswith","in":"query","name":"formula__not__startswith","type":"string"},{"description":"filter
+        formula via $istartswith","in":"query","name":"formula__istartswith","type":"string"},{"description":"filter
+        formula via $istartswith","in":"query","name":"formula__not__istartswith","type":"string"},{"description":"filter
+        formula via $endswith","in":"query","name":"formula__endswith","type":"string"},{"description":"filter
+        formula via $endswith","in":"query","name":"formula__not__endswith","type":"string"},{"description":"filter
+        formula via $iendswith","in":"query","name":"formula__iendswith","type":"string"},{"description":"filter
+        formula via $iendswith","in":"query","name":"formula__not__iendswith","type":"string"},{"description":"filter
+        is_public","in":"query","name":"is_public","type":"boolean"},{"description":"filter
+        last_modified via $lt","format":"date-time","in":"query","name":"last_modified__before","type":"string"},{"description":"filter
+        last_modified via $gt","format":"date-time","in":"query","name":"last_modified__after","type":"string"},{"description":"filter
+        needs_build","in":"query","name":"needs_build","type":"boolean"},{"description":"filter
+        ^data__((?!__).)*$ via $in","in":"query","items":{"type":"string"},"name":"^data__((?!__).)*$__in","type":"array"},{"description":"filter
+        ^data__((?!__).)*$ via $in","in":"query","items":{"type":"string"},"name":"^data__((?!__).)*$__not__in","type":"array"},{"description":"filter
+        ^data__((?!__).)*$ via $exact","in":"query","name":"^data__((?!__).)*$__exact","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iexact","in":"query","name":"^data__((?!__).)*$__iexact","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $ne","in":"query","name":"^data__((?!__).)*$__ne","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $contains","in":"query","name":"^data__((?!__).)*$__contains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $contains","in":"query","name":"^data__((?!__).)*$__not__contains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $icontains","in":"query","name":"^data__((?!__).)*$__icontains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $icontains","in":"query","name":"^data__((?!__).)*$__not__icontains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $startswith","in":"query","name":"^data__((?!__).)*$__startswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $startswith","in":"query","name":"^data__((?!__).)*$__not__startswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $istartswith","in":"query","name":"^data__((?!__).)*$__istartswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $istartswith","in":"query","name":"^data__((?!__).)*$__not__istartswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $endswith","in":"query","name":"^data__((?!__).)*$__endswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $endswith","in":"query","name":"^data__((?!__).)*$__not__endswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iendswith","in":"query","name":"^data__((?!__).)*$__iendswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iendswith","in":"query","name":"^data__((?!__).)*$__not__iendswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $lt","in":"query","name":"^data__((?!__).)*$__lt","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $lte","in":"query","name":"^data__((?!__).)*$__lte","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $gt","in":"query","name":"^data__((?!__).)*$__gt","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $gte","in":"query","name":"^data__((?!__).)*$__gte","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $range","in":"query","name":"^data__((?!__).)*$__range","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $lt","format":"date-time","in":"query","name":"^data__((?!__).)*$__before","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $gt","format":"date-time","in":"query","name":"^data__((?!__).)*$__after","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $exact","in":"query","name":"^data__((?!__).)*$__is","type":"boolean"},{"description":"filter
+        ^data__((?!__).)*$ via $exists","in":"query","name":"^data__((?!__).)*$__exists","type":"boolean"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $gte","in":"query","name":"^formula__([A-Z][a-z]?)$__gte","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $lte","in":"query","name":"^formula__([A-Z][a-z]?)$__lte","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $gt","in":"query","name":"^formula__([A-Z][a-z]?)$__gt","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $lt","in":"query","name":"^formula__([A-Z][a-z]?)$__lt","type":"number"},{"description":"filter
+        structures via $size","in":"query","name":"structures__size","type":"number"},{"description":"filter
+        structures via $size","in":"query","name":"structures__not__size","type":"number"},{"description":"filter
+        tables via $size","in":"query","name":"tables__size","type":"number"},{"description":"filter
+        tables via $size","in":"query","name":"tables__not__size","type":"number"},{"description":"filter
+        attachments via $size","in":"query","name":"attachments__size","type":"number"},{"description":"filter
+        attachments via $size","in":"query","name":"attachments__not__size","type":"number"},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":200,"description":"maximum
+        number of items to return","in":"query","maximum":1000,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":200,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":1000,"name":"per_page","type":"integer"}],"produces":["application/json"],"responses":{"200":{"description":"Number
+        of contributions deleted","schema":{"properties":{"count":{"type":"integer"},"has_more":{"type":"boolean"},"total_count":{"type":"integer"},"total_pages":{"type":"integer"}},"type":"object"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and delete contributions.","tags":["contributions"]},"get":{"consumes":["application/json"],"operationId":"queryContributions","parameters":[{"default":["id","project","identifier","formula","is_public","last_modified","needs_build"],"description":"List
+        of fields to include in response ([''id'', ''project'', ''identifier'', ''formula'',
+        ''is_public'', ''last_modified'', ''needs_build'', ''data'', ''structures'',
+        ''tables'', ''attachments'', ''notebook'', ''card_bootstrap'', ''card_bulma'',
+        ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"description":"sort
+        contributions via [''id'', ''project'', ''identifier'', ''formula'', ''is_public'',
+        ''last_modified'', ''needs_build'', ''^data(__([^$.\\\\s_~`^&(){}[\\\\]\\\\\\\\;\\\\\\''\"/])+){1,4}$''].
+        Prepend +/- for asc/desc.","in":"query","name":"_sort","type":"string"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"filter project
+        via $in","in":"query","items":{"type":"string"},"name":"project__in","type":"array"},{"description":"filter
+        project via $in","in":"query","items":{"type":"string"},"name":"project__not__in","type":"array"},{"description":"filter
+        project","in":"query","name":"project","type":"string"},{"description":"filter
+        project via $iexact","in":"query","name":"project__iexact","type":"string"},{"description":"filter
+        project via $ne","in":"query","name":"project__ne","type":"string"},{"description":"filter
+        project via $contains","in":"query","name":"project__contains","type":"string"},{"description":"filter
+        project via $contains","in":"query","name":"project__not__contains","type":"string"},{"description":"filter
+        project via $icontains","in":"query","name":"project__icontains","type":"string"},{"description":"filter
+        project via $icontains","in":"query","name":"project__not__icontains","type":"string"},{"description":"filter
+        project via $startswith","in":"query","name":"project__startswith","type":"string"},{"description":"filter
+        project via $startswith","in":"query","name":"project__not__startswith","type":"string"},{"description":"filter
+        project via $istartswith","in":"query","name":"project__istartswith","type":"string"},{"description":"filter
+        project via $istartswith","in":"query","name":"project__not__istartswith","type":"string"},{"description":"filter
+        project via $endswith","in":"query","name":"project__endswith","type":"string"},{"description":"filter
+        project via $endswith","in":"query","name":"project__not__endswith","type":"string"},{"description":"filter
+        project via $iendswith","in":"query","name":"project__iendswith","type":"string"},{"description":"filter
+        project via $iendswith","in":"query","name":"project__not__iendswith","type":"string"},{"description":"filter
+        identifier via $in","in":"query","items":{"type":"string"},"name":"identifier__in","type":"array"},{"description":"filter
+        identifier via $in","in":"query","items":{"type":"string"},"name":"identifier__not__in","type":"array"},{"description":"filter
+        identifier","in":"query","name":"identifier","type":"string"},{"description":"filter
+        identifier via $iexact","in":"query","name":"identifier__iexact","type":"string"},{"description":"filter
+        identifier via $ne","in":"query","name":"identifier__ne","type":"string"},{"description":"filter
+        identifier via $contains","in":"query","name":"identifier__contains","type":"string"},{"description":"filter
+        identifier via $contains","in":"query","name":"identifier__not__contains","type":"string"},{"description":"filter
+        identifier via $icontains","in":"query","name":"identifier__icontains","type":"string"},{"description":"filter
+        identifier via $icontains","in":"query","name":"identifier__not__icontains","type":"string"},{"description":"filter
+        identifier via $startswith","in":"query","name":"identifier__startswith","type":"string"},{"description":"filter
+        identifier via $startswith","in":"query","name":"identifier__not__startswith","type":"string"},{"description":"filter
+        identifier via $istartswith","in":"query","name":"identifier__istartswith","type":"string"},{"description":"filter
+        identifier via $istartswith","in":"query","name":"identifier__not__istartswith","type":"string"},{"description":"filter
+        identifier via $endswith","in":"query","name":"identifier__endswith","type":"string"},{"description":"filter
+        identifier via $endswith","in":"query","name":"identifier__not__endswith","type":"string"},{"description":"filter
+        identifier via $iendswith","in":"query","name":"identifier__iendswith","type":"string"},{"description":"filter
+        identifier via $iendswith","in":"query","name":"identifier__not__iendswith","type":"string"},{"description":"filter
+        formula via $in","in":"query","items":{"type":"string"},"name":"formula__in","type":"array"},{"description":"filter
+        formula via $in","in":"query","items":{"type":"string"},"name":"formula__not__in","type":"array"},{"description":"filter
+        formula","in":"query","name":"formula","type":"string"},{"description":"filter
+        formula via $iexact","in":"query","name":"formula__iexact","type":"string"},{"description":"filter
+        formula via $ne","in":"query","name":"formula__ne","type":"string"},{"description":"filter
+        formula via $contains","in":"query","name":"formula__contains","type":"string"},{"description":"filter
+        formula via $contains","in":"query","name":"formula__not__contains","type":"string"},{"description":"filter
+        formula via $icontains","in":"query","name":"formula__icontains","type":"string"},{"description":"filter
+        formula via $icontains","in":"query","name":"formula__not__icontains","type":"string"},{"description":"filter
+        formula via $startswith","in":"query","name":"formula__startswith","type":"string"},{"description":"filter
+        formula via $startswith","in":"query","name":"formula__not__startswith","type":"string"},{"description":"filter
+        formula via $istartswith","in":"query","name":"formula__istartswith","type":"string"},{"description":"filter
+        formula via $istartswith","in":"query","name":"formula__not__istartswith","type":"string"},{"description":"filter
+        formula via $endswith","in":"query","name":"formula__endswith","type":"string"},{"description":"filter
+        formula via $endswith","in":"query","name":"formula__not__endswith","type":"string"},{"description":"filter
+        formula via $iendswith","in":"query","name":"formula__iendswith","type":"string"},{"description":"filter
+        formula via $iendswith","in":"query","name":"formula__not__iendswith","type":"string"},{"description":"filter
+        is_public","in":"query","name":"is_public","type":"boolean"},{"description":"filter
+        last_modified via $lt","format":"date-time","in":"query","name":"last_modified__before","type":"string"},{"description":"filter
+        last_modified via $gt","format":"date-time","in":"query","name":"last_modified__after","type":"string"},{"description":"filter
+        needs_build","in":"query","name":"needs_build","type":"boolean"},{"description":"filter
+        ^data__((?!__).)*$ via $in","in":"query","items":{"type":"string"},"name":"^data__((?!__).)*$__in","type":"array"},{"description":"filter
+        ^data__((?!__).)*$ via $in","in":"query","items":{"type":"string"},"name":"^data__((?!__).)*$__not__in","type":"array"},{"description":"filter
+        ^data__((?!__).)*$ via $exact","in":"query","name":"^data__((?!__).)*$__exact","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iexact","in":"query","name":"^data__((?!__).)*$__iexact","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $ne","in":"query","name":"^data__((?!__).)*$__ne","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $contains","in":"query","name":"^data__((?!__).)*$__contains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $contains","in":"query","name":"^data__((?!__).)*$__not__contains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $icontains","in":"query","name":"^data__((?!__).)*$__icontains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $icontains","in":"query","name":"^data__((?!__).)*$__not__icontains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $startswith","in":"query","name":"^data__((?!__).)*$__startswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $startswith","in":"query","name":"^data__((?!__).)*$__not__startswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $istartswith","in":"query","name":"^data__((?!__).)*$__istartswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $istartswith","in":"query","name":"^data__((?!__).)*$__not__istartswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $endswith","in":"query","name":"^data__((?!__).)*$__endswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $endswith","in":"query","name":"^data__((?!__).)*$__not__endswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iendswith","in":"query","name":"^data__((?!__).)*$__iendswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iendswith","in":"query","name":"^data__((?!__).)*$__not__iendswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $lt","in":"query","name":"^data__((?!__).)*$__lt","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $lte","in":"query","name":"^data__((?!__).)*$__lte","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $gt","in":"query","name":"^data__((?!__).)*$__gt","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $gte","in":"query","name":"^data__((?!__).)*$__gte","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $range","in":"query","name":"^data__((?!__).)*$__range","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $lt","format":"date-time","in":"query","name":"^data__((?!__).)*$__before","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $gt","format":"date-time","in":"query","name":"^data__((?!__).)*$__after","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $exact","in":"query","name":"^data__((?!__).)*$__is","type":"boolean"},{"description":"filter
+        ^data__((?!__).)*$ via $exists","in":"query","name":"^data__((?!__).)*$__exists","type":"boolean"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $gte","in":"query","name":"^formula__([A-Z][a-z]?)$__gte","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $lte","in":"query","name":"^formula__([A-Z][a-z]?)$__lte","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $gt","in":"query","name":"^formula__([A-Z][a-z]?)$__gt","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $lt","in":"query","name":"^formula__([A-Z][a-z]?)$__lt","type":"number"},{"description":"filter
+        structures via $size","in":"query","name":"structures__size","type":"number"},{"description":"filter
+        structures via $size","in":"query","name":"structures__not__size","type":"number"},{"description":"filter
+        tables via $size","in":"query","name":"tables__size","type":"number"},{"description":"filter
+        tables via $size","in":"query","name":"tables__not__size","type":"number"},{"description":"filter
+        attachments via $size","in":"query","name":"attachments__size","type":"number"},{"description":"filter
+        attachments via $size","in":"query","name":"attachments__not__size","type":"number"},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":200,"description":"maximum
+        number of items to return","in":"query","maximum":1500,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":200,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":1500,"name":"per_page","type":"integer"}],"produces":["application/json"],"responses":{"200":{"description":"list
+        of contributions","schema":{"properties":{"data":{"items":{"$ref":"#/definitions/ContributionsSchema"},"type":"array"},"has_more":{"type":"boolean"},"total_count":{"type":"integer"},"total_pages":{"type":"integer"}},"type":"object"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and retrieve contributions.","tags":["contributions"]},"post":{"consumes":["application/json"],"operationId":"createContributions","parameters":[{"description":"The
+        objects to use for contribution creation","in":"body","name":"contributions","schema":{"items":{"$ref":"#/definitions/ContributionsSchema"},"type":"array"}}],"produces":["application/json"],"responses":{"200":{"description":"contributions
+        created","schema":{"properties":{"count":{"type":"integer"},"data":{"items":{"$ref":"#/definitions/ContributionsSchema"},"type":"array"}},"type":"object"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Create
+        new contribution(s).","tags":["contributions"]},"put":{"consumes":["application/json"],"operationId":"updateContributions","parameters":[{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"filter project
+        via $in","in":"query","items":{"type":"string"},"name":"project__in","type":"array"},{"description":"filter
+        project via $in","in":"query","items":{"type":"string"},"name":"project__not__in","type":"array"},{"description":"filter
+        project","in":"query","name":"project","type":"string"},{"description":"filter
+        project via $iexact","in":"query","name":"project__iexact","type":"string"},{"description":"filter
+        project via $ne","in":"query","name":"project__ne","type":"string"},{"description":"filter
+        project via $contains","in":"query","name":"project__contains","type":"string"},{"description":"filter
+        project via $contains","in":"query","name":"project__not__contains","type":"string"},{"description":"filter
+        project via $icontains","in":"query","name":"project__icontains","type":"string"},{"description":"filter
+        project via $icontains","in":"query","name":"project__not__icontains","type":"string"},{"description":"filter
+        project via $startswith","in":"query","name":"project__startswith","type":"string"},{"description":"filter
+        project via $startswith","in":"query","name":"project__not__startswith","type":"string"},{"description":"filter
+        project via $istartswith","in":"query","name":"project__istartswith","type":"string"},{"description":"filter
+        project via $istartswith","in":"query","name":"project__not__istartswith","type":"string"},{"description":"filter
+        project via $endswith","in":"query","name":"project__endswith","type":"string"},{"description":"filter
+        project via $endswith","in":"query","name":"project__not__endswith","type":"string"},{"description":"filter
+        project via $iendswith","in":"query","name":"project__iendswith","type":"string"},{"description":"filter
+        project via $iendswith","in":"query","name":"project__not__iendswith","type":"string"},{"description":"filter
+        identifier via $in","in":"query","items":{"type":"string"},"name":"identifier__in","type":"array"},{"description":"filter
+        identifier via $in","in":"query","items":{"type":"string"},"name":"identifier__not__in","type":"array"},{"description":"filter
+        identifier","in":"query","name":"identifier","type":"string"},{"description":"filter
+        identifier via $iexact","in":"query","name":"identifier__iexact","type":"string"},{"description":"filter
+        identifier via $ne","in":"query","name":"identifier__ne","type":"string"},{"description":"filter
+        identifier via $contains","in":"query","name":"identifier__contains","type":"string"},{"description":"filter
+        identifier via $contains","in":"query","name":"identifier__not__contains","type":"string"},{"description":"filter
+        identifier via $icontains","in":"query","name":"identifier__icontains","type":"string"},{"description":"filter
+        identifier via $icontains","in":"query","name":"identifier__not__icontains","type":"string"},{"description":"filter
+        identifier via $startswith","in":"query","name":"identifier__startswith","type":"string"},{"description":"filter
+        identifier via $startswith","in":"query","name":"identifier__not__startswith","type":"string"},{"description":"filter
+        identifier via $istartswith","in":"query","name":"identifier__istartswith","type":"string"},{"description":"filter
+        identifier via $istartswith","in":"query","name":"identifier__not__istartswith","type":"string"},{"description":"filter
+        identifier via $endswith","in":"query","name":"identifier__endswith","type":"string"},{"description":"filter
+        identifier via $endswith","in":"query","name":"identifier__not__endswith","type":"string"},{"description":"filter
+        identifier via $iendswith","in":"query","name":"identifier__iendswith","type":"string"},{"description":"filter
+        identifier via $iendswith","in":"query","name":"identifier__not__iendswith","type":"string"},{"description":"filter
+        formula via $in","in":"query","items":{"type":"string"},"name":"formula__in","type":"array"},{"description":"filter
+        formula via $in","in":"query","items":{"type":"string"},"name":"formula__not__in","type":"array"},{"description":"filter
+        formula","in":"query","name":"formula","type":"string"},{"description":"filter
+        formula via $iexact","in":"query","name":"formula__iexact","type":"string"},{"description":"filter
+        formula via $ne","in":"query","name":"formula__ne","type":"string"},{"description":"filter
+        formula via $contains","in":"query","name":"formula__contains","type":"string"},{"description":"filter
+        formula via $contains","in":"query","name":"formula__not__contains","type":"string"},{"description":"filter
+        formula via $icontains","in":"query","name":"formula__icontains","type":"string"},{"description":"filter
+        formula via $icontains","in":"query","name":"formula__not__icontains","type":"string"},{"description":"filter
+        formula via $startswith","in":"query","name":"formula__startswith","type":"string"},{"description":"filter
+        formula via $startswith","in":"query","name":"formula__not__startswith","type":"string"},{"description":"filter
+        formula via $istartswith","in":"query","name":"formula__istartswith","type":"string"},{"description":"filter
+        formula via $istartswith","in":"query","name":"formula__not__istartswith","type":"string"},{"description":"filter
+        formula via $endswith","in":"query","name":"formula__endswith","type":"string"},{"description":"filter
+        formula via $endswith","in":"query","name":"formula__not__endswith","type":"string"},{"description":"filter
+        formula via $iendswith","in":"query","name":"formula__iendswith","type":"string"},{"description":"filter
+        formula via $iendswith","in":"query","name":"formula__not__iendswith","type":"string"},{"description":"filter
+        is_public","in":"query","name":"is_public","type":"boolean"},{"description":"filter
+        last_modified via $lt","format":"date-time","in":"query","name":"last_modified__before","type":"string"},{"description":"filter
+        last_modified via $gt","format":"date-time","in":"query","name":"last_modified__after","type":"string"},{"description":"filter
+        needs_build","in":"query","name":"needs_build","type":"boolean"},{"description":"filter
+        ^data__((?!__).)*$ via $in","in":"query","items":{"type":"string"},"name":"^data__((?!__).)*$__in","type":"array"},{"description":"filter
+        ^data__((?!__).)*$ via $in","in":"query","items":{"type":"string"},"name":"^data__((?!__).)*$__not__in","type":"array"},{"description":"filter
+        ^data__((?!__).)*$ via $exact","in":"query","name":"^data__((?!__).)*$__exact","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iexact","in":"query","name":"^data__((?!__).)*$__iexact","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $ne","in":"query","name":"^data__((?!__).)*$__ne","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $contains","in":"query","name":"^data__((?!__).)*$__contains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $contains","in":"query","name":"^data__((?!__).)*$__not__contains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $icontains","in":"query","name":"^data__((?!__).)*$__icontains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $icontains","in":"query","name":"^data__((?!__).)*$__not__icontains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $startswith","in":"query","name":"^data__((?!__).)*$__startswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $startswith","in":"query","name":"^data__((?!__).)*$__not__startswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $istartswith","in":"query","name":"^data__((?!__).)*$__istartswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $istartswith","in":"query","name":"^data__((?!__).)*$__not__istartswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $endswith","in":"query","name":"^data__((?!__).)*$__endswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $endswith","in":"query","name":"^data__((?!__).)*$__not__endswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iendswith","in":"query","name":"^data__((?!__).)*$__iendswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iendswith","in":"query","name":"^data__((?!__).)*$__not__iendswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $lt","in":"query","name":"^data__((?!__).)*$__lt","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $lte","in":"query","name":"^data__((?!__).)*$__lte","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $gt","in":"query","name":"^data__((?!__).)*$__gt","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $gte","in":"query","name":"^data__((?!__).)*$__gte","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $range","in":"query","name":"^data__((?!__).)*$__range","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $lt","format":"date-time","in":"query","name":"^data__((?!__).)*$__before","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $gt","format":"date-time","in":"query","name":"^data__((?!__).)*$__after","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $exact","in":"query","name":"^data__((?!__).)*$__is","type":"boolean"},{"description":"filter
+        ^data__((?!__).)*$ via $exists","in":"query","name":"^data__((?!__).)*$__exists","type":"boolean"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $gte","in":"query","name":"^formula__([A-Z][a-z]?)$__gte","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $lte","in":"query","name":"^formula__([A-Z][a-z]?)$__lte","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $gt","in":"query","name":"^formula__([A-Z][a-z]?)$__gt","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $lt","in":"query","name":"^formula__([A-Z][a-z]?)$__lt","type":"number"},{"description":"filter
+        structures via $size","in":"query","name":"structures__size","type":"number"},{"description":"filter
+        structures via $size","in":"query","name":"structures__not__size","type":"number"},{"description":"filter
+        tables via $size","in":"query","name":"tables__size","type":"number"},{"description":"filter
+        tables via $size","in":"query","name":"tables__not__size","type":"number"},{"description":"filter
+        attachments via $size","in":"query","name":"attachments__size","type":"number"},{"description":"filter
+        attachments via $size","in":"query","name":"attachments__not__size","type":"number"},{"description":"The
+        object to use for contributions bulk update","in":"body","name":"contributions","schema":{"type":"object"}},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":200,"description":"maximum
+        number of items to return","in":"query","maximum":1000,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":200,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":1000,"name":"per_page","type":"integer"}],"produces":["application/json"],"responses":{"200":{"description":"Number
+        of contributions updated","schema":{"properties":{"count":{"type":"integer"},"has_more":{"type":"boolean"},"total_count":{"type":"integer"},"total_pages":{"type":"integer"}},"type":"object"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and update contributions.","tags":["contributions"]}},"/contributions/download/{short_mime}/":{"get":{"consumes":["application/json"],"operationId":"downloadContributions","parameters":[{"default":"zip","description":"MIME
+        Download Type: zip","in":"path","name":"short_mime","required":true,"type":"string"},{"description":"download
+        contributions in different formats: [''json'', ''csv'']","in":"query","name":"format","required":true,"type":"string"},{"default":["id","project","identifier","formula","is_public","last_modified","needs_build"],"description":"List
+        of fields to include in response ([''id'', ''project'', ''identifier'', ''formula'',
+        ''is_public'', ''last_modified'', ''needs_build'', ''data'', ''structures'',
+        ''tables'', ''attachments'', ''notebook'', ''card_bootstrap'', ''card_bulma'',
+        ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"description":"sort
+        contributions via [''id'', ''project'', ''identifier'', ''formula'', ''is_public'',
+        ''last_modified'', ''needs_build'', ''^data(__([^$.\\\\s_~`^&(){}[\\\\]\\\\\\\\;\\\\\\''\"/])+){1,4}$''].
+        Prepend +/- for asc/desc.","in":"query","name":"_sort","type":"string"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"filter project
+        via $in","in":"query","items":{"type":"string"},"name":"project__in","type":"array"},{"description":"filter
+        project via $in","in":"query","items":{"type":"string"},"name":"project__not__in","type":"array"},{"description":"filter
+        project","in":"query","name":"project","type":"string"},{"description":"filter
+        project via $iexact","in":"query","name":"project__iexact","type":"string"},{"description":"filter
+        project via $ne","in":"query","name":"project__ne","type":"string"},{"description":"filter
+        project via $contains","in":"query","name":"project__contains","type":"string"},{"description":"filter
+        project via $contains","in":"query","name":"project__not__contains","type":"string"},{"description":"filter
+        project via $icontains","in":"query","name":"project__icontains","type":"string"},{"description":"filter
+        project via $icontains","in":"query","name":"project__not__icontains","type":"string"},{"description":"filter
+        project via $startswith","in":"query","name":"project__startswith","type":"string"},{"description":"filter
+        project via $startswith","in":"query","name":"project__not__startswith","type":"string"},{"description":"filter
+        project via $istartswith","in":"query","name":"project__istartswith","type":"string"},{"description":"filter
+        project via $istartswith","in":"query","name":"project__not__istartswith","type":"string"},{"description":"filter
+        project via $endswith","in":"query","name":"project__endswith","type":"string"},{"description":"filter
+        project via $endswith","in":"query","name":"project__not__endswith","type":"string"},{"description":"filter
+        project via $iendswith","in":"query","name":"project__iendswith","type":"string"},{"description":"filter
+        project via $iendswith","in":"query","name":"project__not__iendswith","type":"string"},{"description":"filter
+        identifier via $in","in":"query","items":{"type":"string"},"name":"identifier__in","type":"array"},{"description":"filter
+        identifier via $in","in":"query","items":{"type":"string"},"name":"identifier__not__in","type":"array"},{"description":"filter
+        identifier","in":"query","name":"identifier","type":"string"},{"description":"filter
+        identifier via $iexact","in":"query","name":"identifier__iexact","type":"string"},{"description":"filter
+        identifier via $ne","in":"query","name":"identifier__ne","type":"string"},{"description":"filter
+        identifier via $contains","in":"query","name":"identifier__contains","type":"string"},{"description":"filter
+        identifier via $contains","in":"query","name":"identifier__not__contains","type":"string"},{"description":"filter
+        identifier via $icontains","in":"query","name":"identifier__icontains","type":"string"},{"description":"filter
+        identifier via $icontains","in":"query","name":"identifier__not__icontains","type":"string"},{"description":"filter
+        identifier via $startswith","in":"query","name":"identifier__startswith","type":"string"},{"description":"filter
+        identifier via $startswith","in":"query","name":"identifier__not__startswith","type":"string"},{"description":"filter
+        identifier via $istartswith","in":"query","name":"identifier__istartswith","type":"string"},{"description":"filter
+        identifier via $istartswith","in":"query","name":"identifier__not__istartswith","type":"string"},{"description":"filter
+        identifier via $endswith","in":"query","name":"identifier__endswith","type":"string"},{"description":"filter
+        identifier via $endswith","in":"query","name":"identifier__not__endswith","type":"string"},{"description":"filter
+        identifier via $iendswith","in":"query","name":"identifier__iendswith","type":"string"},{"description":"filter
+        identifier via $iendswith","in":"query","name":"identifier__not__iendswith","type":"string"},{"description":"filter
+        formula via $in","in":"query","items":{"type":"string"},"name":"formula__in","type":"array"},{"description":"filter
+        formula via $in","in":"query","items":{"type":"string"},"name":"formula__not__in","type":"array"},{"description":"filter
+        formula","in":"query","name":"formula","type":"string"},{"description":"filter
+        formula via $iexact","in":"query","name":"formula__iexact","type":"string"},{"description":"filter
+        formula via $ne","in":"query","name":"formula__ne","type":"string"},{"description":"filter
+        formula via $contains","in":"query","name":"formula__contains","type":"string"},{"description":"filter
+        formula via $contains","in":"query","name":"formula__not__contains","type":"string"},{"description":"filter
+        formula via $icontains","in":"query","name":"formula__icontains","type":"string"},{"description":"filter
+        formula via $icontains","in":"query","name":"formula__not__icontains","type":"string"},{"description":"filter
+        formula via $startswith","in":"query","name":"formula__startswith","type":"string"},{"description":"filter
+        formula via $startswith","in":"query","name":"formula__not__startswith","type":"string"},{"description":"filter
+        formula via $istartswith","in":"query","name":"formula__istartswith","type":"string"},{"description":"filter
+        formula via $istartswith","in":"query","name":"formula__not__istartswith","type":"string"},{"description":"filter
+        formula via $endswith","in":"query","name":"formula__endswith","type":"string"},{"description":"filter
+        formula via $endswith","in":"query","name":"formula__not__endswith","type":"string"},{"description":"filter
+        formula via $iendswith","in":"query","name":"formula__iendswith","type":"string"},{"description":"filter
+        formula via $iendswith","in":"query","name":"formula__not__iendswith","type":"string"},{"description":"filter
+        is_public","in":"query","name":"is_public","type":"boolean"},{"description":"filter
+        last_modified via $lt","format":"date-time","in":"query","name":"last_modified__before","type":"string"},{"description":"filter
+        last_modified via $gt","format":"date-time","in":"query","name":"last_modified__after","type":"string"},{"description":"filter
+        needs_build","in":"query","name":"needs_build","type":"boolean"},{"description":"filter
+        ^data__((?!__).)*$ via $in","in":"query","items":{"type":"string"},"name":"^data__((?!__).)*$__in","type":"array"},{"description":"filter
+        ^data__((?!__).)*$ via $in","in":"query","items":{"type":"string"},"name":"^data__((?!__).)*$__not__in","type":"array"},{"description":"filter
+        ^data__((?!__).)*$ via $exact","in":"query","name":"^data__((?!__).)*$__exact","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iexact","in":"query","name":"^data__((?!__).)*$__iexact","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $ne","in":"query","name":"^data__((?!__).)*$__ne","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $contains","in":"query","name":"^data__((?!__).)*$__contains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $contains","in":"query","name":"^data__((?!__).)*$__not__contains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $icontains","in":"query","name":"^data__((?!__).)*$__icontains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $icontains","in":"query","name":"^data__((?!__).)*$__not__icontains","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $startswith","in":"query","name":"^data__((?!__).)*$__startswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $startswith","in":"query","name":"^data__((?!__).)*$__not__startswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $istartswith","in":"query","name":"^data__((?!__).)*$__istartswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $istartswith","in":"query","name":"^data__((?!__).)*$__not__istartswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $endswith","in":"query","name":"^data__((?!__).)*$__endswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $endswith","in":"query","name":"^data__((?!__).)*$__not__endswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iendswith","in":"query","name":"^data__((?!__).)*$__iendswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $iendswith","in":"query","name":"^data__((?!__).)*$__not__iendswith","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $lt","in":"query","name":"^data__((?!__).)*$__lt","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $lte","in":"query","name":"^data__((?!__).)*$__lte","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $gt","in":"query","name":"^data__((?!__).)*$__gt","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $gte","in":"query","name":"^data__((?!__).)*$__gte","type":"number"},{"description":"filter
+        ^data__((?!__).)*$ via $range","in":"query","name":"^data__((?!__).)*$__range","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $lt","format":"date-time","in":"query","name":"^data__((?!__).)*$__before","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $gt","format":"date-time","in":"query","name":"^data__((?!__).)*$__after","type":"string"},{"description":"filter
+        ^data__((?!__).)*$ via $exact","in":"query","name":"^data__((?!__).)*$__is","type":"boolean"},{"description":"filter
+        ^data__((?!__).)*$ via $exists","in":"query","name":"^data__((?!__).)*$__exists","type":"boolean"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $gte","in":"query","name":"^formula__([A-Z][a-z]?)$__gte","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $lte","in":"query","name":"^formula__([A-Z][a-z]?)$__lte","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $gt","in":"query","name":"^formula__([A-Z][a-z]?)$__gt","type":"number"},{"description":"filter
+        ^formula__([A-Z][a-z]?)$ via $lt","in":"query","name":"^formula__([A-Z][a-z]?)$__lt","type":"number"},{"description":"filter
+        structures via $size","in":"query","name":"structures__size","type":"number"},{"description":"filter
+        structures via $size","in":"query","name":"structures__not__size","type":"number"},{"description":"filter
+        tables via $size","in":"query","name":"tables__size","type":"number"},{"description":"filter
+        tables via $size","in":"query","name":"tables__not__size","type":"number"},{"description":"filter
+        attachments via $size","in":"query","name":"attachments__size","type":"number"},{"description":"filter
+        attachments via $size","in":"query","name":"attachments__not__size","type":"number"},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":200,"description":"maximum
+        number of items to return","in":"query","maximum":1500,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":200,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":1500,"name":"per_page","type":"integer"}],"produces":["application/json","application/zip"],"responses":{"200":{"description":"contributions
+        download","schema":{"type":"file"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and download contributions.","tags":["contributions"]}},"/contributions/{pk}/":{"delete":{"consumes":["application/json"],"operationId":"deleteContributionById","parameters":[{"description":"The
+        contribution (primary key) to delete","in":"path","name":"pk","required":true,"type":"string"}],"produces":["application/json"],"responses":{"200":{"description":"contribution
+        deleted"},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Delete
+        a contribution.","tags":["contributions"]},"get":{"consumes":["application/json"],"operationId":"getContributionById","parameters":[{"description":"contribution
+        (primary key)","in":"path","name":"pk","required":true,"type":"string"},{"default":["id","project","identifier","formula","is_public","last_modified","needs_build"],"description":"List
+        of fields to include in response ([''id'', ''project'', ''identifier'', ''formula'',
+        ''is_public'', ''last_modified'', ''needs_build'', ''data'', ''structures'',
+        ''tables'', ''attachments'', ''notebook'', ''card_bootstrap'', ''card_bulma'',
+        ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"}],"produces":["application/json"],"responses":{"200":{"description":"single
+        contributions entry","schema":{"$ref":"#/definitions/ContributionsSchema"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Retrieve
+        a contribution.","tags":["contributions"]},"put":{"consumes":["application/json"],"operationId":"updateContributionById","parameters":[{"description":"The
+        contribution (primary key) to update","in":"path","name":"pk","required":true,"type":"string"},{"description":"The
+        object to use for contribution update","in":"body","name":"contribution","schema":{"type":"object"}}],"produces":["application/json"],"responses":{"200":{"description":"contribution
+        updated","schema":{"$ref":"#/definitions/ContributionsSchema"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Update
+        a contribution.","tags":["contributions"]}},"/notebooks/":{"get":{"consumes":["application/json"],"operationId":"queryNotebooks","parameters":[{"default":["id","nbformat","nbformat_minor"],"description":"List
+        of fields to include in response ([''id'', ''nbformat'', ''nbformat_minor'',
+        ''metadata'', ''cells'', ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"number of items
+        to skip","in":"query","name":"_skip","type":"integer"},{"default":10,"description":"maximum
+        number of items to return","in":"query","maximum":100,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":10,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":100,"name":"per_page","type":"integer"}],"produces":["application/json"],"responses":{"200":{"description":"list
+        of notebooks","schema":{"properties":{"data":{"items":{"$ref":"#/definitions/NotebooksSchema"},"type":"array"},"has_more":{"type":"boolean"},"total_count":{"type":"integer"},"total_pages":{"type":"integer"}},"type":"object"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and retrieve notebooks.","tags":["notebooks"]}},"/notebooks/{pk}/":{"get":{"consumes":["application/json"],"operationId":"getNotebookById","parameters":[{"description":"notebook
+        (primary key)","in":"path","name":"pk","required":true,"type":"string"},{"default":["id","nbformat","nbformat_minor"],"description":"List
+        of fields to include in response ([''id'', ''nbformat'', ''nbformat_minor'',
+        ''metadata'', ''cells'', ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"}],"produces":["application/json"],"responses":{"200":{"description":"single
+        notebooks entry","schema":{"$ref":"#/definitions/NotebooksSchema"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Retrieve
+        a notebook.","tags":["notebooks"]}},"/projects/":{"get":{"consumes":["application/json"],"operationId":"queryProjects","parameters":[{"default":["name","is_public","title","owner","is_approved","unique_identifiers"],"description":"List
+        of fields to include in response ([''name'', ''is_public'', ''title'', ''owner'',
+        ''is_approved'', ''unique_identifiers'', ''long_title'', ''authors'', ''description'',
+        ''references'', ''license'', ''other'', ''columns'', ''stats'', ''_all'']).
+        Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"description":"sort
+        projects via [''name'', ''is_public'', ''title'']. Prepend +/- for asc/desc.","in":"query","name":"_sort","type":"string"},{"description":"filter
+        name via $in","in":"query","items":{"type":"string"},"name":"name__in","type":"array"},{"description":"filter
+        name via $in","in":"query","items":{"type":"string"},"name":"name__not__in","type":"array"},{"description":"filter
+        name","in":"query","name":"name","type":"string"},{"description":"filter name
+        via $iexact","in":"query","name":"name__iexact","type":"string"},{"description":"filter
+        name via $ne","in":"query","name":"name__ne","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__contains","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__not__contains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__icontains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__not__icontains","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__startswith","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__not__startswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__istartswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__not__istartswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__endswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__not__endswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__iendswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__not__iendswith","type":"string"},{"description":"filter
+        is_public","in":"query","name":"is_public","type":"boolean"},{"description":"filter
+        title via $in","in":"query","items":{"type":"string"},"name":"title__in","type":"array"},{"description":"filter
+        title via $in","in":"query","items":{"type":"string"},"name":"title__not__in","type":"array"},{"description":"filter
+        title","in":"query","name":"title","type":"string"},{"description":"filter
+        title via $iexact","in":"query","name":"title__iexact","type":"string"},{"description":"filter
+        title via $ne","in":"query","name":"title__ne","type":"string"},{"description":"filter
+        title via $contains","in":"query","name":"title__contains","type":"string"},{"description":"filter
+        title via $contains","in":"query","name":"title__not__contains","type":"string"},{"description":"filter
+        title via $icontains","in":"query","name":"title__icontains","type":"string"},{"description":"filter
+        title via $icontains","in":"query","name":"title__not__icontains","type":"string"},{"description":"filter
+        title via $startswith","in":"query","name":"title__startswith","type":"string"},{"description":"filter
+        title via $startswith","in":"query","name":"title__not__startswith","type":"string"},{"description":"filter
+        title via $istartswith","in":"query","name":"title__istartswith","type":"string"},{"description":"filter
+        title via $istartswith","in":"query","name":"title__not__istartswith","type":"string"},{"description":"filter
+        title via $endswith","in":"query","name":"title__endswith","type":"string"},{"description":"filter
+        title via $endswith","in":"query","name":"title__not__endswith","type":"string"},{"description":"filter
+        title via $iendswith","in":"query","name":"title__iendswith","type":"string"},{"description":"filter
+        title via $iendswith","in":"query","name":"title__not__iendswith","type":"string"},{"description":"filter
+        long_title via $contains","in":"query","name":"long_title__contains","type":"string"},{"description":"filter
+        long_title via $contains","in":"query","name":"long_title__not__contains","type":"string"},{"description":"filter
+        long_title via $icontains","in":"query","name":"long_title__icontains","type":"string"},{"description":"filter
+        long_title via $icontains","in":"query","name":"long_title__not__icontains","type":"string"},{"description":"filter
+        long_title via $startswith","in":"query","name":"long_title__startswith","type":"string"},{"description":"filter
+        long_title via $startswith","in":"query","name":"long_title__not__startswith","type":"string"},{"description":"filter
+        long_title via $istartswith","in":"query","name":"long_title__istartswith","type":"string"},{"description":"filter
+        long_title via $istartswith","in":"query","name":"long_title__not__istartswith","type":"string"},{"description":"filter
+        long_title via $endswith","in":"query","name":"long_title__endswith","type":"string"},{"description":"filter
+        long_title via $endswith","in":"query","name":"long_title__not__endswith","type":"string"},{"description":"filter
+        long_title via $iendswith","in":"query","name":"long_title__iendswith","type":"string"},{"description":"filter
+        long_title via $iendswith","in":"query","name":"long_title__not__iendswith","type":"string"},{"description":"filter
+        authors via $contains","in":"query","name":"authors__contains","type":"string"},{"description":"filter
+        authors via $contains","in":"query","name":"authors__not__contains","type":"string"},{"description":"filter
+        authors via $icontains","in":"query","name":"authors__icontains","type":"string"},{"description":"filter
+        authors via $icontains","in":"query","name":"authors__not__icontains","type":"string"},{"description":"filter
+        authors via $startswith","in":"query","name":"authors__startswith","type":"string"},{"description":"filter
+        authors via $startswith","in":"query","name":"authors__not__startswith","type":"string"},{"description":"filter
+        authors via $istartswith","in":"query","name":"authors__istartswith","type":"string"},{"description":"filter
+        authors via $istartswith","in":"query","name":"authors__not__istartswith","type":"string"},{"description":"filter
+        authors via $endswith","in":"query","name":"authors__endswith","type":"string"},{"description":"filter
+        authors via $endswith","in":"query","name":"authors__not__endswith","type":"string"},{"description":"filter
+        authors via $iendswith","in":"query","name":"authors__iendswith","type":"string"},{"description":"filter
+        authors via $iendswith","in":"query","name":"authors__not__iendswith","type":"string"},{"description":"filter
+        description via $contains","in":"query","name":"description__contains","type":"string"},{"description":"filter
+        description via $contains","in":"query","name":"description__not__contains","type":"string"},{"description":"filter
+        description via $icontains","in":"query","name":"description__icontains","type":"string"},{"description":"filter
+        description via $icontains","in":"query","name":"description__not__icontains","type":"string"},{"description":"filter
+        description via $startswith","in":"query","name":"description__startswith","type":"string"},{"description":"filter
+        description via $startswith","in":"query","name":"description__not__startswith","type":"string"},{"description":"filter
+        description via $istartswith","in":"query","name":"description__istartswith","type":"string"},{"description":"filter
+        description via $istartswith","in":"query","name":"description__not__istartswith","type":"string"},{"description":"filter
+        description via $endswith","in":"query","name":"description__endswith","type":"string"},{"description":"filter
+        description via $endswith","in":"query","name":"description__not__endswith","type":"string"},{"description":"filter
+        description via $iendswith","in":"query","name":"description__iendswith","type":"string"},{"description":"filter
+        description via $iendswith","in":"query","name":"description__not__iendswith","type":"string"},{"description":"filter
+        owner via $in","in":"query","items":{"type":"string"},"name":"owner__in","type":"array"},{"description":"filter
+        owner via $in","in":"query","items":{"type":"string"},"name":"owner__not__in","type":"array"},{"description":"filter
+        owner","in":"query","name":"owner","type":"string"},{"description":"filter
+        owner via $iexact","in":"query","name":"owner__iexact","type":"string"},{"description":"filter
+        owner via $ne","in":"query","name":"owner__ne","type":"string"},{"description":"filter
+        owner via $contains","in":"query","name":"owner__contains","type":"string"},{"description":"filter
+        owner via $contains","in":"query","name":"owner__not__contains","type":"string"},{"description":"filter
+        owner via $icontains","in":"query","name":"owner__icontains","type":"string"},{"description":"filter
+        owner via $icontains","in":"query","name":"owner__not__icontains","type":"string"},{"description":"filter
+        owner via $startswith","in":"query","name":"owner__startswith","type":"string"},{"description":"filter
+        owner via $startswith","in":"query","name":"owner__not__startswith","type":"string"},{"description":"filter
+        owner via $istartswith","in":"query","name":"owner__istartswith","type":"string"},{"description":"filter
+        owner via $istartswith","in":"query","name":"owner__not__istartswith","type":"string"},{"description":"filter
+        owner via $endswith","in":"query","name":"owner__endswith","type":"string"},{"description":"filter
+        owner via $endswith","in":"query","name":"owner__not__endswith","type":"string"},{"description":"filter
+        owner via $iendswith","in":"query","name":"owner__iendswith","type":"string"},{"description":"filter
+        owner via $iendswith","in":"query","name":"owner__not__iendswith","type":"string"},{"description":"filter
+        license via $in","in":"query","items":{"type":"string"},"name":"license__in","type":"array"},{"description":"filter
+        license via $in","in":"query","items":{"type":"string"},"name":"license__not__in","type":"array"},{"description":"filter
+        license","in":"query","name":"license","type":"string"},{"description":"filter
+        license via $iexact","in":"query","name":"license__iexact","type":"string"},{"description":"filter
+        license via $ne","in":"query","name":"license__ne","type":"string"},{"description":"filter
+        license via $contains","in":"query","name":"license__contains","type":"string"},{"description":"filter
+        license via $contains","in":"query","name":"license__not__contains","type":"string"},{"description":"filter
+        license via $icontains","in":"query","name":"license__icontains","type":"string"},{"description":"filter
+        license via $icontains","in":"query","name":"license__not__icontains","type":"string"},{"description":"filter
+        license via $startswith","in":"query","name":"license__startswith","type":"string"},{"description":"filter
+        license via $startswith","in":"query","name":"license__not__startswith","type":"string"},{"description":"filter
+        license via $istartswith","in":"query","name":"license__istartswith","type":"string"},{"description":"filter
+        license via $istartswith","in":"query","name":"license__not__istartswith","type":"string"},{"description":"filter
+        license via $endswith","in":"query","name":"license__endswith","type":"string"},{"description":"filter
+        license via $endswith","in":"query","name":"license__not__endswith","type":"string"},{"description":"filter
+        license via $iendswith","in":"query","name":"license__iendswith","type":"string"},{"description":"filter
+        license via $iendswith","in":"query","name":"license__not__iendswith","type":"string"},{"description":"filter
+        is_approved","in":"query","name":"is_approved","type":"boolean"},{"description":"filter
+        unique_identifiers","in":"query","name":"unique_identifiers","type":"boolean"},{"description":"filter
+        columns via $size","in":"query","name":"columns__size","type":"number"},{"description":"filter
+        columns via $size","in":"query","name":"columns__not__size","type":"number"},{"description":"filter
+        stats__columns via $lt","in":"query","name":"stats__columns__lt","type":"number"},{"description":"filter
+        stats__columns via $lte","in":"query","name":"stats__columns__lte","type":"number"},{"description":"filter
+        stats__columns via $gt","in":"query","name":"stats__columns__gt","type":"number"},{"description":"filter
+        stats__columns via $gte","in":"query","name":"stats__columns__gte","type":"number"},{"description":"filter
+        stats__columns via $range","in":"query","name":"stats__columns__range","type":"string"},{"description":"filter
+        stats__contributions via $lt","in":"query","name":"stats__contributions__lt","type":"number"},{"description":"filter
+        stats__contributions via $lte","in":"query","name":"stats__contributions__lte","type":"number"},{"description":"filter
+        stats__contributions via $gt","in":"query","name":"stats__contributions__gt","type":"number"},{"description":"filter
+        stats__contributions via $gte","in":"query","name":"stats__contributions__gte","type":"number"},{"description":"filter
+        stats__contributions via $range","in":"query","name":"stats__contributions__range","type":"string"},{"description":"filter
+        stats__tables via $lt","in":"query","name":"stats__tables__lt","type":"number"},{"description":"filter
+        stats__tables via $lte","in":"query","name":"stats__tables__lte","type":"number"},{"description":"filter
+        stats__tables via $gt","in":"query","name":"stats__tables__gt","type":"number"},{"description":"filter
+        stats__tables via $gte","in":"query","name":"stats__tables__gte","type":"number"},{"description":"filter
+        stats__tables via $range","in":"query","name":"stats__tables__range","type":"string"},{"description":"filter
+        stats__structures via $lt","in":"query","name":"stats__structures__lt","type":"number"},{"description":"filter
+        stats__structures via $lte","in":"query","name":"stats__structures__lte","type":"number"},{"description":"filter
+        stats__structures via $gt","in":"query","name":"stats__structures__gt","type":"number"},{"description":"filter
+        stats__structures via $gte","in":"query","name":"stats__structures__gte","type":"number"},{"description":"filter
+        stats__structures via $range","in":"query","name":"stats__structures__range","type":"string"},{"description":"filter
+        stats__attachments via $lt","in":"query","name":"stats__attachments__lt","type":"number"},{"description":"filter
+        stats__attachments via $lte","in":"query","name":"stats__attachments__lte","type":"number"},{"description":"filter
+        stats__attachments via $gt","in":"query","name":"stats__attachments__gt","type":"number"},{"description":"filter
+        stats__attachments via $gte","in":"query","name":"stats__attachments__gte","type":"number"},{"description":"filter
+        stats__attachments via $range","in":"query","name":"stats__attachments__range","type":"string"},{"description":"filter
+        stats__size via $lt","in":"query","name":"stats__size__lt","type":"number"},{"description":"filter
+        stats__size via $lte","in":"query","name":"stats__size__lte","type":"number"},{"description":"filter
+        stats__size via $gt","in":"query","name":"stats__size__gt","type":"number"},{"description":"filter
+        stats__size via $gte","in":"query","name":"stats__size__gte","type":"number"},{"description":"filter
+        stats__size via $range","in":"query","name":"stats__size__range","type":"string"},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":100,"description":"maximum
+        number of items to return","in":"query","maximum":500,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":100,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":500,"name":"per_page","type":"integer"}],"produces":["application/json"],"responses":{"200":{"description":"list
+        of projects","schema":{"properties":{"data":{"items":{"$ref":"#/definitions/ProjectsSchema"},"type":"array"},"has_more":{"type":"boolean"},"total_count":{"type":"integer"},"total_pages":{"type":"integer"}},"type":"object"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and retrieve projects.","tags":["projects"]},"post":{"consumes":["application/json"],"operationId":"createProject","parameters":[{"description":"The
+        object to use for project creation","in":"body","name":"project","schema":{"$ref":"#/definitions/ProjectsSchema"}}],"produces":["application/json"],"responses":{"200":{"description":"project
+        created","schema":{"$ref":"#/definitions/ProjectsSchema"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Create
+        a new project.","tags":["projects"]}},"/projects/{pk}/":{"delete":{"consumes":["application/json"],"operationId":"deleteProjectByName","parameters":[{"description":"The
+        project (primary key) to delete","in":"path","name":"pk","required":true,"type":"string"}],"produces":["application/json"],"responses":{"200":{"description":"project
+        deleted"},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Delete
+        a project.","tags":["projects"]},"get":{"consumes":["application/json"],"operationId":"getProjectByName","parameters":[{"description":"project
+        (primary key)","in":"path","name":"pk","required":true,"type":"string"},{"default":["name","is_public","title","owner","is_approved","unique_identifiers"],"description":"List
+        of fields to include in response ([''name'', ''is_public'', ''title'', ''owner'',
+        ''is_approved'', ''unique_identifiers'', ''long_title'', ''authors'', ''description'',
+        ''references'', ''license'', ''other'', ''columns'', ''stats'', ''_all'']).
+        Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"}],"produces":["application/json"],"responses":{"200":{"description":"single
+        projects entry","schema":{"$ref":"#/definitions/ProjectsSchema"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Retrieve
+        a project.","tags":["projects"]},"put":{"consumes":["application/json"],"operationId":"updateProjectByName","parameters":[{"description":"The
+        project (primary key) to update","in":"path","name":"pk","required":true,"type":"string"},{"description":"The
+        object to use for project update","in":"body","name":"project","schema":{"type":"object"}}],"produces":["application/json"],"responses":{"200":{"description":"project
+        updated","schema":{"$ref":"#/definitions/ProjectsSchema"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Update
+        a project.","tags":["projects"]}},"/structures/":{"get":{"consumes":["application/json"],"operationId":"queryStructures","parameters":[{"default":["id","name","md5"],"description":"List
+        of fields to include in response ([''id'', ''name'', ''md5'', ''lattice'',
+        ''sites'', ''charge'', ''cif'', ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"description":"sort
+        structures via [''name'']. Prepend +/- for asc/desc.","in":"query","name":"_sort","type":"string"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"filter md5 via
+        $in","in":"query","items":{"type":"string"},"name":"md5__in","type":"array"},{"description":"filter
+        md5 via $in","in":"query","items":{"type":"string"},"name":"md5__not__in","type":"array"},{"description":"filter
+        md5","in":"query","name":"md5","type":"string"},{"description":"filter name
+        via $in","in":"query","items":{"type":"string"},"name":"name__in","type":"array"},{"description":"filter
+        name via $in","in":"query","items":{"type":"string"},"name":"name__not__in","type":"array"},{"description":"filter
+        name","in":"query","name":"name","type":"string"},{"description":"filter name
+        via $iexact","in":"query","name":"name__iexact","type":"string"},{"description":"filter
+        name via $ne","in":"query","name":"name__ne","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__contains","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__not__contains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__icontains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__not__icontains","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__startswith","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__not__startswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__istartswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__not__istartswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__endswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__not__endswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__iendswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__not__iendswith","type":"string"},{"description":"filter
+        sites via $size","in":"query","name":"sites__size","type":"number"},{"description":"filter
+        sites via $size","in":"query","name":"sites__not__size","type":"number"},{"default":true,"description":"Generate
+        the CIF with crystallographic symmetry (space group). Set to false for a P1
+        CIF that includes per-site properties such as _atom_site_charge (mutually
+        exclusive with symmetry).","in":"query","name":"symmetrize","type":"boolean"},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":10,"description":"maximum
+        number of items to return","in":"query","maximum":100,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":10,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":100,"name":"per_page","type":"integer"}],"produces":["application/json"],"responses":{"200":{"description":"list
+        of structures","schema":{"properties":{"data":{"items":{"$ref":"#/definitions/StructuresSchema"},"type":"array"},"has_more":{"type":"boolean"},"total_count":{"type":"integer"},"total_pages":{"type":"integer"}},"type":"object"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and retrieve structures.","tags":["structures"]}},"/structures/download/{short_mime}/":{"get":{"consumes":["application/json"],"operationId":"downloadStructures","parameters":[{"default":"zip","description":"MIME
+        Download Type: zip","in":"path","name":"short_mime","required":true,"type":"string"},{"description":"download
+        structures in different formats: [''json'', ''csv'']","in":"query","name":"format","required":true,"type":"string"},{"default":["id","name","md5"],"description":"List
+        of fields to include in response ([''id'', ''name'', ''md5'', ''lattice'',
+        ''sites'', ''charge'', ''cif'', ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"description":"sort
+        structures via [''name'']. Prepend +/- for asc/desc.","in":"query","name":"_sort","type":"string"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"filter md5 via
+        $in","in":"query","items":{"type":"string"},"name":"md5__in","type":"array"},{"description":"filter
+        md5 via $in","in":"query","items":{"type":"string"},"name":"md5__not__in","type":"array"},{"description":"filter
+        md5","in":"query","name":"md5","type":"string"},{"description":"filter name
+        via $in","in":"query","items":{"type":"string"},"name":"name__in","type":"array"},{"description":"filter
+        name via $in","in":"query","items":{"type":"string"},"name":"name__not__in","type":"array"},{"description":"filter
+        name","in":"query","name":"name","type":"string"},{"description":"filter name
+        via $iexact","in":"query","name":"name__iexact","type":"string"},{"description":"filter
+        name via $ne","in":"query","name":"name__ne","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__contains","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__not__contains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__icontains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__not__icontains","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__startswith","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__not__startswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__istartswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__not__istartswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__endswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__not__endswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__iendswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__not__iendswith","type":"string"},{"description":"filter
+        sites via $size","in":"query","name":"sites__size","type":"number"},{"description":"filter
+        sites via $size","in":"query","name":"sites__not__size","type":"number"},{"default":true,"description":"Generate
+        the CIF with crystallographic symmetry (space group). Set to false for a P1
+        CIF that includes per-site properties such as _atom_site_charge (mutually
+        exclusive with symmetry).","in":"query","name":"symmetrize","type":"boolean"},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":10,"description":"maximum
+        number of items to return","in":"query","maximum":100,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":10,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":100,"name":"per_page","type":"integer"}],"produces":["application/json","application/zip"],"responses":{"200":{"description":"structures
+        download","schema":{"type":"file"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and download structures.","tags":["structures"]}},"/structures/{pk}/":{"get":{"consumes":["application/json"],"operationId":"getStructureById","parameters":[{"description":"structure
+        (primary key)","in":"path","name":"pk","required":true,"type":"string"},{"default":["id","name","md5"],"description":"List
+        of fields to include in response ([''id'', ''name'', ''md5'', ''lattice'',
+        ''sites'', ''charge'', ''cif'', ''_all'']). Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"default":true,"description":"Generate
+        the CIF with crystallographic symmetry (space group). Set to false for a P1
+        CIF that includes per-site properties such as _atom_site_charge (mutually
+        exclusive with symmetry).","in":"query","name":"symmetrize","type":"boolean"}],"produces":["application/json"],"responses":{"200":{"description":"single
+        structures entry","schema":{"$ref":"#/definitions/StructuresSchema"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Retrieve
+        a structure.","tags":["structures"]}},"/tables/":{"get":{"consumes":["application/json"],"operationId":"queryTables","parameters":[{"default":["id","name","md5","attrs","columns","total_data_rows","total_data_pages"],"description":"List
+        of fields to include in response ([''id'', ''name'', ''md5'', ''attrs'', ''columns'',
+        ''total_data_rows'', ''total_data_pages'', ''index'', ''data'', ''_all'']).
+        Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"default":1,"description":"page
+        to retrieve for data field","in":"query","name":"data_page","type":"integer"},{"default":20,"description":"number
+        of items to retrieve per page for data field","in":"query","maximum":1000,"name":"data_per_page","type":"integer"},{"description":"sort
+        tables via [''name'', ''total_data_rows'']. Prepend +/- for asc/desc.","in":"query","name":"_sort","type":"string"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"filter md5 via
+        $in","in":"query","items":{"type":"string"},"name":"md5__in","type":"array"},{"description":"filter
+        md5 via $in","in":"query","items":{"type":"string"},"name":"md5__not__in","type":"array"},{"description":"filter
+        md5","in":"query","name":"md5","type":"string"},{"description":"filter name
+        via $in","in":"query","items":{"type":"string"},"name":"name__in","type":"array"},{"description":"filter
+        name via $in","in":"query","items":{"type":"string"},"name":"name__not__in","type":"array"},{"description":"filter
+        name","in":"query","name":"name","type":"string"},{"description":"filter name
+        via $iexact","in":"query","name":"name__iexact","type":"string"},{"description":"filter
+        name via $ne","in":"query","name":"name__ne","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__contains","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__not__contains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__icontains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__not__icontains","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__startswith","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__not__startswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__istartswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__not__istartswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__endswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__not__endswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__iendswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__not__iendswith","type":"string"},{"description":"filter
+        columns via $size","in":"query","name":"columns__size","type":"number"},{"description":"filter
+        columns via $size","in":"query","name":"columns__not__size","type":"number"},{"description":"filter
+        attrs__title via $in","in":"query","items":{"type":"string"},"name":"attrs__title__in","type":"array"},{"description":"filter
+        attrs__title via $in","in":"query","items":{"type":"string"},"name":"attrs__title__not__in","type":"array"},{"description":"filter
+        attrs__title","in":"query","name":"attrs__title","type":"string"},{"description":"filter
+        attrs__title via $iexact","in":"query","name":"attrs__title__iexact","type":"string"},{"description":"filter
+        attrs__title via $ne","in":"query","name":"attrs__title__ne","type":"string"},{"description":"filter
+        attrs__title via $contains","in":"query","name":"attrs__title__contains","type":"string"},{"description":"filter
+        attrs__title via $contains","in":"query","name":"attrs__title__not__contains","type":"string"},{"description":"filter
+        attrs__title via $icontains","in":"query","name":"attrs__title__icontains","type":"string"},{"description":"filter
+        attrs__title via $icontains","in":"query","name":"attrs__title__not__icontains","type":"string"},{"description":"filter
+        attrs__title via $startswith","in":"query","name":"attrs__title__startswith","type":"string"},{"description":"filter
+        attrs__title via $startswith","in":"query","name":"attrs__title__not__startswith","type":"string"},{"description":"filter
+        attrs__title via $istartswith","in":"query","name":"attrs__title__istartswith","type":"string"},{"description":"filter
+        attrs__title via $istartswith","in":"query","name":"attrs__title__not__istartswith","type":"string"},{"description":"filter
+        attrs__title via $endswith","in":"query","name":"attrs__title__endswith","type":"string"},{"description":"filter
+        attrs__title via $endswith","in":"query","name":"attrs__title__not__endswith","type":"string"},{"description":"filter
+        attrs__title via $iendswith","in":"query","name":"attrs__title__iendswith","type":"string"},{"description":"filter
+        attrs__title via $iendswith","in":"query","name":"attrs__title__not__iendswith","type":"string"},{"description":"filter
+        attrs__labels__index via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__index__in","type":"array"},{"description":"filter
+        attrs__labels__index via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__index__not__in","type":"array"},{"description":"filter
+        attrs__labels__index","in":"query","name":"attrs__labels__index","type":"string"},{"description":"filter
+        attrs__labels__index via $iexact","in":"query","name":"attrs__labels__index__iexact","type":"string"},{"description":"filter
+        attrs__labels__index via $ne","in":"query","name":"attrs__labels__index__ne","type":"string"},{"description":"filter
+        attrs__labels__index via $contains","in":"query","name":"attrs__labels__index__contains","type":"string"},{"description":"filter
+        attrs__labels__index via $contains","in":"query","name":"attrs__labels__index__not__contains","type":"string"},{"description":"filter
+        attrs__labels__index via $icontains","in":"query","name":"attrs__labels__index__icontains","type":"string"},{"description":"filter
+        attrs__labels__index via $icontains","in":"query","name":"attrs__labels__index__not__icontains","type":"string"},{"description":"filter
+        attrs__labels__index via $startswith","in":"query","name":"attrs__labels__index__startswith","type":"string"},{"description":"filter
+        attrs__labels__index via $startswith","in":"query","name":"attrs__labels__index__not__startswith","type":"string"},{"description":"filter
+        attrs__labels__index via $istartswith","in":"query","name":"attrs__labels__index__istartswith","type":"string"},{"description":"filter
+        attrs__labels__index via $istartswith","in":"query","name":"attrs__labels__index__not__istartswith","type":"string"},{"description":"filter
+        attrs__labels__index via $endswith","in":"query","name":"attrs__labels__index__endswith","type":"string"},{"description":"filter
+        attrs__labels__index via $endswith","in":"query","name":"attrs__labels__index__not__endswith","type":"string"},{"description":"filter
+        attrs__labels__index via $iendswith","in":"query","name":"attrs__labels__index__iendswith","type":"string"},{"description":"filter
+        attrs__labels__index via $iendswith","in":"query","name":"attrs__labels__index__not__iendswith","type":"string"},{"description":"filter
+        attrs__labels__value via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__value__in","type":"array"},{"description":"filter
+        attrs__labels__value via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__value__not__in","type":"array"},{"description":"filter
+        attrs__labels__value","in":"query","name":"attrs__labels__value","type":"string"},{"description":"filter
+        attrs__labels__value via $iexact","in":"query","name":"attrs__labels__value__iexact","type":"string"},{"description":"filter
+        attrs__labels__value via $ne","in":"query","name":"attrs__labels__value__ne","type":"string"},{"description":"filter
+        attrs__labels__value via $contains","in":"query","name":"attrs__labels__value__contains","type":"string"},{"description":"filter
+        attrs__labels__value via $contains","in":"query","name":"attrs__labels__value__not__contains","type":"string"},{"description":"filter
+        attrs__labels__value via $icontains","in":"query","name":"attrs__labels__value__icontains","type":"string"},{"description":"filter
+        attrs__labels__value via $icontains","in":"query","name":"attrs__labels__value__not__icontains","type":"string"},{"description":"filter
+        attrs__labels__value via $startswith","in":"query","name":"attrs__labels__value__startswith","type":"string"},{"description":"filter
+        attrs__labels__value via $startswith","in":"query","name":"attrs__labels__value__not__startswith","type":"string"},{"description":"filter
+        attrs__labels__value via $istartswith","in":"query","name":"attrs__labels__value__istartswith","type":"string"},{"description":"filter
+        attrs__labels__value via $istartswith","in":"query","name":"attrs__labels__value__not__istartswith","type":"string"},{"description":"filter
+        attrs__labels__value via $endswith","in":"query","name":"attrs__labels__value__endswith","type":"string"},{"description":"filter
+        attrs__labels__value via $endswith","in":"query","name":"attrs__labels__value__not__endswith","type":"string"},{"description":"filter
+        attrs__labels__value via $iendswith","in":"query","name":"attrs__labels__value__iendswith","type":"string"},{"description":"filter
+        attrs__labels__value via $iendswith","in":"query","name":"attrs__labels__value__not__iendswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__variable__in","type":"array"},{"description":"filter
+        attrs__labels__variable via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__variable__not__in","type":"array"},{"description":"filter
+        attrs__labels__variable","in":"query","name":"attrs__labels__variable","type":"string"},{"description":"filter
+        attrs__labels__variable via $iexact","in":"query","name":"attrs__labels__variable__iexact","type":"string"},{"description":"filter
+        attrs__labels__variable via $ne","in":"query","name":"attrs__labels__variable__ne","type":"string"},{"description":"filter
+        attrs__labels__variable via $contains","in":"query","name":"attrs__labels__variable__contains","type":"string"},{"description":"filter
+        attrs__labels__variable via $contains","in":"query","name":"attrs__labels__variable__not__contains","type":"string"},{"description":"filter
+        attrs__labels__variable via $icontains","in":"query","name":"attrs__labels__variable__icontains","type":"string"},{"description":"filter
+        attrs__labels__variable via $icontains","in":"query","name":"attrs__labels__variable__not__icontains","type":"string"},{"description":"filter
+        attrs__labels__variable via $startswith","in":"query","name":"attrs__labels__variable__startswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $startswith","in":"query","name":"attrs__labels__variable__not__startswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $istartswith","in":"query","name":"attrs__labels__variable__istartswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $istartswith","in":"query","name":"attrs__labels__variable__not__istartswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $endswith","in":"query","name":"attrs__labels__variable__endswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $endswith","in":"query","name":"attrs__labels__variable__not__endswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $iendswith","in":"query","name":"attrs__labels__variable__iendswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $iendswith","in":"query","name":"attrs__labels__variable__not__iendswith","type":"string"},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":10,"description":"maximum
+        number of items to return","in":"query","maximum":100,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":10,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":100,"name":"per_page","type":"integer"}],"produces":["application/json"],"responses":{"200":{"description":"list
+        of tables","schema":{"properties":{"data":{"items":{"$ref":"#/definitions/TablesSchema"},"type":"array"},"has_more":{"type":"boolean"},"total_count":{"type":"integer"},"total_pages":{"type":"integer"}},"type":"object"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and retrieve tables.","tags":["tables"]}},"/tables/download/{short_mime}/":{"get":{"consumes":["application/json"],"operationId":"downloadTables","parameters":[{"default":"zip","description":"MIME
+        Download Type: zip","in":"path","name":"short_mime","required":true,"type":"string"},{"description":"download
+        tables in different formats: [''json'', ''csv'']","in":"query","name":"format","required":true,"type":"string"},{"default":["id","name","md5","attrs","columns","total_data_rows","total_data_pages"],"description":"List
+        of fields to include in response ([''id'', ''name'', ''md5'', ''attrs'', ''columns'',
+        ''total_data_rows'', ''total_data_pages'', ''index'', ''data'', ''_all'']).
+        Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"description":"sort
+        tables via [''name'', ''total_data_rows'']. Prepend +/- for asc/desc.","in":"query","name":"_sort","type":"string"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__in","type":"array"},{"description":"filter
+        id via $in","in":"query","items":{"type":"string"},"name":"id__not__in","type":"array"},{"description":"filter
+        id","in":"query","name":"id","type":"string"},{"description":"filter md5 via
+        $in","in":"query","items":{"type":"string"},"name":"md5__in","type":"array"},{"description":"filter
+        md5 via $in","in":"query","items":{"type":"string"},"name":"md5__not__in","type":"array"},{"description":"filter
+        md5","in":"query","name":"md5","type":"string"},{"description":"filter name
+        via $in","in":"query","items":{"type":"string"},"name":"name__in","type":"array"},{"description":"filter
+        name via $in","in":"query","items":{"type":"string"},"name":"name__not__in","type":"array"},{"description":"filter
+        name","in":"query","name":"name","type":"string"},{"description":"filter name
+        via $iexact","in":"query","name":"name__iexact","type":"string"},{"description":"filter
+        name via $ne","in":"query","name":"name__ne","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__contains","type":"string"},{"description":"filter
+        name via $contains","in":"query","name":"name__not__contains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__icontains","type":"string"},{"description":"filter
+        name via $icontains","in":"query","name":"name__not__icontains","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__startswith","type":"string"},{"description":"filter
+        name via $startswith","in":"query","name":"name__not__startswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__istartswith","type":"string"},{"description":"filter
+        name via $istartswith","in":"query","name":"name__not__istartswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__endswith","type":"string"},{"description":"filter
+        name via $endswith","in":"query","name":"name__not__endswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__iendswith","type":"string"},{"description":"filter
+        name via $iendswith","in":"query","name":"name__not__iendswith","type":"string"},{"description":"filter
+        columns via $size","in":"query","name":"columns__size","type":"number"},{"description":"filter
+        columns via $size","in":"query","name":"columns__not__size","type":"number"},{"description":"filter
+        attrs__title via $in","in":"query","items":{"type":"string"},"name":"attrs__title__in","type":"array"},{"description":"filter
+        attrs__title via $in","in":"query","items":{"type":"string"},"name":"attrs__title__not__in","type":"array"},{"description":"filter
+        attrs__title","in":"query","name":"attrs__title","type":"string"},{"description":"filter
+        attrs__title via $iexact","in":"query","name":"attrs__title__iexact","type":"string"},{"description":"filter
+        attrs__title via $ne","in":"query","name":"attrs__title__ne","type":"string"},{"description":"filter
+        attrs__title via $contains","in":"query","name":"attrs__title__contains","type":"string"},{"description":"filter
+        attrs__title via $contains","in":"query","name":"attrs__title__not__contains","type":"string"},{"description":"filter
+        attrs__title via $icontains","in":"query","name":"attrs__title__icontains","type":"string"},{"description":"filter
+        attrs__title via $icontains","in":"query","name":"attrs__title__not__icontains","type":"string"},{"description":"filter
+        attrs__title via $startswith","in":"query","name":"attrs__title__startswith","type":"string"},{"description":"filter
+        attrs__title via $startswith","in":"query","name":"attrs__title__not__startswith","type":"string"},{"description":"filter
+        attrs__title via $istartswith","in":"query","name":"attrs__title__istartswith","type":"string"},{"description":"filter
+        attrs__title via $istartswith","in":"query","name":"attrs__title__not__istartswith","type":"string"},{"description":"filter
+        attrs__title via $endswith","in":"query","name":"attrs__title__endswith","type":"string"},{"description":"filter
+        attrs__title via $endswith","in":"query","name":"attrs__title__not__endswith","type":"string"},{"description":"filter
+        attrs__title via $iendswith","in":"query","name":"attrs__title__iendswith","type":"string"},{"description":"filter
+        attrs__title via $iendswith","in":"query","name":"attrs__title__not__iendswith","type":"string"},{"description":"filter
+        attrs__labels__index via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__index__in","type":"array"},{"description":"filter
+        attrs__labels__index via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__index__not__in","type":"array"},{"description":"filter
+        attrs__labels__index","in":"query","name":"attrs__labels__index","type":"string"},{"description":"filter
+        attrs__labels__index via $iexact","in":"query","name":"attrs__labels__index__iexact","type":"string"},{"description":"filter
+        attrs__labels__index via $ne","in":"query","name":"attrs__labels__index__ne","type":"string"},{"description":"filter
+        attrs__labels__index via $contains","in":"query","name":"attrs__labels__index__contains","type":"string"},{"description":"filter
+        attrs__labels__index via $contains","in":"query","name":"attrs__labels__index__not__contains","type":"string"},{"description":"filter
+        attrs__labels__index via $icontains","in":"query","name":"attrs__labels__index__icontains","type":"string"},{"description":"filter
+        attrs__labels__index via $icontains","in":"query","name":"attrs__labels__index__not__icontains","type":"string"},{"description":"filter
+        attrs__labels__index via $startswith","in":"query","name":"attrs__labels__index__startswith","type":"string"},{"description":"filter
+        attrs__labels__index via $startswith","in":"query","name":"attrs__labels__index__not__startswith","type":"string"},{"description":"filter
+        attrs__labels__index via $istartswith","in":"query","name":"attrs__labels__index__istartswith","type":"string"},{"description":"filter
+        attrs__labels__index via $istartswith","in":"query","name":"attrs__labels__index__not__istartswith","type":"string"},{"description":"filter
+        attrs__labels__index via $endswith","in":"query","name":"attrs__labels__index__endswith","type":"string"},{"description":"filter
+        attrs__labels__index via $endswith","in":"query","name":"attrs__labels__index__not__endswith","type":"string"},{"description":"filter
+        attrs__labels__index via $iendswith","in":"query","name":"attrs__labels__index__iendswith","type":"string"},{"description":"filter
+        attrs__labels__index via $iendswith","in":"query","name":"attrs__labels__index__not__iendswith","type":"string"},{"description":"filter
+        attrs__labels__value via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__value__in","type":"array"},{"description":"filter
+        attrs__labels__value via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__value__not__in","type":"array"},{"description":"filter
+        attrs__labels__value","in":"query","name":"attrs__labels__value","type":"string"},{"description":"filter
+        attrs__labels__value via $iexact","in":"query","name":"attrs__labels__value__iexact","type":"string"},{"description":"filter
+        attrs__labels__value via $ne","in":"query","name":"attrs__labels__value__ne","type":"string"},{"description":"filter
+        attrs__labels__value via $contains","in":"query","name":"attrs__labels__value__contains","type":"string"},{"description":"filter
+        attrs__labels__value via $contains","in":"query","name":"attrs__labels__value__not__contains","type":"string"},{"description":"filter
+        attrs__labels__value via $icontains","in":"query","name":"attrs__labels__value__icontains","type":"string"},{"description":"filter
+        attrs__labels__value via $icontains","in":"query","name":"attrs__labels__value__not__icontains","type":"string"},{"description":"filter
+        attrs__labels__value via $startswith","in":"query","name":"attrs__labels__value__startswith","type":"string"},{"description":"filter
+        attrs__labels__value via $startswith","in":"query","name":"attrs__labels__value__not__startswith","type":"string"},{"description":"filter
+        attrs__labels__value via $istartswith","in":"query","name":"attrs__labels__value__istartswith","type":"string"},{"description":"filter
+        attrs__labels__value via $istartswith","in":"query","name":"attrs__labels__value__not__istartswith","type":"string"},{"description":"filter
+        attrs__labels__value via $endswith","in":"query","name":"attrs__labels__value__endswith","type":"string"},{"description":"filter
+        attrs__labels__value via $endswith","in":"query","name":"attrs__labels__value__not__endswith","type":"string"},{"description":"filter
+        attrs__labels__value via $iendswith","in":"query","name":"attrs__labels__value__iendswith","type":"string"},{"description":"filter
+        attrs__labels__value via $iendswith","in":"query","name":"attrs__labels__value__not__iendswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__variable__in","type":"array"},{"description":"filter
+        attrs__labels__variable via $in","in":"query","items":{"type":"string"},"name":"attrs__labels__variable__not__in","type":"array"},{"description":"filter
+        attrs__labels__variable","in":"query","name":"attrs__labels__variable","type":"string"},{"description":"filter
+        attrs__labels__variable via $iexact","in":"query","name":"attrs__labels__variable__iexact","type":"string"},{"description":"filter
+        attrs__labels__variable via $ne","in":"query","name":"attrs__labels__variable__ne","type":"string"},{"description":"filter
+        attrs__labels__variable via $contains","in":"query","name":"attrs__labels__variable__contains","type":"string"},{"description":"filter
+        attrs__labels__variable via $contains","in":"query","name":"attrs__labels__variable__not__contains","type":"string"},{"description":"filter
+        attrs__labels__variable via $icontains","in":"query","name":"attrs__labels__variable__icontains","type":"string"},{"description":"filter
+        attrs__labels__variable via $icontains","in":"query","name":"attrs__labels__variable__not__icontains","type":"string"},{"description":"filter
+        attrs__labels__variable via $startswith","in":"query","name":"attrs__labels__variable__startswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $startswith","in":"query","name":"attrs__labels__variable__not__startswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $istartswith","in":"query","name":"attrs__labels__variable__istartswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $istartswith","in":"query","name":"attrs__labels__variable__not__istartswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $endswith","in":"query","name":"attrs__labels__variable__endswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $endswith","in":"query","name":"attrs__labels__variable__not__endswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $iendswith","in":"query","name":"attrs__labels__variable__iendswith","type":"string"},{"description":"filter
+        attrs__labels__variable via $iendswith","in":"query","name":"attrs__labels__variable__not__iendswith","type":"string"},{"description":"number
+        of items to skip","in":"query","name":"_skip","type":"integer"},{"default":10,"description":"maximum
+        number of items to return","in":"query","maximum":100,"name":"_limit","type":"integer"},{"description":"page
+        number to return (in batches of `per_page/_limit`; alternative to `_skip`)","in":"query","name":"page","type":"integer"},{"default":10,"description":"maximum
+        number of items to return per page (same as `_limit`)","in":"query","maximum":100,"name":"per_page","type":"integer"}],"produces":["application/json","application/zip"],"responses":{"200":{"description":"tables
+        download","schema":{"type":"file"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Filter
+        and download tables.","tags":["tables"]}},"/tables/{pk}/":{"get":{"consumes":["application/json"],"operationId":"getTableById","parameters":[{"description":"table
+        (primary key)","in":"path","name":"pk","required":true,"type":"string"},{"default":["id","name","md5","attrs","columns","total_data_rows","total_data_pages"],"description":"List
+        of fields to include in response ([''id'', ''name'', ''md5'', ''attrs'', ''columns'',
+        ''total_data_rows'', ''total_data_pages'', ''index'', ''data'', ''_all'']).
+        Use dot-notation for nested subfields.","in":"query","items":{"type":"string"},"name":"_fields","type":"array"},{"default":1,"description":"page
+        to retrieve for data field","in":"query","name":"data_page","type":"integer"},{"default":20,"description":"number
+        of items to retrieve per page for data field","in":"query","maximum":1000,"name":"data_per_page","type":"integer"}],"produces":["application/json"],"responses":{"200":{"description":"single
+        tables entry","schema":{"$ref":"#/definitions/TablesSchema"}},"default":{"description":"Error","schema":{"properties":{"error":{"type":"string"}},"type":"object"}}},"summary":"Retrieve
+        a table.","tags":["tables"]}}},"schemes":["https"],"security":[{"ApiKeyAuth":[]}],"securityDefinitions":{"ApiKeyAuth":{"description":"MP
+        API key to authorize requests","in":"header","name":"X-API-KEY","type":"apiKey"}},"swagger":"2.0","tags":[{"description":"contain
+        provenance information about contributed datasets.         Deleting projects
+        will also delete all contributions including tables, structures, attachments,
+        notebooks         and cards for the project. Only users who have been added
+        to a project can update its contents. While         unpublished, only users
+        on the project can retrieve its data or view it on the         Portal. Making
+        a project public does not automatically publish all         its contributions,
+        tables, attachments, and structures. These are separately set to public individually
+        or in bulk.","name":"projects"},{"description":"contain simple hierarchical
+        data which will show up as cards on the MP details         page for MP material(s).
+        Tables (rows and columns), structures, and attachments can be added to a         contribution.
+        Each contribution uses `mp-id` or composition as identifier to associate its
+        data with the         according entries on MP. Only admins or users on the
+        project can create, update or delete contributions, and         while unpublished,
+        retrieve its data or view it on the Portal.         Contribution components
+        (tables,  structures, and attachments) are deleted along with a contribution.","name":"contributions"},{"description":"are         <a
+        href=\"https://pymatgen.org/_modules/pymatgen/core/structure.html#Structure\">pymatgen
+        structures</a> which         can be added to a contribution.","name":"structures"},{"description":"are
+        simple spreadsheet-type tables with columns and rows saved as Pandas         <a
+        href=\"https://pandas.pydata.org/pandas-docs/stable/getting_started/dsintro.html#dataframe\">DataFrames</a>         which
+        can be added to a contribution.","name":"tables"},{"description":"are files
+        saved as objects in AWS S3 and not accessible for querying (only retrieval)             which
+        can be added to a contribution.","name":"attachments"},{"description":"are
+        Jupyter         <a href=\"https://jupyter-notebook.readthedocs.io/en/stable/notebook.html#notebook-documents\">notebook</a>         documents
+        generated and saved when a contribution is saved. They form the basis for
+        Contribution         Details Pages on the Portal.","name":"notebooks"}]}
+
+        '
+    headers:
+      Content-Encoding:
+      - gzip
       Content-Type:
       - application/json
     status:

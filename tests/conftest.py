@@ -38,7 +38,7 @@ def vcr_config():
 
 
 @pytest.fixture(autouse=True)
-def fresh_client_caches():
+def fresh_client_caches(tmp_path, monkeypatch):
     """Clear our cache and the client's, so each test records and replays the same requests in any order."""
     from mp_api.client import MPRester
     from mp_api.client.contribs import client as contribs
@@ -46,6 +46,8 @@ def fresh_client_caches():
 
     from materials_project_mcp.app import cache
 
+    # The client also keeps an API description in the temporary folder.
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     cache.clear()
     for owner in (MPRester, BaseRester, contribs):
         for cached in list(vars(owner).values()):
