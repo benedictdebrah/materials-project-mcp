@@ -21,6 +21,9 @@ Tools for materials science research, using the Materials Project (MP) database.
   the elements, call search_materials first. Never guess an ID.
 - One formula often has several polymorphs. The most stable one is listed first, but check
   the space group matches what the user means.
+- To choose a material for a purpose use screen_materials, then compare_materials. If the user
+  has their own CIF, start with identify_structure.
+- The resource materials://guide/accuracy says how far each kind of value can be trusted.
 - Values are computed with density functional theory (DFT), usually at 0 K, unless a tool
   says otherwise. Repeat the notes a tool gives when they affect the user's conclusion.
 - Quote the material ID and the unit with every value.

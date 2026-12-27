@@ -10,9 +10,13 @@ from scripts.live_check import CHECKS, check
 pytestmark = pytest.mark.vcr
 
 
-# Only the live check covers these two: charge densities are several MB, and the ion
-# reference data is requested in a random order that cannot be replayed.
-LIVE_ONLY = {"get_charge_density_by_id", "get_ion_reference_data_for_chemsys"}
+# Only the live check covers these.
+LIVE_ONLY = {
+    "get_charge_density_by_id",  # several MB
+    "get_ion_reference_data_for_chemsys",  # requested in a random order that cannot be replayed
+    "get_pourbaix_diagram",  # uses the same ion data
+    "get_synthesis_recipes",  # the responses contain text from papers, which does not belong in this repository
+}
 
 
 @pytest.mark.parametrize("tool", sorted(set(CHECKS) - LIVE_ONLY))
@@ -45,3 +49,9 @@ def test_imaginary_phonons_are_reported():
     """Cubic BaTiO3 is unstable at 0 K: the textbook ferroelectric distortion."""
     result = str(asyncio.run(mcp.call_tool("get_phonon_bandstructure", {"material_id": "mp-2998"})))
     assert "| Imaginary modes | yes |" in result
+
+
+def test_material_resource():
+    """Clients read this through a URI instead of a tool call."""
+    contents = asyncio.run(mcp.read_resource("materials://material/mp-149"))
+    assert "| Space group | Fd-3m |" in list(contents)[0].content

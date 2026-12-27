@@ -253,9 +253,19 @@ A Model Context Protocol (MCP) server for querying the Materials Project databas
 
 Every answer gives units, the material ID and notes on its limits. Plots are returned as images.
 
+**Start from a question**
+- **identify_structure** - Match your own CIF or POSCAR to known materials
+- **screen_materials** - Filter on several properties, rank the matches, export as CSV
+- **find_alternatives** - Replace an element, or find materials with a similar structure
+- **compare_materials** - Side-by-side table that warns when methods differ
+- **get_synthesis_recipes** - Published precursors, heating steps and source papers
+
 **Find and describe**
 - **search_materials** - Search by elements, formula, chemical system, band gap and stability; most stable first
 - **get_structure_by_id** - Space group, lattice, atomic positions and a CIF file
+- **describe_structure** - The structure in words, with bond lengths
+- **get_phase_diagram** - Stable compounds of a chemical system, with a plot
+- **get_pourbaix_diagram** - What is stable in water at each pH and potential
 - **get_thermo_stability** - Energy above hull, formation energy and decomposition products
 - **get_doi** - How to cite an entry, with BibTeX for the source papers
 
@@ -270,6 +280,7 @@ Every answer gives units, the material ID and notes on its limits. Plots are ret
 - **get_elastic_constants** - Bulk, shear and Young's modulus, and the elastic tensor
 - **get_magnetic_data_by_id** - Magnetic ordering and moments
 - **get_dielectric_data_by_id** - Dielectric constant and refractive index
+- **get_piezoelectric_data** - Piezoelectric tensor and largest response
 - **get_oxidation_states** - Likely oxidation state of each element
 - **get_cohesive_energy** - Cohesive energy per atom or formula unit
 
@@ -287,6 +298,19 @@ Every answer gives units, the material ID and notes on its limits. Plots are ret
 **Reference data**
 - **get_atom_reference_data** - Energies of isolated atoms
 - **get_ion_reference_data_for_chemsys** - Ions in water, for Pourbaix diagrams
+
+### Resources
+
+Your MCP client can attach these to a conversation:
+- `materials://guide/accuracy` - How far to trust each kind of computed value, with sources
+- `materials://guide/tools` - Which tool answers which question
+- `materials://database` - Database version to report in a paper
+- `materials://material/mp-149` - Overview of any material, by ID
+- `materials://structure/mp-149` - Structure and CIF of any material, by ID
+
+### Prompts
+
+Ready-made starting points: `analyse_material`, `find_material_for`, `replace_material` and `plan_synthesis`.
 
 ## Troubleshooting
 

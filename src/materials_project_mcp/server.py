@@ -2,13 +2,17 @@
 
 import logging
 
+from materials_project_mcp import resources  # noqa: F401  (importing registers them)
 from materials_project_mcp.app import mcp
 from materials_project_mcp.tools import (  # noqa: F401  (importing registers the tools)
+    diagrams,
     electrodes,
     electronic,
     phonon,
     properties,
     references,
+    samples,
+    screening,
     search,
     spectra,
     stability,

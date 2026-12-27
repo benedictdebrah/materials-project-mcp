@@ -1,0 +1,47 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/heartbeat
+  response:
+    body:
+      string: '{"status":"OK","time":"2026-12-27T07:21:06.531525","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/core/?formula=NaCl&deprecated=False&_limit=1000&_fields=material_id%2Cstructure
+  response:
+    body:
+      string: '{"data":[{"material_id":"mp-aaaabhux","structure":{"@module":"pymatgen.core.structure","@class":"Structure","charge":0.0,"lattice":{"matrix":[[3.50219,0.0,0.0],[0.0,3.50219,0.0],[0.0,0.0,3.50219]],"pbc":[true,true,true],"a":3.50219,"b":3.50219,"c":3.50219,"alpha":90.0,"beta":90.0,"gamma":90.0,"volume":42.955532869553466},"properties":{},"sites":[{"species":[{"element":"Na","occu":1.0}],"abc":[0.0,0.0,0.0],"properties":{"magmom":-0.0},"label":"Na","xyz":[0.0,0.0,0.0]},{"species":[{"element":"Cl","occu":1.0}],"abc":[0.5,0.5,0.5],"properties":{"magmom":-0.0},"label":"Cl","xyz":[1.751095,1.751095,1.751095]}]}},{"material_id":"mp-aaaabhvi","structure":{"@module":"pymatgen.core.structure","@class":"Structure","charge":0.0,"lattice":{"matrix":[[3.422015,0.0,1.975702],[1.140671,3.226306,1.975702],[0.0,0.0,3.951402]],"pbc":[true,true,true],"a":3.951402922131455,"b":3.951402172480169,"c":3.951402,"alpha":59.99998470065273,"beta":59.99999097646917,"gamma":59.99999737523848,"volume":43.625325465502776},"properties":{},"sites":[{"species":[{"element":"Na","occu":1.0}],"abc":[0.0,0.0,0.0],"properties":{},"label":"Na","xyz":[0.0,0.0,0.0]},{"species":[{"element":"Cl","occu":1.0}],"abc":[0.5,0.5,0.5],"properties":{},"label":"Cl","xyz":[2.281343,1.613153,3.951403]}]}},{"material_id":"mp-aaacltyl","structure":{"@module":"pymatgen.core.structure","@class":"Structure","charge":0.0,"lattice":{"matrix":[[6.799634,0.0,0.0],[-3.399818,5.888656,0.0],[0.0,0.0,7.094838]],"pbc":[true,true,true],"a":6.799634,"b":6.799634690147699,"c":7.094838,"alpha":90.0,"beta":90.0,"gamma":120.00000637233745,"volume":284.0823192964595},"properties":{},"sites":[{"species":[{"element":"Na","occu":1.0}],"abc":[0.0,0.6692,0.5],"properties":{"magmom":0.0},"label":"Na","xyz":[-2.2751582056,3.9406885952,3.547419]},{"species":[{"element":"Na","occu":1.0}],"abc":[0.3308,0.3308,0.5],"properties":{"magmom":0.0},"label":"Na","xyz":[1.1246591328000002,1.9479674048,3.547419]},{"species":[{"element":"Na","occu":1.0}],"abc":[0.6692,0.0,0.5],"properties":{"magmom":0.0},"label":"Na","xyz":[4.5503150728,0.0,3.547419]},{"species":[{"element":"Na","occu":1.0}],"abc":[0.0,0.336571,0.0],"properties":{"magmom":0.0},"label":"Na","xyz":[-1.144280144078,1.981950838576,0.0]},{"species":[{"element":"Na","occu":1.0}],"abc":[0.663429,0.663429,0.0],"properties":{"magmom":0.0},"label":"Na","xyz":[2.2555365290640004,3.9067051614240005,0.0]},{"species":[{"element":"Na","occu":1.0}],"abc":[0.336571,0.0,0.0],"properties":{"magmom":0.0},"label":"Na","xyz":[2.288559615014,0.0,0.0]},{"species":[{"element":"Cl","occu":1.0}],"abc":[0.666667,0.333333,0.250447],"properties":{"magmom":-0.0},"label":"Cl","xyz":[3.3998200664840006,1.962883370448,1.7768808925859998]},{"species":[{"element":"Cl","occu":1.0}],"abc":[0.666667,0.333333,0.749553],"properties":{"magmom":-0.0},"label":"Cl","xyz":[3.3998200664840006,1.962883370448,5.317957107414]},{"species":[{"element":"Cl","occu":1.0}],"abc":[0.333333,0.666667,0.749553],"properties":{"magmom":-0.0},"label":"Cl","xyz":[-4.066484000077238e-06,3.925772629552,5.317957107414]},{"species":[{"element":"Cl","occu":1.0}],"abc":[0.333333,0.666667,0.250447],"properties":{"magmom":-0.0},"label":"Cl","xyz":[-4.066484000077238e-06,3.925772629552,1.7768808925859998]},{"species":[{"element":"Cl","occu":1.0}],"abc":[0.0,0.0,0.750912],"properties":{"magmom":-0.0},"label":"Cl","xyz":[0.0,0.0,5.327598992256]},{"species":[{"element":"Cl","occu":1.0}],"abc":[0.0,0.0,0.249088],"properties":{"magmom":-0.0},"label":"Cl","xyz":[0.0,0.0,1.7672390077440001]}]}}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:21:06.766739+00:00","total_doc":3,"facet":null,"max_limit":1000,"default_fields":["material_id","formula_pretty","last_updated"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/summary/?material_ids=mp-22862&_limit=1000&_fields=material_id%2Cformula_pretty%2Csymmetry%2Cvolume%2Cnsites%2Cenergy_above_hull%2Ctheoretical
+  response:
+    body:
+      string: '{"data":[{"theoretical":false,"energy_above_hull":0.0,"nsites":2,"formula_pretty":"NaCl","volume":43.625325465502776,"symmetry":{"crystal_system":"Cubic","symbol":"Fm-3m","hall":"-F
+        4 2 3","number":225,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabhvi"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:21:07.645227+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+version: 1

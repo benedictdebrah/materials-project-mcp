@@ -1,0 +1,72 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/heartbeat
+  response:
+    body:
+      string: '{"status":"OK","time":"2026-12-27T07:21:04.345116","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/robocrys/?material_ids=mp-19017&_limit=1000&_fields=description
+  response:
+    body:
+      string: "{\"data\":[{\"description\":\"LiFePO\u2084 is Hausmannite-derived structured
+        and crystallizes in the orthorhombic Pnma space group. Li\xB9\u207A is bonded
+        to six O\xB2\u207B atoms to form LiO\u2086 octahedra that share corners with
+        four equivalent FeO\u2086 octahedra, corners with two equivalent PO\u2084
+        tetrahedra, edges with two equivalent LiO\u2086 octahedra, edges with two
+        equivalent FeO\u2086 octahedra, and edges with two equivalent PO\u2084 tetrahedra.
+        The corner-sharing octahedral tilt angles range from 58-69\xB0. There are
+        a spread of Li-O bond distances ranging from 2.06-2.18 \xC5. Fe\xB2\u207A
+        is bonded to six O\xB2\u207B atoms to form FeO\u2086 octahedra that share
+        corners with four equivalent LiO\u2086 octahedra, corners with four equivalent
+        FeO\u2086 octahedra, corners with four equivalent PO\u2084 tetrahedra, edges
+        with two equivalent LiO\u2086 octahedra, and  an edgeedge with one PO\u2084
+        tetrahedra. The corner-sharing octahedral tilt angles range from 53-69\xB0.
+        There are a spread of Fe-O bond distances ranging from 2.03-2.25 \xC5. P\u2075\u207A
+        is bonded to four O\xB2\u207B atoms to form PO\u2084 tetrahedra that share
+        corners with two equivalent LiO\u2086 octahedra, corners with four equivalent
+        FeO\u2086 octahedra,  an edgeedge with one FeO\u2086 octahedra, and edges
+        with two equivalent LiO\u2086 octahedra. The corner-sharing octahedral tilt
+        angles range from 50-61\xB0. There are a spread of P-O bond distances ranging
+        from 1.52-1.55 \xC5. There are three inequivalent O\xB2\u207B sites. In the
+        first O\xB2\u207B site, O\xB2\u207B is bonded in a 4-coordinate geometry to
+        two equivalent Li\xB9\u207A, one Fe\xB2\u207A, and one P\u2075\u207A atom.
+        In the second O\xB2\u207B site, O\xB2\u207B is bonded in a distorted rectangular
+        see-saw-like geometry to one Li\xB9\u207A, two equivalent Fe\xB2\u207A, and
+        one P\u2075\u207A atom. In the third O\xB2\u207B site, O\xB2\u207B is bonded
+        in a rectangular see-saw-like geometry to two equivalent Li\xB9\u207A, one
+        Fe\xB2\u207A, and one P\u2075\u207A atom.\"}],\"meta\":{\"api_version\":\"0.88.5\",\"time_stamp\":\"2026-12-27T07:21:04.955205+00:00\",\"total_doc\":1,\"facet\":null,\"max_limit\":1000,\"default_fields\":[\"material_id\",\"last_updated\"]}}"
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/bonds/?material_ids=mp-19017&_limit=1000&_fields=formula_pretty%2Cbond_types
+  response:
+    body:
+      string: '{"data":[{"formula_pretty":"LiFePO4","bond_types":{"Li+-O2-":[2.0634515951143944,2.0634515951143944,2.137718557701075,2.137718557701075,2.1752213256138426,2.1752213256138426,2.0634515951143944,2.0634515951143944,2.137718557701075,2.137718557701075,2.1752213256138426,2.175221325613843,2.063451595114394,2.063451595114394,2.137718557701075,2.137718557701075,2.175221325613843,2.1752213256138426,2.063451595114394,2.063451595114394,2.137718557701075,2.137718557701075,2.1752213256138426,2.1752213256138426],"Fe2+-O2-":[2.0349706971519184,2.034970697151919,2.10649570111523,2.182035570288282,2.246914407617059,2.2469144076170586,2.0349706971519184,2.0349706971519184,2.10649570111523,2.182035570288282,2.2469144076170586,2.2469144076170586,2.034970697151918,2.0349706971519184,2.106495701115229,2.182035570288283,2.2469144076170595,2.2469144076170595,2.0349706971519184,2.034970697151919,2.10649570111523,2.1820355702882814,2.2469144076170586,2.2469144076170586],"O2--P5+":[1.518270945057933,1.535644540059529,1.5532237976523988,1.5532237976523988,1.5182709450579335,1.535644540059529,1.5532237976523986,1.5532237976523988,1.518270945057933,1.535644540059529,1.5532237976523988,1.5532237976523986,1.518270945057933,1.535644540059529,1.5532237976523988,1.5532237976523988]}}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:21:05.249892+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","last_updated"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+version: 1

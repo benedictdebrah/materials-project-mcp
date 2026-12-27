@@ -148,12 +148,16 @@ Release **0.3.0**.
 - [ ] **4.2 `get_properties`:** one tool for elastic, dielectric, magnetic, and other data.
 - [ ] **4.3 `check_stability`:** energy above hull, competing phases, decomposition products,
       and a phase-diagram plot.
-- [ ] **4.4 `compare_materials`:** a side-by-side table that never compares values from
+- [x] **4.4 `compare_materials`:** a side-by-side table that never compares values from
       different methods without a warning.
-- [ ] **4.5 `screen_materials`:** several filters, a ranking, the reason each was ranked, CSV.
-- [ ] **4.6 `find_alternatives`:** similar materials under limits such as "no lead".
+- [x] **4.5 `screen_materials`:** several filters, a ranking, the reason each was ranked, CSV.
+- [x] **4.6 `find_alternatives`:** similar materials under limits such as "no lead".
 - [ ] **4.7 Caveat rules**, written and reviewed by a materials scientist **[person]**.
       Examples: PBE band gaps, metastable phases, 0 K energies.
+- [x] **4.10 Phase and Pourbaix diagrams, published recipes, matching a user's CIF,**
+      structure descriptions, piezoelectric data.
+- [x] **4.11 Resources and prompts:** accuracy guide, tool guide, database version, material overview.
+      The accuracy guide needs an expert's review with 4.7.
 - [ ] **4.8 `export_notebook`:** repeats the analysis in Python. CI runs one to prove it works.
 - [ ] **4.9 Retire old tools:** keep old names for one release with a notice.
 

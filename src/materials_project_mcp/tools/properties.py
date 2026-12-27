@@ -2,6 +2,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
+from materials_project_mcp.analysis.plausibility import plausible
 from materials_project_mcp.app import tool
 from materials_project_mcp.client import MaterialId, MaterialIds, check_id, connect, show_id
 from materials_project_mcp.formatting import join, matrix, notes, num, properties, table
@@ -71,6 +72,8 @@ def get_elastic_constants(material_ids: MaterialIds) -> str:
             warnings.append(f"The elastic calculation is marked '{_text(doc.state)}'.")
         if (k is not None and k <= 0) or (g is not None and g <= 0):
             warnings.append("A negative modulus means the fit failed or the structure is unstable. Do not use it.")
+        if not (plausible("bulk_modulus", max(k or 0, 0)) and plausible("shear_modulus", max(g or 0, 0))):
+            warnings.append("This modulus is far above diamond's, so the calculation failed. Do not use these values.")
         parts.append(
             join(
                 f"### {doc.formula_pretty} ({show_id(doc.material_id)})",
@@ -165,7 +168,14 @@ def get_dielectric_data_by_id(material_id: MaterialId) -> str:
         ),
         f"Total dielectric tensor:\n{matrix(doc.total)}" if doc.total else "",
         f"Electronic dielectric tensor:\n{matrix(doc.electronic)}" if doc.electronic else "",
-        notes("Relative to vacuum, so there is no unit. Computed at 0 K; n is for light well below the band gap."),
+        notes(
+            *(
+                []
+                if plausible("dielectric_constant", doc.e_total) and plausible("refractive_index", doc.n)
+                else ["These values are too large to be real, so the calculation failed. Do not use them."]
+            ),
+            "Relative to vacuum, so there is no unit. Computed at 0 K; n is for light well below the band gap.",
+        ),
     )
 
 

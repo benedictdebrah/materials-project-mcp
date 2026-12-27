@@ -2,7 +2,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field
 
-from materials_project_mcp.app import mcp, tool
+from materials_project_mcp.app import tool
 from materials_project_mcp.client import MaterialId, check_id, connect
 from materials_project_mcp.formatting import join, notes, num, table
 
@@ -90,15 +90,4 @@ def get_doi(
         if shown
         else "",
         notes("Please also cite the Materials Project itself: https://materialsproject.org/about/cite"),
-    )
-
-
-@mcp.prompt()
-def analyse_material(material: str) -> str:
-    """Give an overview of one material, from its formula or Materials Project ID."""
-    return (
-        f"Give me an overview of {material} for a materials scientist. If this is not a Materials Project ID, search "
-        "for it first and tell me which polymorph you chose and why. Then cover its structure, thermodynamic stability, "
-        "electronic structure, and mechanical, magnetic and dielectric properties where data exists. Give the material "
-        "ID and unit with every value, say what is computed rather than measured, and finish with how to cite it."
     )

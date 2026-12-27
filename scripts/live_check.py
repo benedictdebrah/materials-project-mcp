@@ -17,6 +17,26 @@ from materials_project_mcp.server import mcp
 save_to: Path | None = None  # folder for the answers, set with --save
 IMAGE = object()  # the answer must contain a PNG image
 
+# A measured NaCl structure, as a user would paste it.
+ROCK_SALT = """data_NaCl
+_symmetry_space_group_name_H-M 'F m -3 m'
+_cell_length_a 5.6402
+_cell_length_b 5.6402
+_cell_length_c 5.6402
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_occupancy
+Na1 Na 0 0 0 1
+Cl1 Cl 0.5 0.5 0.5 1
+"""
+
 # tool name -> (arguments, things the answer must contain)
 CHECKS = {
     "search_materials": ({"elements": ["Li", "Fe", "P", "O"]}, ["LiFePO4", "of 780 matches", "| 0.000 |"]),
@@ -42,6 +62,18 @@ CHECKS = {
     "get_oxidation_states": ({"material_id": "mp-5020"}, ["Ti4+", "| Ti | +4.00 |"]),
     "construct_wulff_shape": ({"material_id": "mp-149"}, [IMAGE, "J/m²"]),
     "get_doi": ({"material_id": "mp-149"}, ["10.17188/1190959", "@article"]),
+    "screen_materials": (
+        {"ranges": {"bulk_modulus": [300, None]}, "rank_by": "bulk_modulus", "highest_first": True},
+        ["mp-49", "WC", "Left out"],
+    ),
+    "find_alternatives": ({"material_id": "mp-567629", "exclude_elements": ["Pb"]}, ["CsSnBr3", "original", "Similar structure"]),
+    "compare_materials": ({"material_ids": ["mp-149", "mp-19017"]}, ["| ID | mp-149 | mp-19017 |", "different methods"]),
+    "get_phase_diagram": ({"chemsys": "Li-Fe-O"}, [IMAGE, "Li2O", "mp-19770", "eV/atom"]),
+    "get_pourbaix_diagram": ({"elements": ["Fe"], "ph": 2, "potential": 0}, [IMAGE, "Fe[+2]", "V vs SHE"]),
+    "get_piezoelectric_data": ({"material_id": "mp-5020"}, ["4.54 C/m²"]),
+    "identify_structure": ({"structure": ROCK_SALT}, ["Match found", "mp-22862", "Fm-3m"]),
+    "describe_structure": ({"material_id": "mp-19017"}, ["octahedra", "Å"]),
+    "get_synthesis_recipes": ({"formula": "LiFePO4"}, ["Fe", "°C", "https://doi.org/"]),
 }
 
 
