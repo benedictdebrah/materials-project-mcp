@@ -1,0 +1,24 @@
+name: A value or explanation looks wrong
+description: The tool answered, but the science is not right
+labels: [science]
+body:
+  - type: input
+    id: material
+    attributes:
+      label: Materials Project ID
+      placeholder: mp-149
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: What the tool said
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and where that comes from
+      description: A paper, a measurement or the Materials Project website
+    validations:
+      required: true

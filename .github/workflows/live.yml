@@ -1,0 +1,21 @@
+name: Live check
+
+# Finds out when Materials Project changes something that breaks a tool.
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run python scripts/live_check.py
+        env:
+          MP_API_KEY: ${{ secrets.MP_API_KEY }}

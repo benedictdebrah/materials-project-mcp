@@ -1,0 +1,32 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/heartbeat
+  response:
+    body:
+      string: '{"status":"OK","time":"2026-12-27T07:08:43.336125","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/dielectric/?material_ids=mp-149&_limit=1000&_fields=material_id%2Cformula_pretty%2Ce_total%2Ce_ionic%2Ce_electronic%2Cn%2Ctotal%2Celectronic
+  response:
+    body:
+      string: '{"data":[{"formula_pretty":"Si","material_id":"mp-aaaaaaft","total":[[13.003383160000025,0.0,0.0],[0.0,13.003383160000025,0.0],[0.0,0.0,13.003383160000025]],"electronic":[[13.003383160000025,0.0,0.0],[0.0,13.003383160000025,0.0],[0.0,0.0,13.003383160000025]],"e_total":13.003383160000025,"e_ionic":0.0,"e_electronic":13.003383160000025,"n":3.6060204048230267}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:08:43.617306+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","last_updated"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+version: 1

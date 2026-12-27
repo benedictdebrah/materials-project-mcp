@@ -1,0 +1,251 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/heartbeat
+  response:
+    body:
+      string: '{"status":"OK","time":"2026-12-27T07:21:05.866716","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/similarity/?material_ids=mp-567629&_all_fields=True&_limit=1000
+  response:
+    body:
+      string: '{"data":[{"builder_meta":{"emmet_version":"0.87.0rc1.dev6+gdf74a8e78.d20260514","pymatgen_version":"2026.4.16","run_id":null,"batch_id":null,"database_version":null,"build_date":"2026-05-14T21:54:24.675000","license":null},"nsites":20,"elements":["Br","Cs","Pb"],"nelements":3,"composition":{"Cs":4.0,"Pb":4.0,"Br":12.0},"composition_reduced":{"Cs":1.0,"Pb":1.0,"Br":3.0},"formula_pretty":"CsPbBr3","formula_anonymous":"ABC3","chemsys":"Br-Cs-Pb","volume":813.5305348019324,"density":4.733981039598001,"density_atomic":40.67652674009662,"symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.6.0"},"material_id":"mp-aaabghrx","deprecated":true,"deprecation_reasons":null,"last_updated":"2025-11-05T22:17:54.094000","origins":null,"warnings":[],"property_name":"similarity","sim":[{"task_id":"mp-aaacrbki","nelements":3,"dissimilarity":18.633707025746986,"formula":"Cs4
+        Ca4 I12"},{"task_id":"mp-aaacplvc","nelements":3,"dissimilarity":18.887793258123068,"formula":"Cs4
+        Yb4 I12"},{"task_id":"mp-aaabkiuv","nelements":3,"dissimilarity":19.087488125205695,"formula":"Cs4
+        Eu4 Br12"},{"task_id":"mp-aaahfhmj","nelements":4,"dissimilarity":20.07915716971509,"formula":"Nd4
+        Fe1 Ni3 O12"},{"task_id":"mp-aaacquqx","nelements":3,"dissimilarity":20.311721653479466,"formula":"Rb4
+        Tm4 Br12"},{"task_id":"mp-aaagzxli","nelements":4,"dissimilarity":20.75974198109236,"formula":"Ba4
+        Sc2 U2 Se12"},{"task_id":"mp-aaadihbj","nelements":5,"dissimilarity":21.670785034461602,"formula":"Ca2
+        Ti2 Nb2 Sn2 O12"},{"task_id":"mp-aaahfhtl","nelements":4,"dissimilarity":21.861839343984187,"formula":"Nd4
+        Fe2 Co2 O12"},{"task_id":"mp-aaahavyd","nelements":4,"dissimilarity":21.87344870874084,"formula":"Ca4
+        Al2 Ru2 O12"},{"task_id":"mp-aaagzshb","nelements":4,"dissimilarity":21.87344870874084,"formula":"Ca4
+        Al2 Ru2 O12"},{"task_id":"mp-aaaabeqw","nelements":3,"dissimilarity":21.873526869516212,"formula":"Eu4
+        Ni4 O12"},{"task_id":"mp-aaaabgsg","nelements":3,"dissimilarity":22.573923310866718,"formula":"Nd4
+        Ni4 O12"},{"task_id":"mp-aaaabhlf","nelements":3,"dissimilarity":22.64261327666776,"formula":"Nd4
+        Co4 O12"},{"task_id":"mp-aaabetyx","nelements":3,"dissimilarity":22.6656562191977,"formula":"Ba4
+        Zr4 S12"},{"task_id":"mp-aaadimyn","nelements":5,"dissimilarity":22.702148577139354,"formula":"Ca2
+        Eu2 Mn2 Cu2 O12"},{"task_id":"mp-aaaabicn","nelements":3,"dissimilarity":22.777518320506275,"formula":"K4
+        Mn4 Cl12"},{"task_id":"mp-aaadiifn","nelements":5,"dissimilarity":23.192646310999706,"formula":"Sr2
+        Ca2 Hf2 Fe2 O12"},{"task_id":"mp-aaadiljg","nelements":5,"dissimilarity":23.301897418890178,"formula":"Ca2
+        Nd2 Mn2 Co2 O12"},{"task_id":"mp-aaaaamas","nelements":3,"dissimilarity":23.367302721700753,"formula":"Ca4
+        Ge4 O12"},{"task_id":"mp-aaacrvjz","nelements":4,"dissimilarity":23.72337357728307,"formula":"Ca1
+        Pr3 Co4 O12"},{"task_id":"mp-aaadihhb","nelements":5,"dissimilarity":23.795265303748977,"formula":"Sr2
+        Ca2 Co2 Sb2 O12"},{"task_id":"mp-aaadihue","nelements":5,"dissimilarity":23.87573135632529,"formula":"Ca2
+        Nd2 Mn2 Ni2 O12"},{"task_id":"mp-aaacraan","nelements":3,"dissimilarity":23.893870363343623,"formula":"Eu4
+        Co4 O12"},{"task_id":"mp-aaadimju","nelements":5,"dissimilarity":23.92796438128778,"formula":"Ca2
+        Nd2 Fe2 Ni2 O12"},{"task_id":"mp-aaacrats","nelements":3,"dissimilarity":23.963366277712367,"formula":"Cs4
+        Eu4 Cl12"},{"task_id":"mp-aaadikpu","nelements":5,"dissimilarity":24.104323996426146,"formula":"Sr2
+        Ca2 Hf2 Ti2 O12"},{"task_id":"mp-aaaaahsx","nelements":3,"dissimilarity":24.126811999330684,"formula":"Gd4
+        Al4 O12"},{"task_id":"mp-aaadiijc","nelements":5,"dissimilarity":24.13711213260173,"formula":"Ca2
+        Eu2 Mn2 Fe2 O12"},{"task_id":"mp-aaadinyt","nelements":4,"dissimilarity":24.151238195467116,"formula":"Na2
+        La2 Nb4 O12"},{"task_id":"mp-aaahfhwo","nelements":4,"dissimilarity":24.18085166174569,"formula":"Ca3
+        Nd1 Fe4 O12"},{"task_id":"mp-aaacquwt","nelements":3,"dissimilarity":24.18913846985575,"formula":"Rb4
+        Dy4 Br12"},{"task_id":"mp-aaaddrid","nelements":3,"dissimilarity":24.195710422831567,"formula":"Ca4
+        V4 O12"},{"task_id":"mp-aaahgntx","nelements":4,"dissimilarity":24.207851271615027,"formula":"Ca3
+        Sm1 Fe4 O12"},{"task_id":"mp-aaahgugg","nelements":4,"dissimilarity":24.29938082066562,"formula":"Pr4
+        Mn3 Zn1 O12"},{"task_id":"mp-aaadiqws","nelements":5,"dissimilarity":24.31319296117472,"formula":"Ca2
+        Nd2 Cr2 Ga2 O12"},{"task_id":"mp-aaaabgor","nelements":3,"dissimilarity":24.33371197351252,"formula":"La4
+        Ti4 O12"},{"task_id":"mp-aaaabhlo","nelements":3,"dissimilarity":24.340723373579095,"formula":"Ca4
+        V4 O12"},{"task_id":"mp-aaadijio","nelements":5,"dissimilarity":24.36435580415386,"formula":"Sr2
+        Ca2 Cr2 Sn2 O12"},{"task_id":"mp-aaacrpee","nelements":4,"dissimilarity":24.44600314206835,"formula":"La2
+        Nd2 Co4 O12"},{"task_id":"mp-aaadilio","nelements":5,"dissimilarity":24.454021999209616,"formula":"Sr2
+        Ca2 Zr2 V2 O12"},{"task_id":"mp-aaadilir","nelements":5,"dissimilarity":24.49404172239234,"formula":"Sr2
+        Ca2 Mg2 W2 O12"},{"task_id":"mp-aaacpsac","nelements":3,"dissimilarity":24.494318526712775,"formula":"Eu4
+        Cr4 O12"},{"task_id":"mp-aaadioaq","nelements":5,"dissimilarity":24.495503550009516,"formula":"Ca2
+        Nd2 Ni2 Ge2 O12"},{"task_id":"mp-aaadihwe","nelements":5,"dissimilarity":24.50152450958369,"formula":"Nd2
+        Eu2 V2 Cr2 O12"},{"task_id":"mp-aaahhbwi","nelements":4,"dissimilarity":24.517636500010795,"formula":"Eu4
+        Ti1 Nb3 O12"},{"task_id":"mp-aaacrwdm","nelements":4,"dissimilarity":24.539066703709267,"formula":"Ca8
+        Ti4 Mn4 O24"},{"task_id":"mp-aaadiogx","nelements":5,"dissimilarity":24.54065085628038,"formula":"Sr2
+        Ca2 Zr2 Ti2 O12"},{"task_id":"mp-aaabgnhq","nelements":3,"dissimilarity":24.55259792532604,"formula":"Rb4
+        Yb4 Br12"},{"task_id":"mp-aaahgqqx","nelements":4,"dissimilarity":24.555032804690853,"formula":"Ca2
+        Pr2 Ti4 O12"},{"task_id":"mp-aaachlmw","nelements":4,"dissimilarity":24.57525323988814,"formula":"Ca2
+        Pr2 Fe4 O12"},{"task_id":"mp-aaacrwfx","nelements":5,"dissimilarity":24.591494858698354,"formula":"Ca6
+        La2 Ti4 Cr4 O24"},{"task_id":"mp-aaacranc","nelements":3,"dissimilarity":24.62652549464117,"formula":"Cs4
+        Sr4 Cl12"},{"task_id":"mp-aaackxvq","nelements":3,"dissimilarity":24.626686510480795,"formula":"Pr4
+        Cr4 O12"},{"task_id":"mp-aaadimpp","nelements":5,"dissimilarity":24.664135623333138,"formula":"Ca2
+        Eu2 Ti2 Nb2 O12"},{"task_id":"mp-aaahgpmz","nelements":4,"dissimilarity":24.711785093462623,"formula":"Ca2
+        Pr2 V4 O12"},{"task_id":"mp-aaadinoi","nelements":5,"dissimilarity":24.73723661213934,"formula":"Sr2
+        Nd2 Mn2 Cu2 O12"},{"task_id":"mp-aaabnckf","nelements":3,"dissimilarity":24.743257296509697,"formula":"Yb4
+        Co4 O12"},{"task_id":"mp-aaacrati","nelements":4,"dissimilarity":24.761175176461492,"formula":"Eu4
+        Ni2 Ru2 O12"},{"task_id":"mp-aaadikhs","nelements":5,"dissimilarity":24.794798512005443,"formula":"Sr2
+        Ca2 Ni2 W2 O12"},{"task_id":"mp-aaacqtxq","nelements":3,"dissimilarity":24.835579339547564,"formula":"Sr4
+        Rh4 O12"},{"task_id":"mp-aaadilmh","nelements":5,"dissimilarity":24.85044763591833,"formula":"Sr2
+        Ca2 Nb2 Fe2 O12"},{"task_id":"mp-aaahfidx","nelements":4,"dissimilarity":24.919645484794458,"formula":"Pr4
+        Mg1 V3 O12"},{"task_id":"mp-aaahfhum","nelements":4,"dissimilarity":24.956746181421224,"formula":"Ca3
+        Nd1 V4 O12"},{"task_id":"mp-aaacranw","nelements":3,"dissimilarity":24.958341461106627,"formula":"Cs4
+        Sr4 Br12"},{"task_id":"mp-aaagztug","nelements":4,"dissimilarity":24.988758775692673,"formula":"Th4
+        Ti1 W3 N12"},{"task_id":"mp-aaachrqh","nelements":5,"dissimilarity":25.044404035842206,"formula":"Ca2
+        La2 Cr2 Co2 O12"},{"task_id":"mp-aaaabhjw","nelements":3,"dissimilarity":25.047593651148333,"formula":"Pr4
+        Mn4 O12"},{"task_id":"mp-aaabeibe","nelements":4,"dissimilarity":25.063585463196517,"formula":"Ca6
+        Nd6 Mn12 O36"},{"task_id":"mp-aaabqzkl","nelements":3,"dissimilarity":25.086718246126537,"formula":"Ba12
+        Si4 O4"},{"task_id":"mp-aaahgrdl","nelements":4,"dissimilarity":25.15400135066463,"formula":"La4
+        Ti2 V2 O12"},{"task_id":"mp-aaacrwfm","nelements":4,"dissimilarity":25.155723428495634,"formula":"Ca4
+        Ti2 Cr2 O12"},{"task_id":"mp-aaadiqdq","nelements":5,"dissimilarity":25.19361403250329,"formula":"Sr2
+        Ca2 Hf2 V2 O12"},{"task_id":"mp-aaadihjf","nelements":5,"dissimilarity":25.278920651116096,"formula":"Sr2
+        Ca2 Mn2 Zn2 O12"},{"task_id":"mp-aaadirgq","nelements":5,"dissimilarity":25.281671197838477,"formula":"Ca2
+        Eu2 Mg2 W2 O12"},{"task_id":"mp-aaahguch","nelements":4,"dissimilarity":25.29894801256951,"formula":"Ca3
+        Pr1 Ti4 O12"},{"task_id":"mp-aaabnnxx","nelements":5,"dissimilarity":25.304477227915356,"formula":"Sr2
+        La2 Ni2 Ru2 O12"},{"task_id":"mp-aaachsep","nelements":5,"dissimilarity":25.339458351330066,"formula":"Ca2
+        La2 Mn2 Cr2 O12"},{"task_id":"mp-aaadijgn","nelements":5,"dissimilarity":25.35040855083757,"formula":"Ca2
+        Nd2 Cr2 Co2 O12"},{"task_id":"mp-aaacrhyh","nelements":5,"dissimilarity":25.36193209033914,"formula":"Sr2
+        Pr2 Co2 Ru2 O12"},{"task_id":"mp-aaaaagmt","nelements":3,"dissimilarity":25.393319060635775,"formula":"Sr4
+        Zr4 O12"},{"task_id":"mp-aaadikzm","nelements":4,"dissimilarity":25.398932528405766,"formula":"Ca2
+        Nd2 Co4 O12"},{"task_id":"mp-aaadijqh","nelements":5,"dissimilarity":25.443477481718844,"formula":"Ba2
+        Sr2 Gd2 Bi2 O12"},{"task_id":"mp-aaabrbup","nelements":3,"dissimilarity":25.44655697592681,"formula":"Rb12
+        Cl4 O4"},{"task_id":"mp-aaachlmb","nelements":4,"dissimilarity":25.452149425234936,"formula":"Ca2
+        Pr2 Ni4 O12"},{"task_id":"mp-aaadikpp","nelements":5,"dissimilarity":25.468858962520628,"formula":"Ca2
+        Nb2 Ga2 Sn2 O12"},{"task_id":"mp-aaaaaiqn","nelements":3,"dissimilarity":25.470146272342717,"formula":"La4
+        Ga4 O12"},{"task_id":"mp-aaadiowa","nelements":5,"dissimilarity":25.510741190884545,"formula":"Na2
+        Pr2 Hf2 Ni2 O12"},{"task_id":"mp-aaacrjjb","nelements":4,"dissimilarity":25.512296591283913,"formula":"Sm1
+        Gd3 Al4 O12"},{"task_id":"mp-aaahhgyl","nelements":4,"dissimilarity":25.547018143096693,"formula":"Ca3
+        La1 Ti4 O12"},{"task_id":"mp-aaadinyl","nelements":5,"dissimilarity":25.547243837681705,"formula":"Ca2
+        Nd2 Ti2 Co2 O12"},{"task_id":"mp-aaagzyfw","nelements":4,"dissimilarity":25.63448156605682,"formula":"Pr2
+        Th2 Re4 N12"},{"task_id":"mp-aaadilxq","nelements":5,"dissimilarity":25.63725029940069,"formula":"Ca2
+        Eu2 Mn2 Cr2 O12"},{"task_id":"mp-aaadipdx","nelements":5,"dissimilarity":25.65062344841033,"formula":"Ca2
+        Nb2 Fe2 Sn2 O12"},{"task_id":"mp-aaadijbb","nelements":5,"dissimilarity":25.65503511035665,"formula":"Sr2
+        Ca2 Co2 Sn2 O12"},{"task_id":"mp-aaabnbtr","nelements":4,"dissimilarity":25.65718822094719,"formula":"Ca18
+        La2 Ti20 O60"},{"task_id":"mp-aaaacfyd","nelements":5,"dissimilarity":25.658811832559365,"formula":"Ca4
+        La4 Ti4 Cr4 O24"},{"task_id":"mp-aaadirhi","nelements":5,"dissimilarity":25.690851560588712,"formula":"Ca2
+        Nd2 Mn2 Cr2 O12"},{"task_id":"mp-aaadiptm","nelements":4,"dissimilarity":25.723426516260787,"formula":"Na2
+        Pr2 Nb4 O12"},{"task_id":"mp-aaahgqaa","nelements":4,"dissimilarity":25.72612271224068,"formula":"Nd4
+        Mg1 Mn3 O12"},{"task_id":"mp-aaadiiub","nelements":5,"dissimilarity":25.7376446466846,"formula":"Sr2
+        Ca2 Nb2 Cu2 O12"},{"task_id":"mp-aaadihbb","nelements":5,"dissimilarity":25.76453715988852,"formula":"Na2
+        Pr2 Hf2 Fe2 O12"},{"task_id":"mp-aaadigzz","nelements":4,"dissimilarity":25.78378943378435,"formula":"Ca2
+        Eu2 Mn4 O12"},{"task_id":"mp-aaacribd","nelements":5,"dissimilarity":25.793782902816176,"formula":"Sr2
+        Nd2 Co2 Ru2 O12"},{"task_id":"mp-aaacrhyn","nelements":5,"dissimilarity":25.799990564199376,"formula":"Sr2
+        Pr2 Ni2 Ru2 O12"}],"feature_vector":[0.0001696378917804819,0.00042409472945120476,0.0001696378917804819,0.00042409472945120476,0.17046688558216871,0.30220901256424526,0.0031449477726999534,0.01572430401963228,0.001644059179300828,0.007744221998443731,0.006467976725880717,0.014127290688999114,0.14896334742674677,0.26168951520888595,0.08621431089918793,0.20238863574317312,0.07999001177271578,0.18740804157912774,0.030974764104086384,0.07530808521903283,0.038574124082692354,0.09018556207209881,0.04437438049978109,0.10284065835786306,0.11784135340126727,0.38431134912679044,0.06699742632722633,0.24345396394820032,0.06540858369082497,0.20811758728140795,0.06775281495675563,0.2320768620869617,0.07636627287468384,0.26767635432830034,0.06783191984276478,0.22373980443565278,0.11406768248070889,0.2621848796605574,0.02196908747656891,0.047498266492200306,0.07401856400428612,0.16733643995763267,0.08096441740677797,0.18855879740067782,0.20871811573446056,0.989390097563485,0.043970665357406916,0.1980333389847787,0.2012347206911281,0.9847465840634081,0.10329580589352691,0.49337471781968795,0.00976748570952693,0.04883742854763465,0.003201357129020939,0.016006785645104694,0.004417053406170983,0.022085267030854918,0.08068257071479819,0.3130781037373858,-0.007975521239041359,0.0013738367792269605,0.02933591230510941,0.10841815119461622,0.04538421216697834,0.17030260509637699,0.006654225180205279,0.01953798343823962,0.010013580130084146,0.035579498870281154,0.021968246155432657,0.08728483429038378,0.04369703069465033,0.2083822417410535,0.0016170784249454155,0.006777042797120117,0.009336935278329904,0.04387872681041914,0.021407177905617976,0.10279592991109676,0.005043495830746651,0.012608739576866628,0.001175815062589796,0.0029395376564744914,0.0009184965163920273,0.0022962412909800695,0.0015896237742940842,0.003974059435735211,0.016278166287730135,0.08139083143865067,0.01304134769730913,0.06520673848654567,0.0010051435231320234,0.005025717615660121,0.0022782251925691096,0.01139112596284555,0.00813149659943568,0.04065748299717841,0.004545049406916192,0.011362623517290482,0.0666922281216476,0.12289064394977138,0.011197018716861663,0.02799254679215416,0.02545905548704224,0.05982021937163324,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"method":"CrystalNN"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:21:08.989013+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/summary/?material_ids=mp-567629%2Cmp-1213688%2Cmp-1185576%2Cmp-638685%2Cmp-3291765%2Cmp-1209127%2Cmp-3197098%2Cmp-1516303%2Cmp-3291949%2Cmp-3213655%2Cmp-3193607%2Cmp-20718%2Cmp-22106%2Cmp-22599%2Cmp-540771%2Cmp-1520285%2Cmp-23049%2Cmp-1517087%2Cmp-1519212%2Cmp-8130%2Cmp-1227199%2Cmp-1516451%2Cmp-1516792%2Cmp-1212757%2Cmp-1519902%2Cmp-1213256%2Cmp-1518706%2Cmp-5223%2Cmp-1517180%2Cmp-1520967%2Cmp-3292030%2Cmp-1209279%2Cmp-1435359%2Cmp-3313593%2Cmp-3317970%2Cmp-1522942%2Cmp-22013%2Cmp-22608%2Cmp-1517842%2Cmp-1222992%2Cmp-1519194%2Cmp-1519197%2Cmp-1189762%2Cmp-1521016%2Cmp-1516844%2Cmp-3323120%2Cmp-1227706%2Cmp-1521179%2Cmp-571418%2Cmp-3315543%2Cmp-1044754%2Cmp-1227769%2Cmp-1213084%2Cmp-1105822%2Cmp-1520053%2Cmp-3314765%2Cmp-1520696%2Cmp-687081%2Cmp-1213246%2Cmp-1518496%2Cmp-1208626%2Cmp-1519291%2Cmp-3292221%2Cmp-3291976%2Cmp-1213104%2Cmp-3194626%2Cmp-1048899%2Cmp-22564%2Cmp-532718%2Cmp-755363%2Cmp-3315869%2Cmp-1227758%2Cmp-1522446%2Cmp-1516507%2Cmp-1523200%2Cmp-3317867%2Cmp-694873%2Cmp-1049271%2Cmp-1517789%2Cmp-1218107%2Cmp-4387%2Cmp-1518958%2Cmp-1518043%2Cmp-756979%2Cmp-1044733%2Cmp-1518701%2Cmp-5837%2Cmp-1521572%2Cmp-1219063%2Cmp-3326555%2Cmp-1520959%2Cmp-3197632%2Cmp-1519586%2Cmp-1521777%2Cmp-1517647%2Cmp-686651%2Cmp-39159%2Cmp-1523218%2Cmp-1522182%2Cmp-3315104%2Cmp-1517465%2Cmp-1516295%2Cmp-1516267%2Cmp-1218181%2Cmp-1218113&_limit=1000&_fields=material_id%2Cformula_pretty%2Csymmetry%2Celements%2Cband_gap%2Cenergy_above_hull%2Ctheoretical
+  response:
+    body:
+      string: '{"data":[{"theoretical":false,"band_gap":2.0087,"energy_above_hull":0.004584386999999968,"elements":["Br","Cs","Pb"],"formula_pretty":"CsPbBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabghrx"},{"theoretical":true,"band_gap":3.9817861420713023,"energy_above_hull":0.010001139500001255,"elements":["Ca","Cs","I"],"formula_pretty":"CsCaI3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrbki"},{"theoretical":false,"band_gap":1.0355000000000003,"energy_above_hull":0.0,"elements":["Br","Cs","Eu"],"formula_pretty":"CsEuBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabkiuv"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.16264854216666347,"elements":["Br","Rb","Tm"],"formula_pretty":"RbTmBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacquqx"},{"theoretical":false,"band_gap":0.0,"energy_above_hull":0.13627502716666484,"elements":["Eu","Ni","O"],"formula_pretty":"EuNiO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabeqw"},{"theoretical":false,"band_gap":0.0,"energy_above_hull":0.0,"elements":["Nd","Ni","O"],"formula_pretty":"NdNiO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabgsg"},{"theoretical":false,"band_gap":1.2315999999999994,"energy_above_hull":0.0,"elements":["Co","Nd","O"],"formula_pretty":"NdCoO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabhlf"},{"theoretical":false,"band_gap":0.9900000000000002,"energy_above_hull":0.0,"elements":["Ba","S","Zr"],"formula_pretty":"BaZrS3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabetyx"},{"theoretical":false,"band_gap":0.0,"energy_above_hull":0.011803122500001706,"elements":["Cl","K","Mn"],"formula_pretty":"KMnCl3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabicn"},{"theoretical":false,"band_gap":2.0286999999999997,"energy_above_hull":0.10737590583333301,"elements":["Ca","Ge","O"],"formula_pretty":"CaGeO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaaamas"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.04121458062499883,"elements":["Ca","Co","O","Pr"],"formula_pretty":"CaPr3(CoO3)4","symmetry":{"crystal_system":"Monoclinic","symbol":"Pm","hall":"P
+        -2y","number":6,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrvjz"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.12925686621434807,"elements":["Co","Eu","O"],"formula_pretty":"EuCoO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacraan"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.0,"elements":["Cl","Cs","Eu"],"formula_pretty":"CsEuCl3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrats"},{"theoretical":false,"band_gap":3.2931999999999997,"energy_above_hull":0.008384388900003259,"elements":["Al","Gd","O"],"formula_pretty":"GdAlO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaaahsx"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.12948407705555498,"elements":["Br","Dy","Rb"],"formula_pretty":"RbDyBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacquwt"},{"theoretical":true,"band_gap":0.26060000000000016,"energy_above_hull":0.008814690910707412,"elements":["Ca","O","V"],"formula_pretty":"CaVO3","symmetry":{"crystal_system":"Monoclinic","symbol":"P2_1/c","hall":"-P
+        2ybc","number":14,"point_group":"2/m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaddrid"},{"theoretical":false,"band_gap":0.0,"energy_above_hull":0.025448954749995423,"elements":["La","O","Ti"],"formula_pretty":"LaTiO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabgor"},{"theoretical":false,"band_gap":0.43389999999999995,"energy_above_hull":0.001156626410708128,"elements":["Ca","O","V"],"formula_pretty":"CaVO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabhlo"},{"theoretical":true,"band_gap":1.0783949338771848,"energy_above_hull":0.0,"elements":["Co","La","Nd","O"],"formula_pretty":"LaNd(CoO3)2","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pmc2_1","hall":"P
+        2c -2","number":26,"point_group":"mm2","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrpee"},{"theoretical":false,"band_gap":0.0,"energy_above_hull":0.11018727949999985,"elements":["Cr","Eu","O"],"formula_pretty":"EuCrO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacpsac"},{"theoretical":true,"band_gap":1.6396000000000002,"energy_above_hull":0.005292682416669692,"elements":["Ca","Mn","O","Ti"],"formula_pretty":"Ca2TiMnO6","symmetry":{"crystal_system":"Monoclinic","symbol":"P2_1/c","hall":"-P
+        2ybc","number":14,"point_group":"2/m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrwdm"},{"theoretical":true,"band_gap":0.9060999999999995,"energy_above_hull":0.020312150687500363,"elements":["Ca","Cr","La","O","Ti"],"formula_pretty":"Ca3LaTi2Cr2O12","symmetry":{"crystal_system":"Triclinic","symbol":"P1","hall":"P
+        1","number":1,"point_group":"1","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrwfx"},{"theoretical":true,"band_gap":5.317915885612857,"energy_above_hull":0.0,"elements":["Cl","Cs","Sr"],"formula_pretty":"CsSrCl3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacranc"},{"theoretical":false,"band_gap":2.0419,"energy_above_hull":0.0,"elements":["Cr","O","Pr"],"formula_pretty":"PrCrO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaackxvq"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.005810413749995469,"elements":["O","Rh","Sr"],"formula_pretty":"SrRhO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacqtxq"},{"theoretical":true,"band_gap":5.2656,"energy_above_hull":0.0,"elements":["Br","Cs","Sr"],"formula_pretty":"CsSrBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacranw"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.11886416625000251,"elements":["Ca","Co","Cr","La","O"],"formula_pretty":"CaLaCrCoO6","symmetry":{"crystal_system":"Monoclinic","symbol":"Pc","hall":"P
+        -2yc","number":7,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaachrqh"},{"theoretical":false,"band_gap":1.4020000000000001,"energy_above_hull":0.0,"elements":["Mn","O","Pr"],"formula_pretty":"PrMnO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabhjw"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.007919953916651679,"elements":["Ca","Mn","Nd","O"],"formula_pretty":"CaNdMn2O6","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pmc2_1","hall":"P
+        2c -2","number":26,"point_group":"mm2","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabeibe"},{"theoretical":true,"band_gap":0.42169999999999996,"energy_above_hull":0.0,"elements":["Ba","O","Si"],"formula_pretty":"Ba3SiO","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabqzkl"},{"theoretical":true,"band_gap":0.9914000000000001,"energy_above_hull":0.029853680000000438,"elements":["Ca","Cr","O","Ti"],"formula_pretty":"Ca2TiCrO6","symmetry":{"crystal_system":"Monoclinic","symbol":"P2_1/c","hall":"-P
+        2ybc","number":14,"point_group":"2/m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrwfm"},{"theoretical":true,"band_gap":0.3948999999999998,"energy_above_hull":0.0,"elements":["La","Ni","O","Ru","Sr"],"formula_pretty":"SrLaNiRuO6","symmetry":{"crystal_system":"Monoclinic","symbol":"Pc","hall":"P
+        -2yc","number":7,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabnnxx"},{"theoretical":true,"band_gap":1.0148000000000001,"energy_above_hull":0.10691303996666335,"elements":["Ca","Cr","La","Mn","O"],"formula_pretty":"CaLaMnCrO6","symmetry":{"crystal_system":"Monoclinic","symbol":"Pc","hall":"P
+        -2yc","number":7,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaachsep"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.056268993924996735,"elements":["Co","O","Pr","Ru","Sr"],"formula_pretty":"SrPrCoRuO6","symmetry":{"crystal_system":"Monoclinic","symbol":"Pc","hall":"P
+        -2yc","number":7,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrhyh"},{"theoretical":false,"band_gap":3.6122,"energy_above_hull":0.0,"elements":["O","Sr","Zr"],"formula_pretty":"SrZrO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaaagmt"},{"theoretical":true,"band_gap":1.4773,"energy_above_hull":0.008457053375000356,"elements":["Ba","Bi","Gd","O","Sr"],"formula_pretty":"BaSrGdBiO6","symmetry":{"crystal_system":"Triclinic","symbol":"P-1","hall":"-P
+        1","number":2,"point_group":"-1","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaadijqh"},{"theoretical":true,"band_gap":0.6579000000000002,"energy_above_hull":0.12160595149999898,"elements":["Cl","O","Rb"],"formula_pretty":"Rb3ClO","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabrbup"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.01923847212499119,"elements":["Ca","Ni","O","Pr"],"formula_pretty":"CaPr(NiO3)2","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pmn2_1","hall":"P
+        2ac -2","number":31,"point_group":"mm2","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaachlmb"},{"theoretical":false,"band_gap":3.3483,"energy_above_hull":0.032549403142853706,"elements":["Ga","La","O"],"formula_pretty":"LaGaO3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaaaiqn"},{"theoretical":true,"band_gap":3.2490000000000006,"energy_above_hull":0.0069338211749983,"elements":["Al","Gd","O","Sm"],"formula_pretty":"SmGd3Al4O12","symmetry":{"crystal_system":"Monoclinic","symbol":"Pm","hall":"P
+        -2y","number":6,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrjjb"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.0,"elements":["Ca","La","O","Ti"],"formula_pretty":"Ca9LaTi10O30","symmetry":{"crystal_system":"Triclinic","symbol":"P1","hall":"P
+        1","number":1,"point_group":"1","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabnbtr"},{"theoretical":true,"band_gap":2.3315,"energy_above_hull":0.006406477625001017,"elements":["Ca","Cr","La","O","Ti"],"formula_pretty":"CaLaTiCrO6","symmetry":{"crystal_system":"Monoclinic","symbol":"Pc","hall":"P
+        -2yc","number":7,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaacfyd"},{"theoretical":true,"band_gap":0.2846000000000002,"energy_above_hull":0.050182278083331866,"elements":["Co","Nd","O","Ru","Sr"],"formula_pretty":"SrNdCoRuO6","symmetry":{"crystal_system":"Monoclinic","symbol":"Pc","hall":"P
+        -2yc","number":7,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacribd"},{"theoretical":true,"band_gap":0.46089999999999964,"energy_above_hull":0.0,"elements":["Ni","O","Pr","Ru","Sr"],"formula_pretty":"SrPrNiRuO6","symmetry":{"crystal_system":"Monoclinic","symbol":"Pc","hall":"P
+        -2yc","number":7,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrhyn"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:21:09.862220+00:00","total_doc":44,"facet":null,"max_limit":1000,"default_fields":["material_id"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/summary/?energy_above_hull_max=0.05&_sort_fields=energy_above_hull&formula=Cs%2ABr3&_limit=500&_fields=material_id%2Cformula_pretty%2Csymmetry%2Celements%2Cband_gap%2Cenergy_above_hull%2Ctheoretical
+  response:
+    body:
+      string: '{"data":[{"theoretical":true,"band_gap":1.8330000000000002,"energy_above_hull":0.0,"elements":["Br","Cs","Se"],"formula_pretty":"CsSeBr3","symmetry":{"crystal_system":"Monoclinic","symbol":"P2_1","hall":"P
+        2yb","number":4,"point_group":"2","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaekqem"},{"theoretical":false,"band_gap":1.1965000000000001,"energy_above_hull":0.0,"elements":["Br","Cs","Ge"],"formula_pretty":"CsGeBr3","symmetry":{"crystal_system":"Trigonal","symbol":"R3m","hall":"R
+        3 -2\"","number":160,"point_group":"3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaciuka"},{"theoretical":false,"band_gap":0.0,"energy_above_hull":0.0,"elements":["Br","Cs","Ni"],"formula_pretty":"CsNiBr3","symmetry":{"crystal_system":"Hexagonal","symbol":"P6_3/mmc","hall":"-P
+        6c 2c","number":194,"point_group":"6/mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacjmmk"},{"theoretical":true,"band_gap":1.3782043565395825,"energy_above_hull":0.0,"elements":["Br","Cs","In"],"formula_pretty":"CsInBr3","symmetry":{"crystal_system":"Cubic","symbol":"Fm-3m","hall":"-F
+        4 2 3","number":225,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaclhmg"},{"theoretical":true,"band_gap":5.2656,"energy_above_hull":0.0,"elements":["Br","Cs","Sr"],"formula_pretty":"CsSrBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacranw"},{"theoretical":true,"band_gap":1.0107,"energy_above_hull":0.0,"elements":["Br","Cs","Sn"],"formula_pretty":"CsSnBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacszuj"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.0,"elements":["Ag","Br","Cs"],"formula_pretty":"CsAgBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Amm2","hall":"A
+        2 -2","number":38,"point_group":"mm2","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaadbqab"},{"theoretical":false,"band_gap":0.0,"energy_above_hull":0.0,"elements":["Br","Cs","Ti"],"formula_pretty":"CsTiBr3","symmetry":{"crystal_system":"Hexagonal","symbol":"P6_3/mmc","hall":"-P
+        6c 2c","number":194,"point_group":"6/mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabhze"},{"theoretical":false,"band_gap":0.6539999999999999,"energy_above_hull":0.0,"elements":["Br","Cs","V"],"formula_pretty":"CsVBr3","symmetry":{"crystal_system":"Hexagonal","symbol":"P6_3/mmc","hall":"-P
+        6c 2c","number":194,"point_group":"6/mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabicc"},{"theoretical":false,"band_gap":0.0,"energy_above_hull":0.0,"elements":["Br","Cs","Mn"],"formula_pretty":"CsMnBr3","symmetry":{"crystal_system":"Hexagonal","symbol":"P6_3/mmc","hall":"-P
+        6c 2c","number":194,"point_group":"6/mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabicm"},{"theoretical":false,"band_gap":0.37359999999999993,"energy_above_hull":0.0,"elements":["Br","Cs","Cu"],"formula_pretty":"CsCuBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"C222_1","hall":"C
+        2c 2","number":20,"point_group":"222","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabolk"},{"theoretical":false,"band_gap":4.0445,"energy_above_hull":0.0,"elements":["Br","Cs","Mg"],"formula_pretty":"CsMgBr3","symmetry":{"crystal_system":"Hexagonal","symbol":"P6_3/mmc","hall":"-P
+        6c 2c","number":194,"point_group":"6/mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabsag"},{"theoretical":false,"band_gap":4.3923,"energy_above_hull":0.0,"elements":["Br","Ca","Cs"],"formula_pretty":"CsCaBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabsma"},{"theoretical":false,"band_gap":2.9010000000000002,"energy_above_hull":0.0,"elements":["Br","Cd","Cs"],"formula_pretty":"CsCdBr3","symmetry":{"crystal_system":"Hexagonal","symbol":"P6_3/mmc","hall":"-P
+        6c 2c","number":194,"point_group":"6/mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabevqh"},{"theoretical":false,"band_gap":2.8824,"energy_above_hull":0.0,"elements":["Br","Cs","Pb"],"formula_pretty":"CsPbBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabghtx"},{"theoretical":false,"band_gap":0.653,"energy_above_hull":0.0,"elements":["Au","Br","Cs"],"formula_pretty":"CsAuBr3","symmetry":{"crystal_system":"Tetragonal","symbol":"I4/mmm","hall":"-I
+        4 2","number":139,"point_group":"4/mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabgkns"},{"theoretical":false,"band_gap":1.0355000000000003,"energy_above_hull":0.0,"elements":["Br","Cs","Eu"],"formula_pretty":"CsEuBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabkiuv"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":1.9793999999961898e-05,"elements":["Ag","Br","Cs"],"formula_pretty":"CsAgBr3","symmetry":{"crystal_system":"Monoclinic","symbol":"Pm","hall":"P
+        -2y","number":6,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaceuvw"},{"theoretical":true,"band_gap":1.4434000000000002,"energy_above_hull":0.0006243900000026947,"elements":["Br","Cs","Ge"],"formula_pretty":"CsGeBr3","symmetry":{"crystal_system":"Monoclinic","symbol":"Cm","hall":"C
+        -2y","number":8,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabkout"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.0018138419999984556,"elements":["Br","Cs","Pd"],"formula_pretty":"CsPdBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaceuul"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.0018728939999990146,"elements":["Br","Cs","Pd"],"formula_pretty":"CsPdBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Amm2","hall":"A
+        2 -2","number":38,"point_group":"mm2","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaceuuk"},{"theoretical":true,"band_gap":4.4089,"energy_above_hull":0.0022995230000009137,"elements":["Br","Cs","Sr"],"formula_pretty":"CsSrBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Cmcm","hall":"-C
+        2c 2","number":63,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaceuzh"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.0024982199999996624,"elements":["Ag","Br","Cs"],"formula_pretty":"CsAgBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaegtjv"},{"theoretical":false,"band_gap":1.8887,"energy_above_hull":0.0033698473333303447,"elements":["Br","Cs","Hg"],"formula_pretty":"CsHgBr3","symmetry":{"crystal_system":"Monoclinic","symbol":"C2/c","hall":"-C
+        2yc","number":15,"point_group":"2/m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacpynv"},{"theoretical":false,"band_gap":2.0087,"energy_above_hull":0.004584386999999968,"elements":["Br","Cs","Pb"],"formula_pretty":"CsPbBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Pnma","hall":"-P
+        2ac 2n","number":62,"point_group":"mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabghrx"},{"theoretical":true,"band_gap":1.8178,"energy_above_hull":0.007483645000001982,"elements":["Br","Cs","Pb"],"formula_pretty":"CsPbBr3","symmetry":{"crystal_system":"Tetragonal","symbol":"I4/mcm","hall":"-I
+        4 2c","number":140,"point_group":"4/mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacfsgm"},{"theoretical":true,"band_gap":2.2291,"energy_above_hull":0.009077043000002227,"elements":["Br","Cs","Pb"],"formula_pretty":"CsPbBr3","symmetry":{"crystal_system":"Orthorhombic","symbol":"Amm2","hall":"A
+        2 -2","number":38,"point_group":"mm2","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacltwv"},{"theoretical":false,"band_gap":0.5984,"energy_above_hull":0.011195139500002504,"elements":["Br","Cs","Sn"],"formula_pretty":"CsSnBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabogs"},{"theoretical":true,"band_gap":0.9985047740444737,"energy_above_hull":0.01224176974999791,"elements":["Br","Cs","Tl"],"formula_pretty":"CsTlBr3","symmetry":{"crystal_system":"Cubic","symbol":"Fm-3m","hall":"-F
+        4 2 3","number":225,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaclhgb"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.012869425749999053,"elements":["Br","Cs","Tl"],"formula_pretty":"CsTlBr3","symmetry":{"crystal_system":"Monoclinic","symbol":"Cm","hall":"C
+        -2y","number":8,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacjlze"},{"theoretical":true,"band_gap":0.2637999999999998,"energy_above_hull":0.013903533333331275,"elements":["Br","Cs","Sc"],"formula_pretty":"CsScBr3","symmetry":{"crystal_system":"Hexagonal","symbol":"P6_3/mmc","hall":"-P
+        6c 2c","number":194,"point_group":"6/mmm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaacrbiq"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.013940899328947154,"elements":["Br","Cs","Se"],"formula_pretty":"CsSeBr3","symmetry":{"crystal_system":"Monoclinic","symbol":"Pm","hall":"P
+        -2y","number":6,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaceuyp"},{"theoretical":false,"band_gap":0.7484000000000002,"energy_above_hull":0.01684547200000175,"elements":["Br","Cs","Ge"],"formula_pretty":"CsGeBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabglnr"},{"theoretical":true,"band_gap":1.1982,"energy_above_hull":0.01714915532894734,"elements":["Br","Cs","Se"],"formula_pretty":"CsSeBr3","symmetry":{"crystal_system":"Monoclinic","symbol":"P2_1/m","hall":"-P
+        2yb","number":11,"point_group":"2/m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaceuyn"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.018994597999997254,"elements":["Br","Cs","In"],"formula_pretty":"CsInBr3","symmetry":{"crystal_system":"Tetragonal","symbol":"P4mm","hall":"P
+        4 -2","number":99,"point_group":"4mm","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaceuvb"},{"theoretical":true,"band_gap":4.1683,"energy_above_hull":0.021612656000001174,"elements":["Br","Cs","Sr"],"formula_pretty":"CsSrBr3","symmetry":{"crystal_system":"Monoclinic","symbol":"Cm","hall":"C
+        -2y","number":8,"point_group":"m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaceuub"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.0227524787500073,"elements":["Br","Cs","Tl"],"formula_pretty":"CsTlBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaegzkk"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.024389516999996808,"elements":["Br","Cs","In"],"formula_pretty":"CsInBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaafussj"},{"theoretical":false,"band_gap":1.7819000000000003,"energy_above_hull":0.02507302199999817,"elements":["Br","Cs","Pb"],"formula_pretty":"CsPbBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabidsj"},{"theoretical":false,"band_gap":0.6965999999999999,"energy_above_hull":0.03267522700000214,"elements":["Br","Cd","Cs"],"formula_pretty":"CsCdBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaabglnz"},{"theoretical":true,"band_gap":0.0,"energy_above_hull":0.03847076699999974,"elements":["Br","Cs","Se"],"formula_pretty":"CsSeBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaegqym"},{"theoretical":false,"band_gap":0.0,"energy_above_hull":0.04152277999999976,"elements":["Br","Cs","Hg"],"formula_pretty":"CsHgBr3","symmetry":{"crystal_system":"Cubic","symbol":"Pm-3m","hall":"-P
+        4 2 3","number":221,"point_group":"m-3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.7.0"},"material_id":"mp-aaaabpac"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:21:10.197562+00:00","total_doc":42,"facet":null,"max_limit":1000,"default_fields":["material_id"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+version: 1
