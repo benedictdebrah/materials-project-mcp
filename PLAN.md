@@ -10,11 +10,32 @@ this file says *what to do next*. Work top to bottom and tick items off as they 
 - No new feature ships without a source, a unit, and a test against a known answer.
 - Items marked **[person]** cannot be done by code: they need the team.
 
+## Live check, 27 December 2026
+
+Each tool was called once against the live MP API.
+
+- **Pinned versions (`mp-api` 0.45.5, `emmet-core` 0.84.6):** 16 of 23 tools fail, including
+  search. MP has changed its material ID format and data models, which the old client
+  rejects. 5 tools return something, and 2 were not tested.
+- **Current versions (`mp-api` 0.47.4, `pymatgen` 2026.10.24):** the server does not start,
+  because `BSPathType` moved to `emmet.core.band_theory`. With that import worked around,
+  15 of the 20 tools tested return data. `get_doi` and `get_insertion_electrodes` fail, and the three
+  plots do not work.
+- **Search bug confirmed:** for Li-Fe-P-O, `is_stable=False` returns 769 materials, none
+  stable. LiFePO4 is missing. With no filter there are 780, of which 11 are stable.
+
+`get_cohesive_energy`, `get_atom_reference_data`, and `get_ion_reference_data_for_chemsys`
+also use `contribs-api.materialsproject.org`, which was blocked, so they are untested on
+current versions. Returning data is not the same as being correct: that is M2.
+
+**So the upgrade comes first (M0).**
+
 ## Overview
 
 | Milestone | Release | Result | Needs |
 |---|---|---|---|
-| M1 Safety net | – | Tests and CI around the current code | – |
+| M0 Working again | 0.1.1 | The server runs on current MP versions | – |
+| M1 Safety net | – | Tests and CI around the current code | M0 |
 | M2 Correct tools | 0.2.0 | All 23 tools return correct, usable answers | M1, API key |
 | M3 Easy install | 0.3.0 | One-command install from PyPI | M2 |
 | M4 Material answers | 0.4.0 | Stability, comparison, screening | M3 |
@@ -31,18 +52,29 @@ M6 is separate from the product code, so it can start as soon as test patterns a
       materials. For each: the data file, the known phase, the X-ray source, the instrument
       model, and written permission to use it in public tests.
 - [ ] List 5–10 researchers willing to try early versions.
-- [ ] Add an `MP_API_KEY` secret to the repository for live tests.
+- [ ] Replace any API key that has been shared, then add an `MP_API_KEY` secret to the repository for live tests.
 
 ---
 
+## M0: Working again
+
+- [ ] **0.1 Cut dependencies and upgrade.** Replace the ~190 pins in `pyproject.toml` with direct ones:
+      `mcp`, `mp-api`, `mpcontribs-client`, `pymatgen`, `emmet-core`, `matplotlib`,
+      `python-dotenv`. Move to current versions, keep `uv.lock` for exact ones, and remove
+      `requirements.txt`.
+- [ ] **0.2 Fix what the upgrade breaks:** the `BSPathType` import, `get_doi` (no `bibtex`
+      field), and `get_insertion_electrodes` (passes a material ID as a battery ID).
+- [ ] **0.3 Fix search and the three plots** (details in 2.2 and 2.3).
+- [ ] **0.4 Add a live check script** that calls every tool, and rebuild the Docker image,
+      which is built from the old pins.
+
+**Done when:** all 23 tools run against the live API. Release **0.1.1**.
+
 ## M1: Safety net
 
-- [ ] **1.1 Cut dependencies.** Replace the ~190 pins in `pyproject.toml` with direct ones:
-      `mcp`, `mp-api`, `pymatgen`, `emmet-core`, `matplotlib`, `python-dotenv`. Keep
-      `uv.lock` for exact versions; remove `requirements.txt`.
 - [ ] **1.2 Add test setup.** `pytest`, `ruff`, and a fake MP client that replays saved
       responses, so tests need no key or network.
-- [ ] **1.3 Record responses** for a fixed set of materials: `mp-149` (Si), `mp-5020`
+- [ ] **1.3 Record responses** (old and new ID formats) for a fixed set of materials: `mp-149` (Si), `mp-5020`
       (BaTiO3), one LiFePO4 entry, one metal, one magnetic material, and one invalid ID.
 - [ ] **1.4 Write one test per tool**, marking known bugs as expected failures.
 - [ ] **1.5 Add GitHub Actions:** lint and offline tests on each pull request, live tests weekly.
@@ -82,11 +114,6 @@ proves it.
       chosen fields with units.
 - [ ] **2.8 Server behaviour.** No `print` to stdout; run blocking calls in a thread; clear
       messages for a missing key, a bad ID, and no data. Remove bare `except:`.
-
-**Upgrade**
-
-- [ ] **2.9 Upgrade `mp-api` and `pymatgen` together**, in its own pull request, once 2.2–2.8
-      are tested.
 
 **Done when:** no expected failures remain, the live suite passes, and a person has checked
 ten answers against the MP website. Release **0.2.0**.
@@ -212,7 +239,6 @@ Release **0.6.0**.
 
 ## Start here
 
-1. **1.1** cut dependencies
-2. **1.2–1.4** tests around the current tools
-3. **2.2** the search bug
-4. **2.3** the broken plots
+1. **0.1–0.2** get the server running on current versions
+2. **0.3** the search bug and the plots
+3. **1.2–1.5** tests and CI
