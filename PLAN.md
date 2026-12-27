@@ -58,15 +58,18 @@ M6 is separate from the product code, so it can start as soon as test patterns a
 
 ## M0: Working again
 
-- [ ] **0.1 Cut dependencies and upgrade.** Replace the ~190 pins in `pyproject.toml` with direct ones:
+- [x] **0.1 Cut dependencies and upgrade.** Replace the ~190 pins in `pyproject.toml` with direct ones:
       `mcp`, `mp-api`, `mpcontribs-client`, `pymatgen`, `emmet-core`, `matplotlib`,
       `python-dotenv`. Move to current versions, keep `uv.lock` for exact ones, and remove
       `requirements.txt`.
-- [ ] **0.2 Fix what the upgrade breaks:** the `BSPathType` import, `get_doi` (no `bibtex`
+- [x] **0.2 Fix what the upgrade breaks:** the `BSPathType` import, `get_doi` (no `bibtex`
       field), and `get_insertion_electrodes` (passes a material ID as a battery ID).
-- [ ] **0.3 Fix search and the three plots** (details in 2.2 and 2.3).
-- [ ] **0.4 Add a live check script** that calls every tool, and rebuild the Docker image,
-      which is built from the old pins.
+- [x] **0.3 Fix search and the three plots** (details in 2.2 and 2.3).
+- [x] **0.4 Add a live check script** that calls every tool: `scripts/live_check.py`.
+- [ ] **0.5 Rebuild and publish the Docker image**, which is built from the old pins, and
+      tag 0.1.1 **[person]**. Needs the team's Docker Hub login.
+
+Result, 27 December 2026: 23 of 23 tools pass the live check.
 
 **Done when:** all 23 tools run against the live API. Release **0.1.1**.
 
@@ -99,10 +102,10 @@ proves it.
 
 **Bugs, in order of harm**
 
-- [ ] **2.2 Search.** Make `is_stable` default to "no filter". Add formula, exact chemical
+- [x] **2.2 Search.** Make `is_stable` default to "no filter". Add formula, exact chemical
       system, excluded elements, and hull-energy filters. Sort by stability. Fetch only what
       is needed (`chunk_size`, `num_chunks`) and report how many matched in total.
-- [ ] **2.3 Images.** One helper turns a figure *or* axes into an MCP `Image` and closes it.
+- [x] **2.3 Images.** One helper turns a figure *or* axes into an MCP `Image` and closes it.
       Use it for band structure, phonon, and Wulff plots.
 - [ ] **2.4 Structure.** Return CIF, space group, atomic positions, and both the primitive
       and the conventional cell, clearly labelled.
@@ -239,6 +242,6 @@ Release **0.6.0**.
 
 ## Start here
 
-1. **0.1–0.2** get the server running on current versions
-2. **0.3** the search bug and the plots
-3. **1.2–1.5** tests and CI
+1. **0.5** publish the fixed Docker image
+2. **1.2–1.5** tests and CI (a first set of offline tests is in `tests/`)
+3. **2.4–2.8** the remaining output and server fixes
