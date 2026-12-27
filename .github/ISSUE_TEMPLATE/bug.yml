@@ -1,0 +1,23 @@
+name: Something does not work
+description: An error, a missing answer or an installation problem
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Never paste your API key.** If it is in your settings file, remove it before copying."
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you ask, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of the doctor command
+      description: "Run: uvx materials-project-mcp doctor"
+  - type: input
+    id: client
+    attributes:
+      label: MCP client and operating system
+      placeholder: Claude Desktop on Windows 11

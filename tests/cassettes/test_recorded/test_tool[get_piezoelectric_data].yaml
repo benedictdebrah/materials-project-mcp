@@ -1,0 +1,32 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/heartbeat
+  response:
+    body:
+      string: '{"status":"OK","time":"2026-12-27T07:21:05.458934","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/piezoelectric/?material_ids=mp-5020&_all_fields=True&_limit=1000
+  response:
+    body:
+      string: '{"data":[{"builder_meta":{"emmet_version":"0.84.6rc5","pymatgen_version":"2024.11.13","run_id":"7d591b38-0601-4532-9557-832970890006","batch_id":null,"database_version":"2026.09.28","build_date":"2025-03-13T21:34:14.657000","license":null},"nsites":15,"elements":["Ba","O","Ti"],"nelements":3,"composition":{"Ba":3.0,"Ti":3.0,"O":9.0},"composition_reduced":{"Ba":1.0,"Ti":1.0,"O":3.0},"formula_pretty":"BaTiO3","formula_anonymous":"ABC3","chemsys":"Ba-O-Ti","volume":203.31825650274897,"density":5.71357582926407,"density_atomic":13.554550433516598,"symmetry":{"crystal_system":"Trigonal","symbol":"R3m","hall":null,"number":160,"point_group":"3m","symprec":0.1,"angle_tolerance":5.0,"version":"2.6.0"},"material_id":"mp-aaaaahlc","deprecated":false,"deprecation_reasons":null,"last_updated":"2023-10-07T16:55:04.282000","origins":[{"name":"piezoelectric","task_id":"aaacllbo","last_updated":"2019-03-27T18:53:08.385000"}],"warnings":[],"property_name":"piezoelectric","total":[[0.0,0.0,0.0,0.0,-3.5820648017116783,-1.6729799536190741],[-1.672979953619073,1.672980139158297,0.0,-3.582065198974902,0.0,0.0],[-2.156259880431734,-2.156260119568321,-3.363910000000001,0.0,0.0,0.0]],"ionic":[[0.0,0.0,0.0,0.0,-3.711694794523476,-1.910669947028915],[-1.910669947028915,1.9106701589287742,0.0,-3.711695206163108,0.0,0.0],[-1.943999892201909,-1.944000107798139,-2.881210000000003,0.0,0.0,0.0]],"electronic":[[0.0,0.0,0.0,0.0,0.12962999281179702,0.23768999340984],[0.23768999340984,-0.23769001977047702,0.0,0.129630007188206,0.0,0.0],[-0.212259988229823,-0.21226001177018103,-0.4827,0.0,0.0,0.0]],"e_ij_max":4.540352944794141,"max_direction":[0,0,-1],"strain_for_max":[-0.47491005528823904,-0.474910377712336,-0.7408917414353611,2.887900007247792e-07,-1.645084240730409e-07,-1.224454529554177e-07]}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:21:05.673566+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","last_updated"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+version: 1

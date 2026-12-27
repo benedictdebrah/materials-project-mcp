@@ -1,0 +1,238 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/heartbeat
+  response:
+    body:
+      string: '{"status":"OK","time":"2026-12-27T07:09:02.268021","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/substrates/?film_id=mp-149&_all_fields=True&_limit=1000
+  response:
+    body:
+      string: '{"data":[{"sub_form":"CeO2","sub_id":"mp-20194","film_orient":"1 0
+        0","energy":1.3668545813953304e-07,"area":29.906985469784953,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"KCl","sub_id":"mp-23193","film_orient":"1 1 0","energy":0.00044346073524293507,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"SiO2","sub_id":"mp-6930","film_orient":"1 1 1","energy":0.00019941184387729905,"area":155.4012550046751,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"AlN","sub_id":"mp-661","film_orient":"1 0 0","energy":0.0008317443829155003,"area":239.25588375827962,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"LaAlO3","sub_id":"mp-2920","film_orient":"1 1 0","energy":0.0005397989161918091,"area":211.47432230532485,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"BaF2","sub_id":"mp-1029","film_orient":"1 1 0","energy":6.732028467616056e-05,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"CeO2","sub_id":"mp-20194","film_orient":"1 1 1","energy":1.5023235483072233e-07,"area":51.8004183348917,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"Al","sub_id":"mp-134","film_orient":"1 1 1","energy":0.0014219732719528632,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"Ag","sub_id":"mp-124","film_orient":"1 1 1","energy":0.00011454679522380363,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"SiO2","sub_id":"mp-6930","film_orient":"1 0 0","energy":5.462281052909516e-05,"area":239.25588375827962,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"DyScO3","sub_id":"mp-31120","film_orient":"1 1 0","energy":0.00011352891638485685,"area":126.88459338319491,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"KCl","sub_id":"mp-23193","film_orient":"1 1 1","energy":0.00045369109627699255,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"YVO4","sub_id":"mp-19133","film_orient":"1 0 0","energy":0.0002222739626943125,"area":328.9768401676345,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"Te2Mo","sub_id":"mp-602","film_orient":"1 1 0","energy":0.0007017886705231785,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"Al","sub_id":"mp-134","film_orient":"1 0 0","energy":0.00020695671645675926,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"LiTaO3","sub_id":"mp-3666","film_orient":"1 1 1","energy":0.00028644803579240595,"area":207.2016733395668,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"SiC","sub_id":"mp-7631","film_orient":"1 0 0","energy":0.00036112025561470067,"area":239.25588375827962,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"C","sub_id":"mp-66","film_orient":"1 1 0","energy":0.0001456875130364446,"area":338.35891568851974,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"KP(HO2)2","sub_id":"mp-23959","film_orient":"1 0 0","energy":0.001201936647086266,"area":119.62794187913981,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"Mg","sub_id":"mp-153","film_orient":"1 0 0","energy":0.0006838050255048668,"area":89.72095640935487,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"MgO","sub_id":"mp-1265","film_orient":"1 0 0","energy":0.000591016682247852,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"GaSe","sub_id":"mp-1943","film_orient":"1 0 0","energy":0.0005527745128465953,"area":269.16286922806455,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"Te2W","sub_id":"mp-22693","film_orient":"1 1 0","energy":0.0004496777820590879,"area":338.35891568851974,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"LiGaO2","sub_id":"mp-5854","film_orient":"1 0 0","energy":5.728333074190288e-06,"area":89.72095640935487,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"CdTe","sub_id":"mp-406","film_orient":"1 1 0","energy":0.000280629117240205,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"GdScO3","sub_id":"mp-5690","film_orient":"1 1 0","energy":6.913014037067894e-05,"area":126.88459338319491,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"TiO2","sub_id":"mp-2657","film_orient":"1 1 1","energy":0.0006241428899433437,"area":259.00209167445854,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"GaN","sub_id":"mp-804","film_orient":"1 1 0","energy":0.0008304497109958472,"area":84.58972892212994,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"GaN","sub_id":"mp-804","film_orient":"1 0 0","energy":4.600513161610053e-05,"area":269.1628692280646,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"LaAlO3","sub_id":"mp-2920","film_orient":"1 1 0","energy":0.0004545082089184107,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"BN","sub_id":"mp-984","film_orient":"1 1 0","energy":0.0009401022910905699,"area":211.47432230532485,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"TeO2","sub_id":"mp-2125","film_orient":"1 1 0","energy":0.00047714623079154827,"area":126.88459338319491,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"TeO2","sub_id":"mp-2125","film_orient":"1 0 0","energy":0.0004626365101406501,"area":149.53492734892475,"film_id":"mp-149","orient":"0
+        1 1"},{"sub_form":"SiC","sub_id":"mp-7631","film_orient":"1 0 0","energy":0.00042857043215585887,"area":149.53492734892475,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"InAs","sub_id":"mp-20305","film_orient":"1 0 0","energy":0.00030643037956197783,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"LiF","sub_id":"mp-1138","film_orient":"1 0 0","energy":8.000899220405275e-06,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"KTaO3","sub_id":"mp-3614","film_orient":"1 1 0","energy":1.0759559841836506e-05,"area":253.76918676638982,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"LiF","sub_id":"mp-1138","film_orient":"1 1 1","energy":0.00040654195439331656,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"GaSe","sub_id":"mp-1943","film_orient":"1 0 0","energy":0.0008396581721733335,"area":149.53492734892478,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"Ge3(BiO3)4","sub_id":"mp-23560","film_orient":"1 1 0","energy":0.0016517978953395703,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"TiO2","sub_id":"mp-2657","film_orient":"1 1 0","energy":0.0006135109855365674,"area":296.0640512274548,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"TbScO3","sub_id":"mp-31119","film_orient":"1 0 0","energy":0.0005370229183578782,"area":89.72095640935487,"film_id":"mp-149","orient":"0
+        1 0"},{"sub_form":"TbScO3","sub_id":"mp-31119","film_orient":"1 1 0","energy":0.0009565273060450554,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"GaP","sub_id":"mp-2490","film_orient":"1 0 0","energy":0.00011905925801466156,"area":29.906985469784953,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"GaP","sub_id":"mp-2490","film_orient":"1 1 0","energy":0.00012790845407657098,"area":42.29486446106497,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"GdScO3","sub_id":"mp-5690","film_orient":"1 1 0","energy":0.0008447730699107284,"area":211.47432230532485,"film_id":"mp-149","orient":"0
+        1 1"},{"sub_form":"AlN","sub_id":"mp-661","film_orient":"1 1 0","energy":0.0010176636747214372,"area":84.58972892212994,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"MoS2","sub_id":"mp-1434","film_orient":"1 0 0","energy":0.0005021498767800881,"area":119.62794187913981,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"SiC","sub_id":"mp-7631","film_orient":"1 1 0","energy":0.0009542678655859568,"area":84.58972892212994,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"DyScO3","sub_id":"mp-31120","film_orient":"1 0 0","energy":0.0007091337791666887,"area":209.34889828849467,"film_id":"mp-149","orient":"0
+        1 1"},{"sub_form":"BN","sub_id":"mp-984","film_orient":"1 0 0","energy":0.0007338552981208119,"area":59.813970939569906,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"TePb","sub_id":"mp-19717","film_orient":"1 1 1","energy":0.0006120825809111532,"area":259.00209167445854,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"LiGaO2","sub_id":"mp-5854","film_orient":"1 0 0","energy":0.0004526375025062267,"area":328.9768401676345,"film_id":"mp-149","orient":"0
+        1 0"},{"sub_form":"TiO2","sub_id":"mp-2657","film_orient":"1 1 0","energy":0.00010015626513738898,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"Mg","sub_id":"mp-153","film_orient":"1 1 0","energy":0.0005368318788779695,"area":84.58972892212994,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"Mg","sub_id":"mp-153","film_orient":"1 0 0","energy":0.00040835113885293305,"area":328.9768401676344,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"KP(HO2)2","sub_id":"mp-23959","film_orient":"1 0 0","energy":0.0015488633956602423,"area":239.25588375827962,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"GaSb","sub_id":"mp-1156","film_orient":"1 1 0","energy":0.0006085231317814317,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"SrTiO3","sub_id":"mp-4651","film_orient":"1 0 0","energy":0.0008358757283464565,"area":29.906985469784953,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"Cu","sub_id":"mp-30","film_orient":"1 1 1","energy":0.0002856861094537164,"area":155.4012550046751,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"Al2O3","sub_id":"mp-1143","film_orient":"1 1 0","energy":0.0005915165238176193,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"SrTiO3","sub_id":"mp-4651","film_orient":"1 0 0","energy":0.0007318030601127619,"area":209.34889828849467,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"LiAlO2","sub_id":"mp-3427","film_orient":"1 0 0","energy":0.0005258269870760347,"area":239.25588375827962,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"CaF2","sub_id":"mp-2741","film_orient":"1 1 1","energy":0.00020796502335646602,"area":51.8004183348917,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"MgAl2O4","sub_id":"mp-3536","film_orient":"1 0 0","energy":3.882658701433085e-05,"area":269.1628692280646,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"GaSb","sub_id":"mp-1156","film_orient":"1 0 0","energy":0.0007491912417925296,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"Cu","sub_id":"mp-30","film_orient":"1 0 0","energy":0.00016171267741272054,"area":119.62794187913981,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"Ge","sub_id":"mp-32","film_orient":"1 0 0","energy":0.0001045751160591199,"area":269.1628692280646,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"CaF2","sub_id":"mp-2741","film_orient":"1 0 0","energy":0.00018921220083707282,"area":29.906985469784953,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"CaF2","sub_id":"mp-2741","film_orient":"1 1 0","energy":0.00020327558314294484,"area":42.29486446106497,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"GaSb","sub_id":"mp-1156","film_orient":"1 1 1","energy":0.0006225613787804435,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"Fe2O3","sub_id":"mp-24972","film_orient":"1 1 1","energy":0.0006047087774444116,"area":155.4012550046751,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"SrTiO3","sub_id":"mp-4651","film_orient":"1 0 0","energy":0.0005371838891744362,"area":209.34889828849467,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"Cu","sub_id":"mp-30","film_orient":"1 1 0","energy":0.000173732130683179,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"SrTiO3","sub_id":"mp-4651","film_orient":"1 0 0","energy":0.0010570588367329998,"area":59.813970939569906,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"ZnTe","sub_id":"mp-2176","film_orient":"1 0 0","energy":0.000337888715648583,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"SrTiO3","sub_id":"mp-4651","film_orient":"1 1 0","energy":0.001148931403710884,"area":42.29486446106497,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"ZnTe","sub_id":"mp-2176","film_orient":"1 1 0","energy":0.0011158009807802126,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"Ag","sub_id":"mp-124","film_orient":"1 0 0","energy":0.0010963256348472117,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"CsI","sub_id":"mp-614603","film_orient":"1 0 0","energy":0.0006674494937513244,"area":59.813970939569906,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"Ni","sub_id":"mp-23","film_orient":"1 1 0","energy":0.0003472920509373798,"area":338.35891568851974,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"LaAlO3","sub_id":"mp-2920","film_orient":"1 0 0","energy":0.00045925382246098605,"area":149.53492734892475,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"KTaO3","sub_id":"mp-3614","film_orient":"1 0 0","energy":0.00030609551249008275,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"GaN","sub_id":"mp-804","film_orient":"1 0 0","energy":0.0004285708884818445,"area":89.72095640935487,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"CdS","sub_id":"mp-672","film_orient":"1 1 0","energy":0.000800831891175275,"area":296.06405122745474,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"ZnTe","sub_id":"mp-2176","film_orient":"1 1 1","energy":0.0011415418096030704,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"BaF2","sub_id":"mp-1029","film_orient":"1 1 1","energy":6.887332142196259e-05,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"Te2Mo","sub_id":"mp-602","film_orient":"1 1 1","energy":2.2506846715045192e-05,"area":207.2016733395668,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"Mg","sub_id":"mp-153","film_orient":"1 1 0","energy":0.00033606372676343594,"area":296.0640512274548,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"GaP","sub_id":"mp-2490","film_orient":"1 1 1","energy":0.0001308592218909926,"area":51.8004183348917,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"PbS","sub_id":"mp-21276","film_orient":"1 0 0","energy":0.0008106179003718664,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"LiGaO2","sub_id":"mp-5854","film_orient":"1 0 0","energy":0.0002371688176645319,"area":179.44191281870974,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"GdScO3","sub_id":"mp-5690","film_orient":"1 0 0","energy":0.0003626140853853442,"area":89.72095640935487,"film_id":"mp-149","orient":"0
+        1 0"},{"sub_form":"SiC","sub_id":"mp-11714","film_orient":"1 0 0","energy":0.0005140245016553191,"area":328.97684016763446,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"C","sub_id":"mp-48","film_orient":"1 1 0","energy":0.0004321784633447921,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"ZnO","sub_id":"mp-2133","film_orient":"1 1 0","energy":0.0005594151045452512,"area":338.35891568851974,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"Mg","sub_id":"mp-153","film_orient":"1 0 0","energy":0.0014959501905237361,"area":239.25588375827962,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"YVO4","sub_id":"mp-19133","film_orient":"1 0 0","energy":0.00054240029021935,"area":269.1628692280646,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"NdGaO3","sub_id":"mp-3196","film_orient":"1 0 0","energy":1.9658441705197602e-05,"area":209.34889828849467,"film_id":"mp-149","orient":"0
+        1 1"},{"sub_form":"NdGaO3","sub_id":"mp-3196","film_orient":"1 0 0","energy":0.0003337734615127997,"area":59.813970939569906,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"LiNbO3","sub_id":"mp-3731","film_orient":"1 1 1","energy":0.0004713237506161125,"area":207.2016733395668,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"CaCO3","sub_id":"mp-3953","film_orient":"1 1 1","energy":1.2156780021572474e-05,"area":155.4012550046751,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"AlN","sub_id":"mp-661","film_orient":"1 1 0","energy":0.0005354741775642114,"area":211.47432230532485,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"BN","sub_id":"mp-984","film_orient":"1 1 1","energy":0.0007553268990051291,"area":103.6008366697834,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"GdScO3","sub_id":"mp-5690","film_orient":"1 0 0","energy":0.0013463014196360586,"area":269.1628692280646,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"NdGaO3","sub_id":"mp-3196","film_orient":"1 1 0","energy":0.0009278255167990365,"area":42.29486446106497,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"YAlO3","sub_id":"mp-3792","film_orient":"1 1 0","energy":0.0009527334401670509,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"WS2","sub_id":"mp-224","film_orient":"1 0 0","energy":0.0005869406109079928,"area":89.72095640935487,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"YAlO3","sub_id":"mp-3792","film_orient":"1 0 0","energy":0.00043783025812510083,"area":119.62794187913981,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"ZnO","sub_id":"mp-2133","film_orient":"1 0 0","energy":0.0007376220930885547,"area":89.72095640935487,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"Al","sub_id":"mp-134","film_orient":"1 1 0","energy":6.739369162235384e-12,"area":253.76918676638982,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"PbSe","sub_id":"mp-2201","film_orient":"1 0 0","energy":0.0008656292475641739,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"TeO2","sub_id":"mp-2125","film_orient":"1 0 0","energy":0.0005098833604543528,"area":269.1628692280646,"film_id":"mp-149","orient":"0
+        1 0"},{"sub_form":"TiO2","sub_id":"mp-2657","film_orient":"1 0 0","energy":0.0012451962207259146,"area":179.44191281870974,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"InAs","sub_id":"mp-20305","film_orient":"1 1 1","energy":0.0012005034909507938,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"PbSe","sub_id":"mp-2201","film_orient":"1 1 1","energy":0.0005260646783730156,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"Ga2O3","sub_id":"mp-886","film_orient":"1 1 0","energy":0.0009432969803942502,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"WSe2","sub_id":"mp-1821","film_orient":"1 1 1","energy":0.00011622136435836169,"area":155.4012550046751,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"NaCl","sub_id":"mp-22862","film_orient":"1 0 0","energy":0.0008643930490700429,"area":269.1628692280646,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"GaN","sub_id":"mp-804","film_orient":"1 1 0","energy":0.0006568435927614476,"area":296.0640512274548,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"YAlO3","sub_id":"mp-3792","film_orient":"1 1 0","energy":0.0009332255414529853,"area":338.35891568851974,"film_id":"mp-149","orient":"0
+        1 0"},{"sub_form":"YAlO3","sub_id":"mp-3792","film_orient":"1 1 0","energy":0.0019036510024692669,"area":253.76918676638982,"film_id":"mp-149","orient":"0
+        1 1"},{"sub_form":"CeO2","sub_id":"mp-20194","film_orient":"1 1 0","energy":1.468447388041202e-07,"area":42.29486446106497,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"InP","sub_id":"mp-20351","film_orient":"1 0 0","energy":0.0016196631638170978,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"TiO2","sub_id":"mp-390","film_orient":"1 0 0","energy":0.0002793626330411209,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"Ni","sub_id":"mp-23","film_orient":"1 0 0","energy":0.0005164214331462585,"area":59.813970939569906,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"NdGaO3","sub_id":"mp-3196","film_orient":"1 0 0","energy":0.0006897864761642167,"area":29.906985469784953,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"ZrO2","sub_id":"mp-2858","film_orient":"1 0 0","energy":0.0005298705036432231,"area":328.9768401676345,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"SiC","sub_id":"mp-8062","film_orient":"1 0 0","energy":0.0004280608035038252,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"TiO2","sub_id":"mp-390","film_orient":"1 0 0","energy":0.00019354856099949492,"area":328.97684016763446,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"GaN","sub_id":"mp-804","film_orient":"1 1 0","energy":0.0008098151259596604,"area":296.0640512274548,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"InAs","sub_id":"mp-20305","film_orient":"1 1 0","energy":0.0011734331247129286,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"CdSe","sub_id":"mp-2691","film_orient":"1 0 0","energy":0.0006621539993377665,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"CdWO4","sub_id":"mp-19387","film_orient":"1 1 0","energy":0.0009881756929849203,"area":338.35891568851974,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"TePb","sub_id":"mp-19717","film_orient":"1 1 0","energy":0.0010179156020011136,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"Ge3(BiO3)4","sub_id":"mp-23560","film_orient":"1 0 0","energy":0.0015375201993417242,"area":119.62794187913981,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"TiO2","sub_id":"mp-390","film_orient":"1 0 0","energy":0.0007032928383568979,"area":328.9768401676344,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"PbSe","sub_id":"mp-2201","film_orient":"1 1 0","energy":0.0005142023525941227,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"SiC","sub_id":"mp-8062","film_orient":"1 1 0","energy":0.00031838869763232427,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"C","sub_id":"mp-66","film_orient":"1 1 0","energy":0.0003550506773458486,"area":338.35891568851974,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"KP(HO2)2","sub_id":"mp-23959","film_orient":"1 0 0","energy":0.0011241464249146223,"area":239.25588375827962,"film_id":"mp-149","orient":"0
+        1 0"},{"sub_form":"CdSe","sub_id":"mp-2691","film_orient":"1 1 0","energy":0.0006896353292147999,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"YAlO3","sub_id":"mp-3792","film_orient":"1 0 0","energy":0.0002143758122745577,"area":149.53492734892475,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"Bi2Te3","sub_id":"mp-34202","film_orient":"1 1 1","energy":3.394980387425575e-05,"area":51.8004183348917,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"SiC","sub_id":"mp-7631","film_orient":"1 0 0","energy":1.0662241619112176e-05,"area":239.25588375827965,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"SiC","sub_id":"mp-11714","film_orient":"1 1 0","energy":0.0009432955810016559,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"CdWO4","sub_id":"mp-19387","film_orient":"1 1 0","energy":0.0010508418493466998,"area":211.47432230532482,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"TiO2","sub_id":"mp-390","film_orient":"1 0 0","energy":0.0006103699553104294,"area":29.906985469784953,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"TeO2","sub_id":"mp-2125","film_orient":"1 0 0","energy":0.0002425558815953544,"area":299.06985469784956,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"DyScO3","sub_id":"mp-31120","film_orient":"1 0 0","energy":0.0006668328735288271,"area":89.72095640935487,"film_id":"mp-149","orient":"0
+        1 0"},{"sub_form":"ZnO","sub_id":"mp-2133","film_orient":"1 1 0","energy":0.0014718436087742316,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"ZrO2","sub_id":"mp-2858","film_orient":"1 0 0","energy":0.0008908444275047701,"area":239.25588375827962,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"LaAlO3","sub_id":"mp-2920","film_orient":"1 0 0","energy":0.0006546724729155777,"area":149.53492734892475,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"DyScO3","sub_id":"mp-31120","film_orient":"1 1 0","energy":0.000858705659808363,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"MoS2","sub_id":"mp-1434","film_orient":"1 0 0","energy":0.00058801117122525,"area":89.72095640935487,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"WS2","sub_id":"mp-224","film_orient":"1 0 0","energy":0.0005278921763242451,"area":239.25588375827962,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"YAlO3","sub_id":"mp-3792","film_orient":"1 1 0","energy":0.000954152394124193,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"Au","sub_id":"mp-81","film_orient":"1 0 0","energy":0.0013967289212336227,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"C","sub_id":"mp-48","film_orient":"1 1 0","energy":0.00039341660089399526,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"AlN","sub_id":"mp-661","film_orient":"1 1 0","energy":0.00117011325162618,"area":296.0640512274548,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"SiC","sub_id":"mp-11714","film_orient":"1 1 0","energy":0.0015278166934509507,"area":296.06405122745474,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"SiC","sub_id":"mp-8062","film_orient":"1 1 0","energy":0.0009710080948016165,"area":84.58972892212994,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"InSb","sub_id":"mp-20012","film_orient":"1 1 1","energy":0.0009138092589501377,"area":259.00209167445854,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"TiO2","sub_id":"mp-2657","film_orient":"1 0 0","energy":0.0005981985305577016,"area":269.1628692280646,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"ZrO2","sub_id":"mp-2858","film_orient":"1 1 0","energy":0.0004772069938303025,"area":84.58972892212994,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"LiGaO2","sub_id":"mp-5854","film_orient":"1 1 0","energy":0.00016017385313233878,"area":84.58972892212994,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"MoSe2","sub_id":"mp-1634","film_orient":"1 1 0","energy":0.0001715034337213889,"area":253.76918676638982,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"MgF2","sub_id":"mp-1249","film_orient":"1 1 0","energy":0.00034179316441166957,"area":296.06405122745474,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"CdSe","sub_id":"mp-2691","film_orient":"1 1 1","energy":0.000705544783736947,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"MgF2","sub_id":"mp-1249","film_orient":"1 1 0","energy":0.0006671982654434527,"area":296.0640512274548,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"Ga2O3","sub_id":"mp-886","film_orient":"1 0 0","energy":0.00048412273688529386,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 -1"},{"sub_form":"CdWO4","sub_id":"mp-19387","film_orient":"1 0 0","energy":0.0005888284123573509,"area":269.1628692280646,"film_id":"mp-149","orient":"0
+        1 0"},{"sub_form":"NdGaO3","sub_id":"mp-3196","film_orient":"1 0 0","energy":0.0006191451134170809,"area":209.34889828849467,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"Au","sub_id":"mp-81","film_orient":"1 1 1","energy":0.00022640558844586896,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"MoSe2","sub_id":"mp-1634","film_orient":"1 1 1","energy":0.0001174989665992087,"area":155.4012550046751,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"TbScO3","sub_id":"mp-31119","film_orient":"1 1 0","energy":4.1977515299053544e-05,"area":126.88459338319491,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"InSb","sub_id":"mp-20012","film_orient":"1 1 0","energy":0.0002477515409015374,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"AlN","sub_id":"mp-661","film_orient":"1 0 0","energy":0.0007266376909130464,"area":149.53492734892475,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"ZnSe","sub_id":"mp-1190","film_orient":"1 0 0","energy":0.00024900608975935356,"area":269.1628692280646,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"Fe3O4","sub_id":"mp-19306","film_orient":"1 0 0","energy":0.0004257172534209667,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"C","sub_id":"mp-48","film_orient":"1 1 1","energy":4.0814827097541415e-05,"area":207.2016733395668,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"WSe2","sub_id":"mp-1821","film_orient":"1 1 0","energy":0.0006548867228135723,"area":253.76918676638982,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"Ge3(BiO3)4","sub_id":"mp-23560","film_orient":"1 1 1","energy":0.0016899038368168315,"area":207.2016733395668,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"SiC","sub_id":"mp-11714","film_orient":"1 0 0","energy":0.0004288238668892769,"area":149.53492734892475,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"Y3Fe5O12","sub_id":"mp-19648","film_orient":"1 0 0","energy":0.001891291397926678,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"ZnO","sub_id":"mp-2133","film_orient":"1 1 0","energy":0.0008049323279740251,"area":211.47432230532482,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"Te2Mo","sub_id":"mp-602","film_orient":"1 1 0","energy":0.00047919198125942236,"area":169.17945784425987,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"NdGaO3","sub_id":"mp-3196","film_orient":"1 1 0","energy":8.820273286384267e-05,"area":42.29486446106497,"film_id":"mp-149","orient":"0
+        1 0"},{"sub_form":"TbScO3","sub_id":"mp-31119","film_orient":"1 1 0","energy":0.0004554305770300699,"area":211.47432230532485,"film_id":"mp-149","orient":"0
+        1 1"},{"sub_form":"YAlO3","sub_id":"mp-3792","film_orient":"1 1 0","energy":0.0002726696527319764,"area":84.58972892212994,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"MgF2","sub_id":"mp-1249","film_orient":"1 1 1","energy":0.0009607339044302388,"area":259.00209167445854,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"Bi2Se3","sub_id":"mp-541837","film_orient":"1 1 0","energy":0.0007287013537605421,"area":296.0640512274548,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"CdTe","sub_id":"mp-406","film_orient":"1 1 1","energy":0.0008779406295890583,"area":259.00209167445854,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"TiO2","sub_id":"mp-390","film_orient":"1 0 0","energy":0.0002941313806188839,"area":209.34889828849467,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"BaF2","sub_id":"mp-1029","film_orient":"1 0 0","energy":0.001963724473211993,"area":149.53492734892478,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"CsI","sub_id":"mp-614603","film_orient":"1 1 0","energy":0.0007170583316537415,"area":84.58972892212994,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"C","sub_id":"mp-66","film_orient":"1 1 1","energy":6.558656171699118e-06,"area":155.4012550046751,"film_id":"mp-149","orient":"1
+        1 1"},{"sub_form":"MgF2","sub_id":"mp-1249","film_orient":"1 1 0","energy":0.0011147022183264704,"area":126.88459338319491,"film_id":"mp-149","orient":"1
+        0 1"},{"sub_form":"ZrO2","sub_id":"mp-2858","film_orient":"1 0 0","energy":0.0006417742248837309,"area":328.97684016763446,"film_id":"mp-149","orient":"0
+        1 0"},{"sub_form":"GaAs","sub_id":"mp-2534","film_orient":"1 0 0","energy":0.00018659239334700776,"area":269.1628692280646,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"SiO2","sub_id":"mp-6930","film_orient":"1 1 0","energy":0.000669553355959455,"area":84.58972892212994,"film_id":"mp-149","orient":"1
+        0 0"},{"sub_form":"LiF","sub_id":"mp-1138","film_orient":"1 1 0","energy":0.00033036245502447346,"area":253.76918676638982,"film_id":"mp-149","orient":"1
+        1 0"},{"sub_form":"BN","sub_id":"mp-984","film_orient":"1 0 0","energy":0.0007807171137609682,"area":149.53492734892478,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"BaTiO3","sub_id":"mp-5986","film_orient":"1 0 0","energy":0.0008137985698678641,"area":149.53492734892478,"film_id":"mp-149","orient":"0
+        0 1"},{"sub_form":"BaTiO3","sub_id":"mp-5986","film_orient":"1 0 0","energy":0.0007993266338647204,"area":269.1628692280646,"film_id":"mp-149","orient":"1
+        0 0"}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:09:02.458133+00:00","total_doc":205,"facet":null,"max_limit":1000,"default_fields":["film_id","sub_id"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+version: 1

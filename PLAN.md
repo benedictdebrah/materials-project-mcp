@@ -66,8 +66,8 @@ M6 is separate from the product code, so it can start as soon as test patterns a
       field), and `get_insertion_electrodes` (passes a material ID as a battery ID).
 - [x] **0.3 Fix search and the three plots** (details in 2.2 and 2.3).
 - [x] **0.4 Add a live check script** that calls every tool: `scripts/live_check.py`.
-- [ ] **0.5 Rebuild and publish the Docker image**, which is built from the old pins, and
-      tag 0.1.1 **[person]**. Needs the team's Docker Hub login.
+- [ ] **0.5 Replace the Docker image [person].** Delete `benedict2002/materials-project-mcp` from Docker
+      Hub and build a new one. The repository no longer refers to the old image.
 
 Result, 27 December 2026: 23 of 23 tools pass the live check.
 
@@ -75,12 +75,12 @@ Result, 27 December 2026: 23 of 23 tools pass the live check.
 
 ## M1: Safety net
 
-- [ ] **1.2 Add test setup.** `pytest`, `ruff`, and a fake MP client that replays saved
+- [x] **1.2 Add test setup.** `pytest`, `ruff`, and a fake MP client that replays saved
       responses, so tests need no key or network.
-- [ ] **1.3 Record responses** (old and new ID formats) for a fixed set of materials: `mp-149` (Si), `mp-5020`
+- [x] **1.3 Record responses** (old and new ID formats) for a fixed set of materials: `mp-149` (Si), `mp-5020`
       (BaTiO3), one LiFePO4 entry, one metal, one magnetic material, and one invalid ID.
-- [ ] **1.4 Write one test per tool**, marking known bugs as expected failures.
-- [ ] **1.5 Add GitHub Actions:** lint and offline tests on each pull request, live tests weekly.
+- [x] **1.4 Write one test per tool**, marking known bugs as expected failures.
+- [x] **1.5 Add GitHub Actions:** lint and offline tests on each pull request, live tests weekly.
 
 **Done when:** CI runs on every pull request and every known bug has a failing test that
 proves it.
@@ -89,13 +89,15 @@ proves it.
 
 **Structure**
 
-- [ ] **2.1 Split `server/server.py`** with no behaviour change:
+- [x] **2.1 Split `server/server.py`** with no behaviour change:
 
       src/materials_project_mcp/
-        server.py      registers tools and starts the server
-        client.py      MP connection, errors, caching
+        server.py      starts the server
+        app.py         the server object, the `tool` decorator and the answer cache
+        client.py      MP connection, ID checks, error messages
         tools/         one module per topic
         analysis/      science code, with no MCP imports
+        formatting.py  tables, units and notes
         plotting.py    figure -> image
 
       Keeping `analysis/` free of MCP code lets it be reused later as a library.
@@ -107,16 +109,20 @@ proves it.
       is needed (`chunk_size`, `num_chunks`) and report how many matched in total.
 - [x] **2.3 Images.** One helper turns a figure *or* axes into an MCP `Image` and closes it.
       Use it for band structure, phonon, and Wulff plots.
-- [ ] **2.4 Structure.** Return CIF, space group, atomic positions, and both the primitive
+- [x] **2.4 Structure.** Return CIF, space group, atomic positions, and both the primitive
       and the conventional cell, clearly labelled.
-- [ ] **2.5 DOS, charge density, XAS, grain boundaries.** Return a short summary and a plot
+- [x] **2.5 DOS, charge density, XAS, grain boundaries.** Return a short summary and a plot
       where useful, never raw arrays or whole structures.
-- [ ] **2.6 Diffraction.** Return a table of 2θ, intensity, and hkl, plus a plot. Allow other
+- [x] **2.6 Diffraction.** Return a table of 2θ, intensity, and hkl, plus a plot. Allow other
       X-ray sources. State that it is simulated, and X-ray only.
-- [ ] **2.7 Raw dumps.** Elastic, magnetic, dielectric, and oxidation-state tools return
+- [x] **2.7 Raw dumps.** Elastic, magnetic, dielectric, and oxidation-state tools return
       chosen fields with units.
-- [ ] **2.8 Server behaviour.** No `print` to stdout; run blocking calls in a thread; clear
+- [x] **2.8 Server behaviour.** No `print` to stdout; run blocking calls in a thread; clear
       messages for a missing key, a bad ID, and no data. Remove bare `except:`.
+
+- [x] **2.9 Refuse invalid IDs.** The MP client decodes any text as an ID, so "foo" returned
+      the data of a real but unrelated material.
+- [ ] **2.10 [person] Check ten answers** against the MP website.
 
 **Done when:** no expected failures remain, the live suite passes, and a person has checked
 ten answers against the MP website. Release **0.2.0**.
@@ -124,11 +130,15 @@ ten answers against the MP website. Release **0.2.0**.
 ## M3: Easy install
 
 - [ ] **3.1 Publish to PyPI** from CI on a version tag. Check that the name is free first.
-- [ ] **3.2 Add a `doctor` command** that checks the key, the network, and one query.
-- [ ] **3.3 Rebuild the Docker image** in CI on each release.
-- [ ] **3.4 Rewrite the README:** what it does with one screenshot, a one-minute install,
+- [x] **3.2 Add a `doctor` command** that checks the key, the network, and one query.
+- [ ] **3.3 Publish the new Docker image** once the team has built it, and add it to `docs/install.md`.
+      CI already checks that the image builds and starts.
+- [x] **3.4 Rewrite the README:** what it does with one screenshot, a one-minute install,
       five example questions, then reference. Fix the wrong paths.
-- [ ] **3.5 Add** `CONTRIBUTING.md`, `CITATION.cff`, `CHANGELOG.md`, and issue templates.
+- [x] **3.5 Add** `CONTRIBUTING.md`, `CITATION.cff`, `CHANGELOG.md`, and issue templates.
+      3.1 is written (`release.yml`) but needs the one-time setup in `CONTRIBUTING.md` **[person]**.
+      After the first release, shorten the README command to `uvx materials-project-mcp`.
+- [x] **3.8 Documentation** in `docs/`: install, tutorials, accuracy, tool reference, developer guide.
 - [ ] **3.6 Archive on Zenodo** for a DOI, and list it in MCP directories.
 - [ ] **3.7 [person] Watch two newcomers install it** without helping them.
 
@@ -142,13 +152,17 @@ Release **0.3.0**.
 - [ ] **4.2 `get_properties`:** one tool for elastic, dielectric, magnetic, and other data.
 - [ ] **4.3 `check_stability`:** energy above hull, competing phases, decomposition products,
       and a phase-diagram plot.
-- [ ] **4.4 `compare_materials`:** a side-by-side table that never compares values from
+- [x] **4.4 `compare_materials`:** a side-by-side table that never compares values from
       different methods without a warning.
-- [ ] **4.5 `screen_materials`:** several filters, a ranking, the reason each was ranked, CSV.
-- [ ] **4.6 `find_alternatives`:** similar materials under limits such as "no lead".
+- [x] **4.5 `screen_materials`:** several filters, a ranking, the reason each was ranked, CSV.
+- [x] **4.6 `find_alternatives`:** similar materials under limits such as "no lead".
 - [ ] **4.7 Caveat rules**, written and reviewed by a materials scientist **[person]**.
       Examples: PBE band gaps, metastable phases, 0 K energies.
-- [ ] **4.8 `export_notebook`:** repeats the analysis in Python. CI runs one to prove it works.
+- [x] **4.10 Phase and Pourbaix diagrams, published recipes, matching a user's CIF,**
+      structure descriptions, piezoelectric data.
+- [x] **4.11 Resources and prompts:** accuracy guide, tool guide, database version, material overview.
+      The accuracy guide needs an expert's review with 4.7.
+- [x] **4.8 `export_notebook`:** repeats the analysis in Python. CI runs one to prove it works.
 - [ ] **4.9 Retire old tools:** keep old names for one release with a notice.
 
 Target tool list:
@@ -242,6 +256,7 @@ Release **0.6.0**.
 
 ## Start here
 
-1. **0.5** publish the fixed Docker image
-2. **1.2–1.5** tests and CI (a first set of offline tests is in `tests/`)
-3. **2.4–2.8** the remaining output and server fixes
+As of 27 December 2026, M0 to M3 and most of M4 are in pull requests #21 to #27, to be merged in order.
+
+Waiting for the team **[person]**: the release setup (3.1, 3.3), the expert checks (2.10, 4.7) and the XRD
+patterns for M6. Without those, the next items are 4.1, 4.2 and 4.9, which change existing tools, so ask first.

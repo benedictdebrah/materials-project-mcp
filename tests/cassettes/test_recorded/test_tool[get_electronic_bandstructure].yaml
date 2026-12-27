@@ -1,0 +1,32 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/heartbeat
+  response:
+    body:
+      string: '{"status":"OK","time":"2026-12-27T07:08:45.792741","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/electronic_structure/?material_ids=mp-149&_limit=1000&_fields=bandstructure
+  response:
+    body:
+      string: "{\"data\":[{\"bandstructure\":{\"setyawan_curtarolo\":{\"band_gap\":0.6105,\"cbm\":{\"band_index\":{\"1\":[4]},\"kpoint_index\":[19],\"kpoint\":{\"lattice\":{\"@module\":\"pymatgen.core.lattice\",\"@class\":\"Lattice\",\"matrix\":[[-1.148888338803558,-1.1488883388035576,1.1488883388035576],[-1.1488883388035576,1.1488883388035576,-1.1488883388035578],[1.1488883388035578,-1.148888338803558,-1.1488883388035576]],\"pbc\":[true,true,true]},\"fcoords\":[0.41304348,0.0,0.41304348],\"ccoords\":[-8.235074738896246e-17,-0.9490816751816812,7.531370028649057e-18],\"label\":null,\"@module\":\"pymatgen.electronic_structure.bandstructure\",\"@class\":\"Kpoint\"},\"energy\":6.227,\"projections\":{}},\"vbm\":{\"band_index\":{\"1\":[1,2,3]},\"kpoint_index\":[0,72,73],\"kpoint\":{\"lattice\":{\"@module\":\"pymatgen.core.lattice\",\"@class\":\"Lattice\",\"matrix\":[[-1.148888338803558,-1.1488883388035576,1.1488883388035576],[-1.1488883388035576,1.1488883388035576,-1.1488883388035578],[1.1488883388035578,-1.148888338803558,-1.1488883388035576]],\"pbc\":[true,true,true]},\"fcoords\":[0.0,0.0,0.0],\"ccoords\":[0.0,0.0,0.0],\"label\":\"\\\\Gamma\",\"@module\":\"pymatgen.electronic_structure.bandstructure\",\"@class\":\"Kpoint\"},\"energy\":5.6165,\"projections\":{}},\"efermi\":5.63019776,\"is_gap_direct\":false,\"is_metal\":false,\"magnetic_ordering\":\"NM\",\"task_id\":\"aaacieeq\",\"nbands\":12.0,\"direct_gap\":2.5563000000000002},\"hinuma\":{\"band_gap\":0.6102999999999996,\"cbm\":{\"band_index\":{\"1\":[4]},\"kpoint_index\":[19],\"kpoint\":{\"lattice\":{\"@module\":\"pymatgen.core.lattice\",\"@class\":\"Lattice\",\"matrix\":[[-1.1489299352938356,1.1489299352938356,1.1489299352938356],[1.1489299352938356,-1.1489299352938356,1.1489299352938356],[1.1489299352938356,1.1489299352938356,-1.1489299352938356]],\"pbc\":[true,true,true]},\"fcoords\":[0.41304348,0.0,0.41304348],\"ccoords\":[7.4803504407022835e-19,0.9491160374998814,-7.4803504407022835e-19],\"label\":null,\"@module\":\"pymatgen.electronic_structure.bandstructure\",\"@class\":\"Kpoint\"},\"energy\":6.2277,\"projections\":{}},\"vbm\":{\"band_index\":{\"1\":[1,2,3]},\"kpoint_index\":[0,59,60],\"kpoint\":{\"lattice\":{\"@module\":\"pymatgen.core.lattice\",\"@class\":\"Lattice\",\"matrix\":[[-1.1489299352938356,1.1489299352938356,1.1489299352938356],[1.1489299352938356,-1.1489299352938356,1.1489299352938356],[1.1489299352938356,1.1489299352938356,-1.1489299352938356]],\"pbc\":[true,true,true]},\"fcoords\":[0.0,0.0,0.0],\"ccoords\":[0.0,0.0,0.0],\"label\":\"GAMMA\",\"@module\":\"pymatgen.electronic_structure.bandstructure\",\"@class\":\"Kpoint\"},\"energy\":5.6174,\"projections\":{}},\"efermi\":5.7819901,\"is_gap_direct\":false,\"is_metal\":false,\"magnetic_ordering\":\"NM\",\"task_id\":\"aaaenlow\",\"nbands\":96.0,\"direct_gap\":2.5564},\"latimer_munro\":{\"band_gap\":0.6102999999999996,\"cbm\":{\"band_index\":{\"1\":[4]},\"kpoint_index\":[160],\"kpoint\":{\"lattice\":{\"@module\":\"pymatgen.core.lattice\",\"@class\":\"Lattice\",\"matrix\":[[-1.1489299352938356,1.1489299352938356,1.1489299352938356],[1.1489299352938356,-1.1489299352938356,1.1489299352938356],[1.1489299352938356,1.1489299352938356,-1.1489299352938356]],\"pbc\":[true,true,true]},\"fcoords\":[0.41304348,0.41304348,0.0],\"ccoords\":[7.4803504407022835e-19,-7.4803504407022835e-19,0.9491160374998814],\"label\":null,\"@module\":\"pymatgen.electronic_structure.bandstructure\",\"@class\":\"Kpoint\"},\"energy\":6.2277,\"projections\":{}},\"vbm\":{\"band_index\":{\"1\":[1,2,3]},\"kpoint_index\":[36,37,140,141,165],\"kpoint\":{\"lattice\":{\"@module\":\"pymatgen.core.lattice\",\"@class\":\"Lattice\",\"matrix\":[[-1.1489299352938356,1.1489299352938356,1.1489299352938356],[1.1489299352938356,-1.1489299352938356,1.1489299352938356],[1.1489299352938356,1.1489299352938356,-1.1489299352938356]],\"pbc\":[true,true,true]},\"fcoords\":[0.0,0.0,0.0],\"ccoords\":[0.0,0.0,0.0],\"label\":\"\u0393\",\"@module\":\"pymatgen.electronic_structure.bandstructure\",\"@class\":\"Kpoint\"},\"energy\":5.6174,\"projections\":{}},\"efermi\":5.779833,\"is_gap_direct\":false,\"is_metal\":false,\"magnetic_ordering\":\"NM\",\"task_id\":\"aaafxgxk\",\"nbands\":96.0,\"direct_gap\":2.5564}}}],\"meta\":{\"api_version\":\"0.88.5\",\"time_stamp\":\"2026-12-27T07:08:46.080233+00:00\",\"total_doc\":1,\"facet\":null,\"max_limit\":1000,\"default_fields\":[\"material_id\",\"last_updated\"]}}"
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+version: 1

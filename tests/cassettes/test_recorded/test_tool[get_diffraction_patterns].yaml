@@ -1,0 +1,32 @@
+interactions:
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/heartbeat
+  response:
+    body:
+      string: '{"status":"OK","time":"2026-12-27T07:08:43.806781","version":"0.88.5","pymatgen":"2026.12.15","db_version":"2026.09.28","suffix":"green","access_controlled_batch_ids":["gnome_r2scan_statics"]}'
+    headers:
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.materialsproject.org/materials/core/?material_ids=mp-149&deprecated=False&_limit=1000&_fields=structure
+  response:
+    body:
+      string: '{"data":[{"structure":{"@module":"pymatgen.core.structure","@class":"Structure","charge":0.0,"lattice":{"matrix":[[3.333573,0.0,1.924639],[1.111191,3.142924,1.924639],[0.0,0.0,3.849278]],"pbc":[true,true,true],"a":3.8492784033699095,"b":3.8492794116013456,"c":3.849278,"alpha":60.00001213094421,"beta":60.00000346645984,"gamma":60.0000109754579,"volume":40.32952684741405},"properties":{},"sites":[{"species":[{"element":"Si","occu":1.0}],"abc":[0.875,0.875,0.875],"properties":{},"label":"Si","xyz":[3.8891685,2.7500584999999997,6.7362365]},{"species":[{"element":"Si","occu":1.0}],"abc":[0.125,0.125,0.125],"properties":{},"label":"Si","xyz":[0.5555955,0.3928655,0.9623195]}]}}],"meta":{"api_version":"0.88.5","time_stamp":"2026-12-27T07:08:44.027629+00:00","total_doc":1,"facet":null,"max_limit":1000,"default_fields":["material_id","formula_pretty","last_updated"]}}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+version: 1
