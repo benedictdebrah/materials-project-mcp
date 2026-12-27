@@ -1,5 +1,7 @@
 # Contributing
 
+New to the code? Start with [how it works](docs/developers.md).
+
 Thank you for helping. You do not need to write code: reports of wrong or confusing answers are
 among the most useful contributions. Please use the issue forms.
 
@@ -28,8 +30,9 @@ To try tools by hand, run `uv run mcp dev server/server.py`, which opens the MCP
 1. Write a function with the `@tool` decorator in `src/materials_project_mcp/tools/`.
 2. Give every number a unit, and add notes on what the reader should not conclude from it.
 3. Return text and plots, never raw arrays.
-4. Add it to `CHECKS` in `scripts/live_check.py` with something the answer must contain, and to the
-   tool guide in `resources.py` and the README.
+4. Add it to `CHECKS` in `scripts/live_check.py` with something the answer must contain, to the
+   tool guide in `resources.py`, and to `GROUPS` in `scripts/build_docs.py`. Then run
+   `uv run python scripts/build_docs.py`.
 5. Record its responses: `uv run pytest tests/test_recorded.py -k your_tool --record-mode=rewrite`.
    Keys are removed from recordings, but look through the file before you commit it.
 
@@ -41,7 +44,7 @@ One-time setup:
 
 1. On PyPI, add a pending trusted publisher: project `materials-project-mcp`, this repository,
    workflow `release.yml`, environment `pypi`.
-2. In the repository settings, create the environment `pypi` and add the secret `DOCKERHUB_TOKEN`.
+2. In the repository settings, create the environment `pypi`.
 3. Add the secret `MP_API_KEY`, which the weekly live check uses.
 
 For each release, set the version in `pyproject.toml` and `CITATION.cff`, run `uv lock`, date the entry

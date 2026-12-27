@@ -8,6 +8,7 @@ do it, and tick it in the same pull request. Items marked **[person]** need the 
   is not merged yet, branch from it. Never merge.
 - Tools are in `src/materials_project_mcp/tools/`, resources and prompts in `resources.py`.
 - Every tool needs an entry in `scripts/live_check.py` and passes it live before a commit.
+- `docs/tools.md` and `docs/accuracy.md` are generated: run `uv run python scripts/build_docs.py`.
 - Every number shown to a user needs a unit. Never return raw arrays or whole structures.
 - Never commit an API key, or ask for one in chat.
 

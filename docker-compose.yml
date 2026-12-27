@@ -1,8 +1,9 @@
+# Build with: docker compose build
 # Test your setup with: docker compose run --rm materials-project-mcp doctor
 # The server talks over standard input, so your MCP client starts it; "up" is not useful.
 services:
   materials-project-mcp:
-    image: benedict2002/materials-project-mcp:latest
+    image: materials-project-mcp
     build: .
     environment:
       - MP_API_KEY=${MP_API_KEY}

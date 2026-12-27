@@ -33,6 +33,8 @@ Phases are ordered by dependency. Each one ends when its exit test passes, not o
 
 ## Phase 1: Reliable
 
+**Status, December 2026:** done except publishing to PyPI. The table describes the problems as they were.
+
 Nothing new until what exists is correct.
 
 | Work | Detail |

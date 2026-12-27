@@ -66,8 +66,8 @@ M6 is separate from the product code, so it can start as soon as test patterns a
       field), and `get_insertion_electrodes` (passes a material ID as a battery ID).
 - [x] **0.3 Fix search and the three plots** (details in 2.2 and 2.3).
 - [x] **0.4 Add a live check script** that calls every tool: `scripts/live_check.py`.
-- [ ] **0.5 Rebuild and publish the Docker image**, which is built from the old pins, and
-      tag 0.1.1 **[person]**. Needs the team's Docker Hub login.
+- [ ] **0.5 Replace the Docker image [person].** Delete `benedict2002/materials-project-mcp` from Docker
+      Hub and build a new one. The repository no longer refers to the old image.
 
 Result, 27 December 2026: 23 of 23 tools pass the live check.
 
@@ -131,12 +131,14 @@ ten answers against the MP website. Release **0.2.0**.
 
 - [ ] **3.1 Publish to PyPI** from CI on a version tag. Check that the name is free first.
 - [x] **3.2 Add a `doctor` command** that checks the key, the network, and one query.
-- [ ] **3.3 Rebuild the Docker image** in CI on each release.
+- [ ] **3.3 Publish the new Docker image** once the team has built it, and add it to `docs/install.md`.
+      CI already checks that the image builds and starts.
 - [x] **3.4 Rewrite the README:** what it does with one screenshot, a one-minute install,
       five example questions, then reference. Fix the wrong paths.
 - [x] **3.5 Add** `CONTRIBUTING.md`, `CITATION.cff`, `CHANGELOG.md`, and issue templates.
-      3.1 and 3.3 are written (`release.yml`) but need the one-time setup in `CONTRIBUTING.md` **[person]**.
+      3.1 is written (`release.yml`) but needs the one-time setup in `CONTRIBUTING.md` **[person]**.
       After the first release, shorten the README command to `uvx materials-project-mcp`.
+- [x] **3.8 Documentation** in `docs/`: install, tutorials, accuracy, tool reference, developer guide.
 - [ ] **3.6 Archive on Zenodo** for a DOI, and list it in MCP directories.
 - [ ] **3.7 [person] Watch two newcomers install it** without helping them.
 
@@ -254,7 +256,7 @@ Release **0.6.0**.
 
 ## Start here
 
-As of 27 December 2026, M0 to M3 and most of M4 are in pull requests #21 to #26, to be merged in order.
+As of 27 December 2026, M0 to M3 and most of M4 are in pull requests #21 to #27, to be merged in order.
 
 Waiting for the team **[person]**: the release setup (3.1, 3.3), the expert checks (2.10, 4.7) and the XRD
 patterns for M6. Without those, the next items are 4.1, 4.2 and 4.9, which change existing tools, so ask first.

@@ -11,6 +11,7 @@
   prompts (`find_material_for`, `replace_material`, `plan_synthesis`, `analyse_material`).
 - `materials-project-mcp doctor`, which checks your key and connection.
 - Installation as a Python package.
+- Documentation in `docs/`: install guide, tutorials, accuracy, tool reference and developer guide.
 
 ### Changed
 - Every answer is a short table with units and notes on its limits, instead of raw data.
@@ -23,4 +24,5 @@
 - Failed calculations are left out of rankings and flagged in other answers.
 
 ### Removed
+- References to the outdated Docker image `benedict2002/materials-project-mcp`. Build your own for now.
 - The `materials_docs` resource, which never worked, and the `uniform` band structure option.
