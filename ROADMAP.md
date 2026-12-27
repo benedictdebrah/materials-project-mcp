@@ -1,15 +1,29 @@
 # Roadmap
 
-**Goal:** a research assistant that takes a materials question to an evidence-backed,
-reproducible answer, rather than a chat wrapper around a database.
+**Goal:** help a researcher go from a lab measurement to an evidence-backed answer:
 
-**First audience (proposed):** experimentalists who measure powder XRD patterns.
-They need this most: many do not write Python, and "what phase is in my sample?" is a
-frequent question. Battery researchers are the proposed second audience.
+> identify my sample → check its stability → compare its properties → suggest alternatives
 
-**Positioning:** the Materials Project (MP) ships its own MCP server in `mp-api`
-(search, fetch, phase diagrams). We do not compete on lookup. We build analysis,
-plots, the user's own data, and workflows on top of MP data.
+It stays an MCP server, used from Claude, VS Code Copilot, and other MCP clients.
+
+**First audience (proposed):** experimentalists who measure powder XRD patterns, many of
+whom do not write Python. Battery researchers are the proposed second audience.
+
+## What already exists (checked December 2026)
+
+From project pages and READMEs, except the official server, whose released code we also
+read. None has been run or tested by us.
+
+| Project | Covers | What it means for us |
+|---|---|---|
+| [Official MP server](https://docs.materialsproject.org/services/ml-and-ai-applications/mcp) (`mp-api`) | Search, fetch, phase diagrams | Do not compete on lookup |
+| [mcp-materials-server](https://github.com/HeshamFS/mcp-materials-server) | Comparison, phase diagrams, CIF, elastic search | These are expected basics, not selling points |
+| [Mat-AI](https://github.com/qingzhouhh/Mat-AI) | XRD matching, MP screening, comparison, literature | Closest to our workflow, and very new. Watch it |
+| [Profex-MCP](https://github.com/XinProf/Profex-MCP) | XRD matching and refinement through MCP | GPL-2.0: do not copy its code into this MIT project |
+| [Dara](https://github.com/CederGroupHub/dara) | Multi-phase XRD identification and refinement | Peer-reviewed and MIT: build on it |
+
+**How we stand out:** not by feature count, but by measured accuracy, sources on every
+number, easy setup, and real labs using it.
 
 Phases are ordered by dependency. Each one ends when its exit test passes, not on a date.
 
@@ -35,89 +49,106 @@ within five minutes of having an API key.
 
 ## Phase 2: Useful
 
+Only what the lab workflow needs once a phase has been identified.
+
 | Work | Example question |
 |---|---|
-| Multi-property screening | "Stable lead-free oxides with a 1.2–1.8 eV gap, ranked, as CSV" |
-| Phase diagrams and competing phases | "What does this decompose into?" |
-| Reaction energies and Pourbaix diagrams | "Is this stable in water at pH 7?" |
-| Side-by-side comparison | "Compare these three cathodes" |
+| Stability and competing phases | "Is this phase stable, and what would it decompose into?" |
+| Property summary and comparison | "Compare these three candidates" |
+| Screening for alternatives | "Similar stable, lead-free oxides with a 1.2–1.8 eV gap, as CSV" |
 | Provenance on every value | Unit, material ID, functional, DOI, and database version |
 | Automatic caveats | For example, PBE usually underestimates band gaps |
-| Notebook export | Reproduces the analysis without the assistant |
 
-Also reduce 23 narrow tools to roughly a dozen broader ones, so that the assistant picks
-the right one more often. For example, one `get_properties` tool replaces separate tools
-for elastic, dielectric, magnetic, and other data. Keep old names working for one release.
+Also merge the 23 narrow tools into roughly a dozen broader ones, so that the assistant
+picks the right one more often. For example, one `get_properties` tool replaces separate
+tools for elastic, dielectric, magnetic, and other data. Keep old names for one release.
 
 **Exit test:** five researchers outside the team each finish a real task from their own work.
 
-## Phase 3: Distinctive
+## Phase 3: Lab to answer (flagship)
 
-**3a. XRD phase matching (flagship)**
+We do **not** write our own XRD matcher.
 
-1. Read common pattern formats (`.xy`, `.csv`, `.xrdml`) and find the peaks.
-2. The user gives the elements that may be present; fetch those phases from MP.
-3. Simulate their patterns, score the matches, and overlay the best on the measured data.
-4. Report ranked candidates with peaks left unexplained, never a single "answer".
+1. **Prototype first.** Run Dara on experimental patterns with known phases, before
+   writing any MCP code.
+2. **Identify.** The user gives a pattern and the elements that may be present. Dara
+   returns ranked candidates.
+3. **Link to MP.** Dara can search experimental structures from the Crystallography Open
+   Database (COD). Match each identified structure to its MP entry by structure, not only
+   by formula, and say so when there is no good match.
+4. **Answer.** Run the Phase 2 tools on the result: stability, properties, alternatives.
+5. **Report.** Overlay plot, fit quality, unexplained peaks, sources, and a notebook that
+   reproduces the analysis.
 
-*Main risk:* DFT lattice parameters are typically off by a percent or so, which shifts
-peaks. Matching must allow the cell to scale. Mixtures, preferred orientation, and
-amorphous content are also hard. Prototype this on known patterns *before* building the
-interface, and stop or narrow it if the prototype fails.
+Always show several candidates and their fit quality, and say when the evidence is weak.
+Agents are known to over-trust weak fits.
 
 *Go/no-go (proposed):* the correct phase is in the top 3 for at least 80% of a set of
-single-phase experimental patterns.
+single-phase experimental patterns, **and** the correct MP entry is linked for most of them.
+If not, narrow the scope to the materials where it works, or stop.
 
-**3b. Bring your own structure:** upload a CIF; substitute, strain, or build supercells
-and slabs; find similar MP entries.
+*Known issues to settle in the prototype:*
 
-**3c. Machine-learned potentials:** relax structures and estimate stability with MACE or
-CHGNet. An optional install, because it is large and benefits from a GPU. Label results as
-model predictions, and check each model's licence before shipping it.
+- Dara downloads a separate program, BGMN, on first use. Check BGMN's licence and that it
+  runs on Windows, macOS, and Linux.
+- Dara has heavy dependencies (including Ray), so make it an optional install.
+- Refinement may take longer than an MCP client will wait. Plan for background jobs.
+- Mixtures, preferred orientation, and amorphous content are harder. Start with single phases.
 
-**3d. Simulation handoff:** VASP and Quantum ESPRESSO inputs using MP-compatible settings.
-
-**Exit test:** 3a meets its go/no-go target, and at least three labs use it on their own samples.
+**Exit test:** the go/no-go target is met, and at least three labs use it on their own samples.
 
 ## Phase 4: Widely used
 
+- **Tutorials**, one per real research task, and a guide to contributing tools.
 - **Battery pack:** voltage profiles, capacity, volume change, and electrode comparison.
-- **More databases** through OPTIMADE, always labelled by source. Energies from different
-  databases must not be mixed on one hull.
 - **Hosted version**, so users install nothing. Needs per-user API keys, privacy for
   uploaded data, funding for compute, and a check of MP's terms of use.
-- **Tutorials**, one per real research task, and a guide to contributing tools.
 
 **Exit test:** people the team has never spoken to use it monthly and contribute to it.
 
+## Later, if users ask
+
+- Editing your own structures: substitution, strain, supercells, and slabs.
+- Relaxation with machine-learned potentials (MACE, CHGNet), labelled as predictions.
+- VASP and Quantum ESPRESSO input files.
+- Pourbaix diagrams and reaction energies.
+- More databases through OPTIMADE. Never mix energies from different databases on one hull.
+
 ---
 
-## Benchmark and paper
+## Proving it works
 
-Start the benchmark in Phase 1 and grow it with each phase: about 50 real questions with
+Start a benchmark in Phase 1 and grow it with each phase: about 50 real questions with
 expert-checked answers, comparing an assistant with this server, with MP's official server,
-and with no tools.
+and with no tools. Publish the results, including the failures.
 
-Before submitting the current paper:
+## Publishing
 
-- Rerun the case studies after the Phase 1 fixes.
-- Discuss MP's official MCP server under related work.
-- Match claims to the code. The paper names `get_thermodynamic_stability`,
-  `get_dielectric_properties`, `get_elastic_tensor`, and `get_magnetic_properties`,
-  which do not exist under those names, and describes output schemas and rival phase
-  diagrams that are not implemented.
-- Correct the chemistry: Li2FeO3, LiFeO2, and Li5FeO4 are ternary oxides, not binary.
+**Software:** after Phase 1, make a tagged release on PyPI and archive it on Zenodo for a
+citable DOI.
+
+**Paper:** on hold. When it resumes, the options are:
+
+- A software paper in the Journal of Open Source Software. It looks for releases, public
+  issues or pull requests, evidence of research use, and disclosure of AI assistance.
+- A research paper built on the benchmark and the Phase 3 results. Harder, but stronger.
+
+The `paper.md` draft must first be brought in line with the code. It names tools that do not
+exist under those names (`get_thermodynamic_stability`, `get_dielectric_properties`,
+`get_elastic_tensor`, `get_magnetic_properties`), describes output schemas and rival phase
+diagrams that are not implemented, calls ternary oxides (Li2FeO3, LiFeO2, Li5FeO4) binary,
+and does not discuss MP's official server.
 
 ## Not planned
 
+- Our own XRD matching or refinement engine: we use Dara.
 - Our own chat interface: MCP clients already provide one.
 - Our own database or general-purpose model.
-- Running DFT for users: we prepare inputs, and their cluster runs them.
+- Running DFT for users.
 
 ## Open decisions
 
 1. **First audience:** XRD experimentalists (proposed) or battery researchers? If battery,
-   the battery pack swaps places with 3a. Phases 1 and 2 stay the same.
-2. **Paper timing:** submit after Phase 1 as a software paper, or after Phase 3a with the
-   benchmark and XRD results (proposed, as the stronger contribution)?
-3. **Test data:** who can supply experimental patterns with known phases for 3a?
+   the battery pack becomes Phase 3. Phases 1 and 2 stay nearly the same.
+2. **Test data:** who can supply experimental patterns with known phases? The Phase 3
+   prototype cannot start without them.
