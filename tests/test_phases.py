@@ -104,9 +104,18 @@ def test_answer(worker):
     assert "**Most likely: In2O3 + ZnO** (fit error Rwp 4.9%)" in text.text
     assert "| In2O3 | Ia-3 | mp-22598 | 56 wt% | 0.000 | - |" in text.text
     assert "| ZnO | 9.1 |" in text.text
-    assert "Unexplained" not in text.text
+    assert "Poorly explained" not in text.text
     assert "does not prove the answer" in text.text
     assert isinstance(image, ImageContent)
+
+
+def test_only_large_unexplained_peaks_are_shown(worker):
+    answer = json.loads(json.dumps(ANSWER))
+    answer["solutions"][0]["unexplained"] = [[33.31, 0.1], [40.04, 2.0]]
+    worker.files = {"result.json": json.dumps(answer)}
+    text = identify()[0].text
+    assert "40.0°" in text
+    assert "33.3°" not in text
 
 
 def test_metals_are_left_out_of_oxides_unless_asked_for(worker):
@@ -182,12 +191,15 @@ def test_without_the_extra_it_says_how_to_install_it(monkeypatch):
 
 
 def test_tasks_that_wait_for_other_tasks_do_not_block():
-    ray = local_ray.make_module(count=2)
+    ray = local_ray.make_module(count=2, waiting_tasks=["parent"])
     child = ray.remote(_double)
-    parents = [ray.remote(lambda n: sum(ray.get([child.remote(n), child.remote(n)]))).remote(n) for n in range(8)]
-    pending, results = parents, []
+
+    def parent(n):
+        return sum(ray.get([child.remote(n), child.remote(n)]))
+
+    pending, results = [ray.remote(parent).remote(n) for n in range(8)], []
     while pending:
-        done, pending = ray.wait(pending, timeout=5)
+        done, pending = ray.wait(pending, timeout=60)
         assert done, "blocked"
         results += ray.get(done)
     assert sorted(results) == [4 * n for n in range(8)]
@@ -197,8 +209,9 @@ def _double(n):
     return 2 * n
 
 
-def test_tasks_get_copies_and_pass_on_errors():
-    ray = local_ray.make_module()
+@pytest.mark.parametrize("waiting_tasks", [[], ["_append"]], ids=["process", "thread"])
+def test_tasks_get_copies_and_pass_on_errors(waiting_tasks):
+    ray = local_ray.make_module(count=1, waiting_tasks=waiting_tasks)
     data = [1]
     assert ray.get(ray.remote(_append).remote(data)) == [1, 2]
     assert data == [1]

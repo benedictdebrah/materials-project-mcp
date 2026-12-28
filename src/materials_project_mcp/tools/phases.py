@@ -173,8 +173,9 @@ def report(filename: str, job: Job, result: dict, elements: list[str], include_m
         ]
         for p in best["phases"]
     ]
-    top = max([intensity for _, intensity in best["unexplained"]], default=0)
-    unexplained = sorted(best["unexplained"], key=lambda peak: -peak[1])[:5]
+    # Smaller ones are common in right answers.
+    visible = [peak for peak in best["unexplained"] if peak[1] > 0.05 * max(result["plot"]["measured"])]
+    unexplained = sorted(visible, key=lambda peak: -peak[1])[:5]
     searched = f"Compared with {len(known)} structures made of {', '.join(elements)} that have been seen experimentally."
     warnings = [
         "Experimental tool. A good fit does not prove the answer: in our trial, wrong answers fitted as well as right "
@@ -197,8 +198,9 @@ def report(filename: str, job: Job, result: dict, elements: list[str], include_m
         + table(["Phases", "Rwp (%)"], [[formulas(s), num(s["rwp"], 1)] for s in solutions[1:]])
         if solutions[1:]
         else "No other combination fitted about as well.",
-        f"**Unexplained peaks** at 2θ = {', '.join(f'{x:.1f}°' for x, _ in unexplained)}. A phase or an element may be missing."
-        if top
+        f"**Poorly explained peaks** at 2θ = {', '.join(f'{x:.1f}°' for x, _ in unexplained)}. This can mean a missing phase or "
+        "element, but right answers had such peaks too in our trial."
+        if unexplained
         else "",
         searched,
         notes(*warnings),

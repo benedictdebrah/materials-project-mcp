@@ -94,7 +94,7 @@ def summarize(solution) -> dict:
 
 def search(folder: Path) -> dict:
     job = json.loads((folder / "job.json").read_text(encoding="utf-8"))
-    local_ray.replace_ray()
+    local_ray.replace_ray(setup=skip_plot_markers)
     install_bgmn()
     skip_plot_markers()
 
@@ -133,6 +133,7 @@ def main(folder: Path) -> None:
     partial = folder / "result.partial"
     partial.write_text(json.dumps(result), encoding="utf-8")
     partial.rename(folder / "result.json")
+    os._exit(0)  # do not wait for the processes that Dara used; they stop with this one
 
 
 if __name__ == "__main__":

@@ -52,7 +52,7 @@ the file name and the answer.
 | Estimated amount | Share by weight of the named phases only. Amorphous material is not counted |
 | Rwp | How far the fit is from the measurement. Low is better, but **a low value does not prove the answer** |
 | Other answers that fit | Combinations that fit nearly as well. Rule them out with what you know |
-| Unexplained peaks | Peaks that no named phase explains, which can mean a missing phase or element |
+| Poorly explained peaks | Peaks the fit misses by more than 5% of the strongest one. They can mean a missing phase or element |
 
 Check the plot too: the difference line should be nearly flat. Then ask whether the phases make sense for how the sample was
 made.
@@ -88,11 +88,13 @@ The finished tool also leaves out alloys, and does not use Ray (see below).
 |---|---|
 | Computed unit cells differ slightly from real ones, so with a 1% tolerance correct phases were missed | Allowed 3%. Three-phase mixtures went from 4 to 7 of 10 |
 | Metals and a carbide were named in oxide powders | Left them out of samples that contain oxygen, unless asked for. The answer says so |
+| Unexplained peaks do not tell right from wrong: three right answers had larger ones than both wrong answers | Only large ones are shown, with this warning |
+| BGMN froze on Windows, because it shared an input channel with the search process | It gets its own. The tests now run Dara on Windows, macOS and Linux |
 | A good fit does not prove the answer: wrong answers had an Rwp of 6% and 11%, right ones 5-18% | Every answer says this and lists other combinations |
 | Amounts were typically within 4 percentage points of the weighed ones, but up to 14 off | They are shown as estimates |
 | Every fit fails with NumPy 2.4 and later, and Dara then stops with "division by zero" | The extra asks for an older NumPy, and the message says what went wrong |
 | Dara finds the peaks of the same pattern again for every candidate, only to mark them in plots | Left out: 125 s instead of 504 s on one sample, with the same answer |
-| Dara uses Ray, which on Linux opened ports on every network address and runs code it is sent | Replaced by threads in the search process. No ports are open, and it starts faster |
+| Dara uses Ray, which on Linux opened ports on every network address and runs code it is sent | Replaced by Python's own processes, so no ports are open. It is as fast |
 | Dara downloads BGMN once for every process at the same time, and not the version for Apple processors | We download it once, for the right system |
 | A search can take minutes, but assistants often give up on a tool after one | It runs in its own process. The tool answers "still running" within 45 s, and asking again gives the result |
 
