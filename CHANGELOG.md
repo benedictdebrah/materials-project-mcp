@@ -3,6 +3,7 @@
 ## 0.3.0 (not released yet)
 
 ### Added
+- `identify_phases` (experimental), which names the phases in a measured XRD pattern. It needs the optional `xrd` extra.
 - `export_notebook`, which saves an analysis as a Jupyter notebook.
 - Nine tools: `screen_materials`, `find_alternatives`, `compare_materials`, `identify_structure`,
   `get_phase_diagram`, `get_pourbaix_diagram`, `get_synthesis_recipes`, `describe_structure` and

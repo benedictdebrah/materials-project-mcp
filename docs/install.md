@@ -90,6 +90,11 @@ Then try the [tutorials](tutorials.md).
 uvx --refresh --from git+https://github.com/benedictdebrah/materials-project-mcp materials-project-mcp doctor
 ```
 
+## Add XRD phase identification
+
+Naming the phases in a measured XRD pattern is an optional extra of about 1 GB. See
+[how to set it up](phase-identification.md#set-it-up).
+
 ## Other ways to run it
 
 ### From a clone
@@ -145,6 +150,7 @@ Run the `doctor` command from step 1 first.
 | "rejected the API key" | Copy the key again from the Materials Project website. Keys have 32 characters |
 | "limiting requests" | Wait a minute, then ask for fewer materials at once |
 | "is not a Materials Project ID" | IDs look like mp-149. Ask the assistant to search for the formula first |
+| "The phase search failed" | The message says why. Check that every element is listed and that the file opens in other XRD software |
 | "No ... data found" | That property has not been computed for this material. Another polymorph may have it |
 
 Still stuck? [Open an issue](https://github.com/benedictdebrah/materials-project-mcp/issues).

@@ -23,12 +23,13 @@ assistant  ←  short markdown + PNG images
 | `formatting.py`, `plotting.py` | Tables, units and notes; figures to images |
 | `resources.py` | Guides, material resources and prompts |
 | `notebook.py` | Exported notebooks, and the `run` function they use |
+| `phase_worker.py` | The process that runs Dara for `tools/phases.py` |
 | `doctor.py` | Setup check |
 
 ## What `@tool` does
 
 - Runs the function in a thread, so a slow download does not block other requests.
-- Caches answers for one hour. Errors are not cached.
+- Caches answers for one hour, unless you write `@tool(cached=False)`. Errors are not cached.
 - Turns exceptions into messages that say what to do next.
 - Keeps the plain function in `app.functions`, which notebooks call.
 
@@ -40,6 +41,9 @@ assistant  ←  short markdown + PNG images
 - **Some stored values are failed calculations,** such as moduli of millions of GPa. See `analysis/plausibility.py`.
 - **matplotlib is shared between threads.** Only draw inside `with plotting():`.
 - **Standard output carries the protocol.** A stray `print` breaks the connection. Use `logging`.
+- **Dara never meets Ray.** `analysis/local_ray.py` stands in for it. If a new Dara version uses more of Ray, the tests
+  that run Dara fail, and the missing function has to be added there.
+- **The lock file has an older NumPy** than users without the `xrd` extra get, because Dara needs it.
 - **Heavy libraries load late.** Import `mp_api` and `pymatgen` inside functions, so the server starts in under 2 s.
 
 ## Tests
@@ -47,10 +51,12 @@ assistant  ←  short markdown + PNG images
 | Command | What it covers |
 |---|---|
 | `uv run pytest --block-network` | Logic, recorded API responses, and that these docs match the code |
+| `uv run pytest tests/test_phases.py` | Phase identification with Dara itself. Needs `uv sync --extra xrd` |
 | `uv run python scripts/live_check.py` | Every tool against the live API. Needs a key |
 | `uv run python scripts/smoke_test.py COMMAND` | An installed server, over a real MCP connection |
 
-CI runs the first and third on every pull request, and the second weekly.
+CI runs all of them on every pull request, except the live check, which runs weekly. It runs phase identification on
+Linux, Windows and macOS.
 
 ## Documentation
 

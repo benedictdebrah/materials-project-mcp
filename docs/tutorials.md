@@ -1,12 +1,13 @@
 # Tutorials
 
-Four research questions, with real answers from Materials Project database 2026.09.28. Your assistant's wording will
+Five research questions, with real answers from Materials Project database 2026.09.28. Your assistant's wording will
 differ, and values can change in later database versions. Tables are shortened.
 
 - [Replace a toxic element](#1-replace-a-toxic-element)
 - [Compare battery cathodes](#2-compare-battery-cathodes)
 - [Plan and check a synthesis](#3-plan-and-check-a-synthesis)
 - [Predict what happens in water](#4-predict-what-happens-in-water)
+- [Find out what is in a powder](#5-find-out-what-is-in-a-powder)
 
 ## 1. Replace a toxic element
 
@@ -98,6 +99,28 @@ At pH 2 and 0 V the answer changes to dissolved Fe²⁺.
 - The potential is against the standard hydrogen electrode (SHE). Convert yours first if you measured against another
   reference.
 - This is equilibrium. It says what should form, not how fast, and a dense oxide layer can protect the metal.
+
+## 5. Find out what is in a powder
+
+This needs the [optional extra](phase-identification.md#set-it-up). The pattern is
+[in this repository](../tests/data/zno-in2o3.xrdml), so you can repeat it.
+
+> The pattern in /home/me/zno-in2o3.xrdml is from a powder made in air. It can contain Zn, In and O. Which phases are in it?
+
+The assistant uses `identify_phases` and answers in about half a minute:
+
+| Formula | Space group | ID | Estimated amount |
+|---|---|---|---|
+| In2O3 | Ia-3 | mp-22598 | 56 wt% |
+| ZnO | P6_3mc | mp-2133 | 44 wt% |
+
+![Measured and fitted pattern of a ZnO and In2O3 powder](phases-zno-in2o3.png)
+
+**What to take from this**
+- Both phases are right. The powder was weighed as 60% In2O3 and 40% ZnO, so the amounts are 4 percentage points off.
+- The difference line at the bottom is nearly flat, so little is left unexplained.
+- This is an easy case with two phases. Read [how it was tested](phase-identification.md#how-we-tested-it) before you rely on
+  an answer for a harder sample.
 
 ## Get better answers
 
