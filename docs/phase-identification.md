@@ -75,7 +75,7 @@ Polymorphs were not checked separately, because the dataset does not name them.
 | Typical time, on 4 processor cores | 105 s | 93 s* | 77 s* | being measured |
 | Slowest sample | 34 minutes | Stopped after more than an hour, counted as wrong | 7 minutes* | being measured |
 
-\* These two trials reused the peak positions found in the first one, which saves 20-50 s per sample. The last column is
+\* These two trials reused the peak positions found in the first one, which saves 2-30 s for most samples and 142 s for one. The last column is
 what you can expect.
 
 The finished tool also leaves out alloys, and does not use Ray (see below).
