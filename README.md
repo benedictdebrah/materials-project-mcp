@@ -159,8 +159,29 @@ Every pull request is tested automatically. Results from 28 December 2026:
 There are three kinds of test:
 
 - **Offline tests** use recorded Materials Project answers, so they give the same result every time
-- **Live tests** call every tool on the real database. They run weekly once the repository has an API key
+- **Live tests** call every tool on the real database. They run every Monday
 - **Installation tests** install the package and the Docker image and connect to them as an assistant would
+
+### Trial: naming the phases in a measured XRD pattern
+
+This is not a feature yet. We are testing [Dara](https://github.com/CederGroupHub/dara), a free phase identification
+tool, with Materials Project structures. We used the measured patterns of 20 powder mixtures of known content that come
+with Dara, and gave it only the elements in each sample:
+
+| Measure | Result |
+|---|---|
+| Samples with every phase right and none extra | 13 of 20 (two-phase mixtures 9 of 10, three-phase 4 of 10) |
+| Phases found | 44 of 50 |
+| Samples where it named a phase that was not there | 3 of 20 |
+| Time per sample, on 4 processor cores | 105 s typical, 34 minutes for the slowest |
+
+Problems met so far:
+
+| Challenge | What we did |
+|---|---|
+| Every fit failed with the newest NumPy | Used NumPy below 2.4 |
+| The same slow step was repeated for every candidate structure | Did it once: 125 s instead of 504 s on one sample, with the same answer |
+| Phases are missed or misnamed, mostly in three-phase mixtures | Open. We are testing whether small errors in computed unit cells are the cause |
 
 **Not measured yet:** how often assistants read the answers correctly, how the answers compare with experiments, and
 installation on Windows and macOS.
