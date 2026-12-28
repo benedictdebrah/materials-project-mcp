@@ -23,9 +23,19 @@ def fail(folder: Path, message: str) -> None:
     os._exit(1)  # sys.exit would wait for the threads
 
 
-def stop_with_the_server(folder: Path) -> None:
+def take_over_stdin() -> int:
+    """Keep standard input for ourselves, and give BGMN an empty one. On Windows, sharing it makes BGMN hang."""
+    ours = os.dup(0)
+    empty = os.open(os.devnull, os.O_RDONLY)
+    os.dup2(empty, 0)
+    os.close(empty)
+    return ours
+
+
+def stop_with_the_server(folder: Path, stdin: int) -> None:
     """The server holds our standard input open, so it closes even if the server is killed."""
-    sys.stdin.read()
+    while os.read(stdin, 1024):
+        pass
     fail(folder, "The server stopped.")
 
 
@@ -105,7 +115,7 @@ def search(folder: Path) -> dict:
 
 
 def main(folder: Path) -> None:
-    threading.Thread(target=stop_with_the_server, args=(folder,), daemon=True).start()
+    threading.Thread(target=stop_with_the_server, args=(folder, take_over_stdin()), daemon=True).start()
     limit = threading.Timer(TIME_LIMIT, fail, (folder, f"Stopped after {TIME_LIMIT // 60} minutes without an answer."))
     limit.daemon = True
     limit.start()

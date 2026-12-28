@@ -218,7 +218,10 @@ def _append(items):
 def test_dara_names_both_phases_of_a_real_mixture(database):
     content = PATTERN.read_bytes()
     job = phases.start(content, ".xrdml", ["In", "O", "Zn"], False, "Cu", phases.DEFAULT_INSTRUMENT)
-    job.process.wait(600)
+    try:
+        job.process.wait(300)
+    except subprocess.TimeoutExpired:
+        job.stop()
     result = job.path / "result.json"
     assert result.exists(), (job.path / "log.txt").read_text(errors="replace")[-3000:]
     best = json.loads(result.read_text())["solutions"][0]
