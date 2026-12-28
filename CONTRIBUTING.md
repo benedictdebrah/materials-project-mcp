@@ -20,7 +20,9 @@ uv sync
 ```bash
 uv run ruff check .                      # lint
 uv run pytest --block-network            # offline tests, with recorded responses
-uv run python scripts/live_check.py      # every tool, live (needs MP_API_KEY)
+uv sync --extra xrd                      # adds phase identification (about 1 GB)
+uv run pytest tests/test_phases.py       # phase identification with Dara itself
+uv run python scripts/live_check.py      # every tool, live (needs MP_API_KEY and the xrd extra)
 ```
 
 To try tools by hand, run `uv run mcp dev server/server.py`, which opens the MCP Inspector.
