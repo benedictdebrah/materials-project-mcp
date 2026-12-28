@@ -168,18 +168,21 @@ This is not a feature yet. We are testing [Dara](https://github.com/CederGroupHu
 tool, with Materials Project structures. We used the measured patterns of 20 powder mixtures of known content that come
 with Dara, and gave it only the elements in each sample:
 
-| Measure | Unit cell may differ by 1% | By 3% |
-|---|---|---|
-| Samples with every phase right and none extra | 13 of 20 | 15 of 20 |
-| Two-phase mixtures | 9 of 10 | 8 of 10 |
-| Three-phase mixtures | 4 of 10 | 7 of 10 |
-| Phases found | 44 of 50 | 46 of 50 |
-| Samples where it named a phase that was not there | 3 of 20 | 4 of 20 |
-| Typical time per sample, on 4 processor cores | 105 s | 93 s |
-| Slowest sample | 34 minutes | Stopped after more than an hour, counted as wrong |
+| Measure | Unit cell may differ by 1% | By 3% | By 3%, without metals and carbides |
+|---|---|---|---|
+| Samples with every phase right and none extra | 13 of 20 | 15 of 20 | 18 of 20 |
+| Two-phase mixtures | 9 of 10 | 8 of 10 | 10 of 10 |
+| Three-phase mixtures | 4 of 10 | 7 of 10 | 8 of 10 |
+| Phases found | 44 of 50 | 46 of 50 | 48 of 50 |
+| Samples where it named a phase that was not there | 3 of 20 | 4 of 20 | 2 of 20 |
+| Typical time per sample, on 4 processor cores | 105 s | 93 s | 77 s |
+| Slowest sample | 34 minutes | Stopped after more than an hour, counted as wrong | 7 minutes |
 
-Our target before building a feature is 80%. These mixtures were used to choose the settings, so other samples may
-score lower.
+This passes our target of 80%, with two cautions:
+
+- These same mixtures were used to choose the settings, so other samples may score lower.
+- A good fit does not prove the answer. The two wrong answers fitted as well as many right ones (Rwp of 6% and 11%,
+  against 5-18% for the right ones).
 
 Problems met so far:
 
@@ -188,8 +191,9 @@ Problems met so far:
 | Every fit failed with the newest NumPy | Used NumPy below 2.4 |
 | The same slow step was repeated for every candidate structure | Did it once: 125 s instead of 504 s on one sample, with the same answer |
 | Phases were missed, because computed unit cells differ slightly from real ones | Allowed a 3% difference instead of 1%. Three-phase mixtures improved from 4 to 7 of 10 |
-| Metals and a carbide are named in oxide powders | Open. We are testing leaving them out |
-| One sample takes more than an hour | Open |
+| Metals and a carbide were named in oxide powders | Left them out, which suits samples made in air. The answer has to say so |
+| One sample took more than an hour | With metals and carbides left out it takes 7 minutes |
+| Extra titanium compounds are named in two mixtures with TiO2 and NiO | Open |
 
 **Not measured yet:** how often assistants read the answers correctly, how the answers compare with experiments, and
 installation on Windows and macOS.
