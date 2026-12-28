@@ -9,6 +9,8 @@ Ask your AI assistant about materials, and get answers you can check.
 - [Features](#features)
 - [How to use it](#how-to-use-it)
 - [Previous version and now](#previous-version-and-now)
+- [Challenges and how we solved them](#challenges-and-how-we-solved-them)
+- [Tests and results](#tests-and-results)
 - [How far to trust the answers](#how-far-to-trust-the-answers)
 - [Documentation](#documentation)
 
@@ -130,6 +132,38 @@ current version (0.3) is a rebuild.
 
 Settings from the previous version that start `server/server.py` still work. The old Docker image does not have these
 changes. See the [changelog](https://github.com/benedictdebrah/materials-project-mcp/blob/main/CHANGELOG.md) for details.
+
+## Challenges and how we solved them
+
+| Challenge | What we did |
+|---|---|
+| The Materials Project changed its material IDs and data layouts, and 16 of 23 tools stopped working | Moved to the current libraries, and added a test of every tool on the live database to catch the next change |
+| Search left out every stable material. A search for Li, Fe, P and O gave 769 results without LiFePO4 | Removed the hidden filter. The same search gave 780, with the 11 stable ones first |
+| Any text was accepted as a material ID: `foo` returned the data of a real, unrelated material | Every ID is checked first, and wrong ones are refused |
+| The database holds some failed calculations, such as moduli of millions of GPa | Impossible values are left out of rankings, or flagged |
+| Raw data flooded the assistant, and plots did not reach it | Answers are short tables with units, and plots are sent as images |
+| Values computed with different methods were easy to mix up | Answers name the method, and comparisons warn when methods differ |
+| About 190 packages were fixed to exact versions, which made installing and updating hard | Only the packages the server uses directly are listed |
+
+## Tests and results
+
+Every pull request is tested automatically. Results from 28 December 2026:
+
+| Measure | First version | Now |
+|---|---|---|
+| Tools that work on live data | 7 of 23 | 33 of 33 |
+| Automatic tests | None | 105, all passing |
+| Stable materials found in the Li-Fe-P-O search | 0 of 11 | 11 of 11 |
+| Time for a tool to answer | Not measured | 1.3 s typical, 13 s for the slowest |
+
+There are three kinds of test:
+
+- **Offline tests** use recorded Materials Project answers, so they give the same result every time
+- **Live tests** call every tool on the real database. They run weekly once the repository has an API key
+- **Installation tests** install the package and the Docker image and connect to them as an assistant would
+
+**Not measured yet:** how often assistants read the answers correctly, how the answers compare with experiments, and
+installation on Windows and macOS.
 
 ## How far to trust the answers
 
