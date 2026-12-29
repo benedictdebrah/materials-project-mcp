@@ -2,7 +2,7 @@
 
 # Tool reference
 
-All 33 tools. You do not need to know their names: ask your question, and the assistant picks the tools. This page is for checking what is possible.
+All 34 tools. You do not need to know their names: ask your question, and the assistant picks the tools. This page is for checking what is possible.
 
 - [Start from a question](#start-from-a-question)
 - [Find and describe](#find-and-describe)
@@ -22,6 +22,21 @@ Match your own crystal structure, from a CIF or POSCAR, to materials in the data
 |---|---|---|---|
 | `structure` | text | **required** | The full text of a CIF or POSCAR file. |
 | `file_format` | `cif` or `poscar` | `cif` | Format of the text. |
+
+### identify_phases
+
+Name the phases in a measured powder XRD pattern, including mixtures. Experimental.
+
+Takes 1 to 10 minutes. If the answer is "still running", call again with the same inputs to get the result.
+Ask the user which elements the sample can contain, and never guess them from the file name.
+
+| Input | Type | Default | Meaning |
+|---|---|---|---|
+| `pattern_file` | text | **required** | Full path of the measured pattern on this computer: .xy (2θ and intensity), .xrdml, .raw or .rasx. |
+| `elements` | list of text | **required** | Every element that may be in the sample, e.g. ['Li', 'Fe', 'P', 'O']. Include O, C and H if oxides, carbonates or hydroxides are possible. |
+| `include_metals` | yes/no | no | Also try pure elements, alloys and carbides in a sample that contains oxygen. |
+| `radiation` | `Cu` or `Co` or `Cr` or `Fe` or `Mo` | `Cu` | X-ray tube of the diffractometer. |
+| `instrument` | text | `Aeris-fds-Pixcel1d-Medipix3` | Dara's name for the diffractometer. A wrong name returns the full list. |
 
 ### screen_materials
 

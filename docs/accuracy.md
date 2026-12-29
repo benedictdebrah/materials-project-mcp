@@ -12,6 +12,7 @@ Use them to choose what to study, not as measurements.
 | Energy above hull | Good for ranking phases of similar chemistry | Differences of a few tens of meV/atom are within the error |
 | Elastic moduli | Often within about 15% of experiment [1] | Failed calculations give impossible values |
 | Magnetic ordering | Often only the ferromagnetic state was tried | The real ground state can be antiferromagnetic |
+| Phases named from a measured XRD pattern | Often right for mixtures of two phases, less so for three | Experimental. A good fit does not prove the answer |
 | Simulated XRD | Good for identifying phases | Peaks shift with the lattice error; no texture or peak widths |
 | Battery voltage | Good for comparing materials | Capacity is the theoretical limit |
 

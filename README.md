@@ -43,12 +43,12 @@ It is for:
 
 ## Features
 
-33 tools, which your assistant picks for you:
+34 tools, which your assistant picks for you:
 
 | Topic | What you can do |
 |---|---|
 | Choose a material | Screen by several properties, find replacements, compare side by side |
-| Know your sample | Match a CIF file, simulate XRD and X-ray absorption, describe the structure |
+| Know your sample | Name the phases in a measured XRD pattern (experimental), match a CIF file, simulate XRD and X-ray absorption, describe the structure |
 | Stability | Energy above hull, phase diagrams, Pourbaix diagrams, phonons |
 | Properties | Electronic, elastic, magnetic, dielectric, piezoelectric |
 | Applications | Battery electrodes, thin-film substrates, surfaces and crystal shapes |
@@ -109,9 +109,11 @@ Ask in your own words. You do not need to know the tools or any material IDs:
 - *Compare LiFePO4, LiCoO2 and LiMn2O4 as battery cathodes.*
 - *How do people make LiFePO4, and which XRD peaks would show that it worked?*
 - *At which pH and potential does iron rust?*
+- *My XRD pattern is in this file, and the sample contains Zn, In and O. Which phases are in it?* This one needs an
+  [optional extra](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/phase-identification.md#set-it-up).
 
 For better answers, name the polymorph or space group if you know it, and ask for the material ID with every value. The
-[tutorials](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tutorials.md) work through four questions with real answers.
+[tutorials](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tutorials.md) work through five questions with real answers.
 
 ## Previous version and now
 
@@ -121,8 +123,8 @@ current version (0.3) is a rebuild.
 
 | | Previous version (0.1) | Now (0.3) |
 |---|---|---|
-| Tools | 23, for looking up one kind of data at a time | 33, adding tools to screen, compare, replace, identify and make materials |
-| Working with current Materials Project data | 7 of 23 | All 33 |
+| Tools | 23, for looking up one kind of data at a time | 34, adding tools to screen, compare, replace, identify and make materials |
+| Working with current Materials Project data | 7 of 23 | All 34 |
 | Answers | Often raw data, up to tens of thousands of characters | Short tables and plots with units and notes |
 | Wrong material ID | Could return the data of an unrelated material | Refused, with advice on how to find the right one |
 | Searching | Hid stable materials unless told otherwise | Shows all matches, most stable first |
@@ -143,6 +145,8 @@ changes. See the [changelog](https://github.com/benedictdebrah/materials-project
 | The database holds some failed calculations, such as moduli of millions of GPa | Impossible values are left out of rankings, or flagged |
 | Raw data flooded the assistant, and plots did not reach it | Answers are short tables with units, and plots are sent as images |
 | Values computed with different methods were easy to mix up | Answers name the method, and comparisons warn when methods differ |
+| Correct phases were missed in XRD patterns, because computed unit cells differ slightly from real ones | Allowed a 3% difference. Three-phase mixtures went from 4 to 7 of 10 |
+| Ray, a program that Dara uses, opened network ports on every address of the computer | Replaced it, so no ports are open |
 | About 190 packages were fixed to exact versions, which made installing and updating hard | Only the packages the server uses directly are listed |
 
 ## Tests and results
@@ -151,19 +155,37 @@ Every pull request is tested automatically. Results from 28 December 2026:
 
 | Measure | First version | Now |
 |---|---|---|
-| Tools that work on live data | 7 of 23 | 33 of 33 |
-| Automatic tests | None | 105, all passing |
+| Tools that work on live data | 7 of 23 | 34 of 34 |
+| Automatic tests | None | 131, all passing |
 | Stable materials found in the Li-Fe-P-O search | 0 of 11 | 11 of 11 |
-| Time for a tool to answer | Not measured | 1.3 s typical, 13 s for the slowest |
+| Time for a tool to answer | Not measured | 1.3 s typical, 13 s for the slowest, apart from naming phases |
 
-There are three kinds of test:
+There are four kinds of test:
 
 - **Offline tests** use recorded Materials Project answers, so they give the same result every time
-- **Live tests** call every tool on the real database. They run weekly once the repository has an API key
+- **Live tests** call every tool on the real database. They run every Monday
+- **Phase identification tests** run the search on a measured pattern on Linux, Windows and macOS
 - **Installation tests** install the package and the Docker image and connect to them as an assistant would
 
+### Naming phases in an XRD pattern
+
+This newest tool is experimental. We tested it on the measured patterns of 20 powder mixtures of known content, which come
+with [Dara](https://github.com/CederGroupHub/dara), the program it is built on:
+
+| Measure | First trial | Finished tool |
+|---|---|---|
+| Samples with every phase right and none extra | 13 of 20 | 18 of 20 |
+| Two-phase mixtures | 9 of 10 | 10 of 10 |
+| Three-phase mixtures | 4 of 10 | 8 of 10 |
+| Typical time per sample, on 4 processor cores | 105 s | 131 s, while the computer ran about 45% slower |
+| Slowest sample | 34 minutes | 6 minutes |
+
+These mixtures were also used to choose the settings, so your samples may score lower. A good fit does not prove the
+answer. All results and findings are in the
+[phase identification guide](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/phase-identification.md).
+
 **Not measured yet:** how often assistants read the answers correctly, how the answers compare with experiments, and
-installation on Windows and macOS.
+using the server inside an assistant on Windows and macOS.
 
 ## How far to trust the answers
 
@@ -178,7 +200,8 @@ Stuck, or an answer looks wrong? [Open an issue](https://github.com/benedictdebr
 ## Documentation
 
 - [Install guide](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/install.md), with fixes for common problems
-- [Tutorials](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tutorials.md): four research questions worked through with real answers
+- [Tutorials](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tutorials.md): five research questions worked through with real answers
+- [Name the phases in an XRD pattern](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/phase-identification.md): set it up, use it, and how we tested it
 - [How far to trust the values](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/accuracy.md)
 - [Tool reference](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/tools.md)
 - [How the code works](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/developers.md)

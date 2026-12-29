@@ -15,8 +15,8 @@ GENERATED = "<!-- Made by scripts/build_docs.py. Do not edit by hand. -->\n\n"
 
 GROUPS = {
     "Start from a question": [
-        "identify_structure", "screen_materials", "find_alternatives", "compare_materials", "get_synthesis_recipes",
-        "export_notebook",
+        "identify_structure", "identify_phases", "screen_materials", "find_alternatives", "compare_materials",
+        "get_synthesis_recipes", "export_notebook",
     ],
     "Find and describe": [
         "search_materials", "get_structure_by_id", "describe_structure", "get_phase_diagram", "get_pourbaix_diagram",

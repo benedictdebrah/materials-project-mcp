@@ -11,6 +11,7 @@ from materials_project_mcp.tools import (  # noqa: F401  (importing registers th
     electrodes,
     electronic,
     export,
+    phases,
     phonon,
     properties,
     references,

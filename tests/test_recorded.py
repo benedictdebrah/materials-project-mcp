@@ -12,6 +12,7 @@ pytestmark = pytest.mark.vcr
 
 # Only the live check covers these.
 LIVE_ONLY = {
+    "identify_phases",  # runs Dara, see test_phases.py
     "get_charge_density_by_id",  # several MB
     "get_ion_reference_data_for_chemsys",  # requested in a random order that cannot be replayed
     "get_pourbaix_diagram",  # uses the same ion data

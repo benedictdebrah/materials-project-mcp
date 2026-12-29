@@ -1,6 +1,6 @@
 """Call every tool against the live Materials Project API and check the answers.
 
-Needs MP_API_KEY. Run with: uv run python scripts/live_check.py [--save FOLDER] [tool ...]
+Needs MP_API_KEY and the xrd extra (uv sync --extra xrd). Run with: uv run python scripts/live_check.py [--save FOLDER] [tool ...]
 """
 
 import asyncio
@@ -36,6 +36,9 @@ _atom_site_occupancy
 Na1 Na 0 0 0 1
 Cl1 Cl 0.5 0.5 0.5 1
 """
+
+# A measured pattern of a powder made from ZnO and In2O3.
+PATTERN = Path(__file__).parent.parent / "tests" / "data" / "zno-in2o3.xrdml"
 
 # tool name -> (arguments, things the answer must contain)
 CHECKS = {
@@ -76,6 +79,7 @@ CHECKS = {
     "get_pourbaix_diagram": ({"elements": ["Fe"], "ph": 2, "potential": 0}, [IMAGE, "Fe[+2]", "V vs SHE"]),
     "get_piezoelectric_data": ({"material_id": "mp-5020"}, ["4.54 C/m²"]),
     "identify_structure": ({"structure": ROCK_SALT}, ["Match found", "mp-22862", "Fm-3m"]),
+    "identify_phases": ({"pattern_file": str(PATTERN), "elements": ["Zn", "In", "O"]}, [IMAGE, "In2O3 + ZnO**", "mp-2133"]),
     "describe_structure": ({"material_id": "mp-19017"}, ["octahedra", "Å"]),
     "get_synthesis_recipes": ({"formula": "LiFePO4"}, ["Fe", "°C", "https://doi.org/"]),
 }
@@ -89,14 +93,20 @@ def save(name: str, content) -> None:
             (save_to / f"{name}.md").write_text(item.text)
 
 
+async def call(name: str, args: dict):
+    result = await mcp.call_tool(name, args)
+    return result[0] if isinstance(result, tuple) else result
+
+
 async def check(name: str) -> str | None:
     """Return None if the tool answers as expected, otherwise the problem."""
     args, expected = CHECKS[name]
     try:
-        result = await mcp.call_tool(name, args)
+        content = await call(name, args)
+        while "Still running" in getattr(content[0], "text", ""):
+            content = await call(name, args)
     except Exception as e:
         return f"{type(e).__name__}: {str(e)[:300]}"
-    content = result[0] if isinstance(result, tuple) else result
     if save_to:
         save(name, content)
     text = "\n".join(c.text for c in content if isinstance(c, TextContent))

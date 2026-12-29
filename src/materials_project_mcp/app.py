@@ -22,7 +22,7 @@ Tools for materials science research, using the Materials Project (MP) database.
 - One formula often has several polymorphs. The most stable one is listed first, but check
   the space group matches what the user means.
 - To choose a material for a purpose use screen_materials, then compare_materials. If the user
-  has their own CIF, start with identify_structure.
+  has their own CIF, start with identify_structure. If they have a measured XRD pattern, use identify_phases.
 - The resource materials://guide/accuracy says how far each kind of value can be trusted.
 - Values are computed with density functional theory (DFT), usually at 0 K, unless a tool
   says otherwise. Repeat the notes a tool gives when they affect the user's conclusion.
@@ -63,19 +63,22 @@ cache = _Cache()
 functions = {}  # tool name -> the plain function, for use outside MCP
 
 
-def tool(fn):
+def tool(fn=None, *, cached=True):
     """
     Register a blocking function as an MCP tool.
 
     The function runs in a thread, so a slow download does not hold up other requests.
     Errors are turned into messages that say what to do next.
+    Use `@tool(cached=False)` if the same question can get a different answer a moment later.
     """
+    if fn is None:
+        return functools.partial(tool, cached=cached)
 
     @functools.wraps(fn)
     async def wrapper(**kwargs):
         key = (fn.__name__, repr(sorted(kwargs.items())))
-        if (cached := cache.get(key)) is not None:
-            return cached
+        if cached and (answer := cache.get(key)) is not None:
+            return answer
         started = time.monotonic()
         try:
             result = await anyio.to_thread.run_sync(functools.partial(fn, **kwargs))
@@ -85,7 +88,8 @@ def tool(fn):
             logger.exception("%s failed", fn.__name__)
             raise ToolError(explain_error(error)) from error
         logger.info("%s took %.1f s", fn.__name__, time.monotonic() - started)
-        cache.put(key, result)
+        if cached:
+            cache.put(key, result)
         return result
 
     functions[fn.__name__] = fn

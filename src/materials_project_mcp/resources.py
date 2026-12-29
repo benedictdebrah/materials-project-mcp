@@ -19,6 +19,7 @@ Use them to choose what to study, not as measurements.
 | Energy above hull | Good for ranking phases of similar chemistry | Differences of a few tens of meV/atom are within the error |
 | Elastic moduli | Often within about 15% of experiment [1] | Failed calculations give impossible values |
 | Magnetic ordering | Often only the ferromagnetic state was tried | The real ground state can be antiferromagnetic |
+| Phases named from a measured XRD pattern | Often right for mixtures of two phases, less so for three | Experimental. A good fit does not prove the answer |
 | Simulated XRD | Good for identifying phases | Peaks shift with the lattice error; no texture or peak widths |
 | Battery voltage | Good for comparing materials | Capacity is the theoretical limit |
 
@@ -50,6 +51,7 @@ TOOLS = """# Which tool answers which question
 | What could replace this material? | find_alternatives |
 | How do these candidates compare? | compare_materials |
 | I have a CIF. Which material is it? | identify_structure |
+| I measured an XRD pattern. What is in my sample? | identify_phases |
 | What does the structure look like? | get_structure_by_id, describe_structure |
 | Is it stable, and what does it break down into? | get_thermo_stability, get_phase_diagram |
 | Does it survive in water? | get_pourbaix_diagram |

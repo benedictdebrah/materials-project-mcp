@@ -25,6 +25,12 @@ dependencies = [
     "python-dotenv>=1.1",
 ]
 
+[project.optional-dependencies]
+xrd = [
+    "dara-xrd>=1.3",
+    "numpy>=2,<2.4",  # every fit in dara-xrd 1.3 fails with newer versions
+]
+
 [project.urls]
 Homepage = "https://github.com/benedictdebrah/materials-project-mcp"
 Issues = "https://github.com/benedictdebrah/materials-project-mcp/issues"
