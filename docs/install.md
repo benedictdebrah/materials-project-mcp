@@ -151,6 +151,7 @@ Run the `doctor` command from step 1 first.
 | "limiting requests" | Wait a minute, then ask for fewer materials at once |
 | "is not a Materials Project ID" | IDs look like mp-149. Ask the assistant to search for the formula first |
 | "The phase search failed" | The message says why. Check that every element is listed and that the file opens in other XRD software |
+| "BGMN ... could not be downloaded" | Phase identification needs cedergrouphub.github.io once. Ask your IT department to allow it, or try another network |
 | "No ... data found" | That property has not been computed for this material. Another polymorph may have it |
 
 Still stuck? [Open an issue](https://github.com/benedictdebrah/materials-project-mcp/issues).

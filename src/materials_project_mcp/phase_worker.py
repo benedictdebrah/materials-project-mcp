@@ -54,8 +54,14 @@ def install_bgmn() -> None:
     system = platform.system()
     if system == "Darwin" and platform.machine() == "arm64":
         system = "Darwin_m1"
-    response = requests.get(BGMN_URL.format(system=system), timeout=60)
-    response.raise_for_status()
+    try:
+        response = requests.get(BGMN_URL.format(system=system), timeout=60)
+        response.raise_for_status()
+    except requests.RequestException as error:
+        raise RuntimeError(
+            "BGMN, the fitting program, could not be downloaded from cedergrouphub.github.io. "
+            "Check the internet connection, and whether a firewall blocks that address."
+        ) from error
     archive, unpacked = folder / f"bgmn-{os.getpid()}.zip", folder / f"bgmn-{os.getpid()}"
     archive.write_bytes(response.content)
     with zipfile.ZipFile(archive) as file:
