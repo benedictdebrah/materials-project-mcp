@@ -3,7 +3,7 @@
 `identify_phases` takes a measured powder pattern and the elements in the sample, and names the phases, including
 mixtures. It uses [Dara](https://github.com/CederGroupHub/dara) with structures from the Materials Project.
 
-**It is experimental.** We are testing it on 20 known mixtures, all measured on one kind of instrument. Treat its
+**It is experimental.** It was right for 18 of 20 known mixtures, all measured on one kind of instrument. Treat its
 answer as a suggestion to check.
 
 - [Set it up](#set-it-up)
@@ -38,7 +38,7 @@ project. Dara's authors have permission to distribute it, so check its terms bef
 - **Radiation:** copper is assumed. Say so if your tube is Co, Cr, Fe or Mo.
 - **Instrument:** a Malvern Panalytical Aeris is assumed. If you have another one, ask the assistant for the list of
   instruments and choose the closest.
-- **Time:** usually one to a few minutes, using all processor cores. The assistant is told to ask again until it is done.
+- **Time:** usually one to six minutes, using all processor cores. The assistant is told to ask again until it is done.
 
 The pattern stays on your computer. Only the list of elements is sent to the Materials Project, but your assistant sees
 the file name and the answer.
@@ -67,16 +67,16 @@ Polymorphs were not checked separately, because the dataset does not name them.
 
 | Measure | Cells may differ by 1% | By 3% | By 3%, no metals or carbides | The finished tool |
 |---|---|---|---|---|
-| Right | 13 of 20 | 15 of 20 | 18 of 20 | being measured |
-| Two phases | 9 of 10 | 8 of 10 | 10 of 10 | being measured |
-| Three phases | 4 of 10 | 7 of 10 | 8 of 10 | being measured |
-| Phases found | 44 of 50 | 46 of 50 | 48 of 50 | being measured |
-| Named a phase that was not there | 3 of 20 | 4 of 20 | 2 of 20 | being measured |
-| Typical time, on 4 processor cores | 105 s | 93 s* | 77 s* | being measured |
-| Slowest sample | 34 minutes | Stopped after more than an hour, counted as wrong | 7 minutes* | being measured |
+| Right | 13 of 20 | 15 of 20 | 18 of 20 | 18 of 20 |
+| Two phases | 9 of 10 | 8 of 10 | 10 of 10 | 10 of 10 |
+| Three phases | 4 of 10 | 7 of 10 | 8 of 10 | 8 of 10 |
+| Phases found | 44 of 50 | 46 of 50 | 48 of 50 | 47 of 50 |
+| Named a phase that was not there | 3 of 20 | 4 of 20 | 2 of 20 | 2 of 20 |
+| Typical time, on 4 processor cores | 105 s | 93 s* | 77 s* | 131 s |
+| Slowest sample | 34 minutes | Stopped after more than an hour, counted as wrong | 7 minutes* | 6 minutes |
 
-\* These two trials reused the peak positions found in the first one, which saves 2-30 s for most samples and 142 s for one. The last column is
-what you can expect.
+\* These two trials reused the peak positions found in the first one, which saves 2-30 s for most samples and 142 s for one. The computer
+was also about 45% slower during the test of the finished tool, and its times include downloading the structures.
 
 The finished tool also leaves out alloys, and does not use Ray (see below).
 
@@ -90,8 +90,9 @@ The finished tool also leaves out alloys, and does not use Ray (see below).
 | Metals and a carbide were named in oxide powders | Left them out of samples that contain oxygen, unless asked for. The answer says so |
 | Unexplained peaks do not tell right from wrong: three right answers had larger ones than both wrong answers | Only large ones are shown, with this warning |
 | BGMN froze on Windows, because it shared an input channel with the search process | It gets its own. The tests now run Dara on Windows, macOS and Linux |
-| A good fit does not prove the answer: wrong answers had an Rwp of 6% and 11%, right ones 5-18% | Every answer says this and lists other combinations |
+| A good fit does not prove the answer: the wrong answers had an Rwp of 10% and 11%, the right ones 5-18% | Every answer says this and lists other combinations |
 | Amounts were typically within 4 percentage points of the weighed ones, but up to 14 off | They are shown as estimates |
+| Both wrong answers are mixtures of TiO2 and NiO with a third compound. Dara named titanium oxides such as Ti4O5 that were not there | Open |
 | Every fit fails with NumPy 2.4 and later, and Dara then stops with "division by zero" | The extra asks for an older NumPy, and the message says what went wrong |
 | Dara finds the peaks of the same pattern again for every candidate, only to mark them in plots | Left out: 125 s instead of 504 s on one sample, with the same answer |
 | Dara uses Ray, which on Linux opened ports on every network address and runs code it is sent | Replaced by Python's own processes, so no ports are open. It is as fast |

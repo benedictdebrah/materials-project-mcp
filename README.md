@@ -156,14 +156,15 @@ Every pull request is tested automatically. Results from 28 December 2026:
 | Measure | First version | Now |
 |---|---|---|
 | Tools that work on live data | 7 of 23 | 34 of 34 |
-| Automatic tests | None | 105, all passing |
+| Automatic tests | None | 131, all passing |
 | Stable materials found in the Li-Fe-P-O search | 0 of 11 | 11 of 11 |
-| Time for a tool to answer | Not measured | 1.3 s typical, 13 s for the slowest |
+| Time for a tool to answer | Not measured | 1.3 s typical, 13 s for the slowest, apart from naming phases |
 
-There are three kinds of test:
+There are four kinds of test:
 
 - **Offline tests** use recorded Materials Project answers, so they give the same result every time
 - **Live tests** call every tool on the real database. They run every Monday
+- **Phase identification tests** run the search on a measured pattern on Linux, Windows and macOS
 - **Installation tests** install the package and the Docker image and connect to them as an assistant would
 
 ### Naming phases in an XRD pattern
@@ -173,17 +174,18 @@ with [Dara](https://github.com/CederGroupHub/dara), the program it is built on:
 
 | Measure | First trial | Finished tool |
 |---|---|---|
-| Samples with every phase right and none extra | 13 of 20 | being measured |
-| Two-phase mixtures | 9 of 10 | being measured |
-| Three-phase mixtures | 4 of 10 | being measured |
-| Typical time per sample, on 4 processor cores | 105 s | being measured |
+| Samples with every phase right and none extra | 13 of 20 | 18 of 20 |
+| Two-phase mixtures | 9 of 10 | 10 of 10 |
+| Three-phase mixtures | 4 of 10 | 8 of 10 |
+| Typical time per sample, on 4 processor cores | 105 s | 131 s, while the computer ran about 45% slower |
+| Slowest sample | 34 minutes | 6 minutes |
 
 These mixtures were also used to choose the settings, so your samples may score lower. A good fit does not prove the
 answer. All results and findings are in the
 [phase identification guide](https://github.com/benedictdebrah/materials-project-mcp/blob/main/docs/phase-identification.md).
 
 **Not measured yet:** how often assistants read the answers correctly, how the answers compare with experiments, and
-installation on Windows and macOS.
+using the server inside an assistant on Windows and macOS.
 
 ## How far to trust the answers
 
